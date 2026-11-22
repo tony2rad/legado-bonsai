@@ -2140,7 +2140,7 @@
   //    la maceta se alisa con espátula apoyada en el marco. Si una pata cruza el borde del marco se ensancha el marco.
   //  · Pasadores y cuñas impresos solo con s.moldBolt = 0; las espigas de los trozos siempre van en la pieza «kit».
   // Drenajes y agujeros del alambre se forman con postes del propio núcleo.
-  const MOLD={FS:6,CLR:0.3,ROOF:55,SKIRT:3,SKIRT_H:6,TB:10,DRAFT:1.5,FL:24,HOLE:4.8,SEAL_DEPTH:1.5,SEAL_CEM:2.5,
+  const MOLD={FS:6,CLR:0.3,ROOF:55,SKIRT:3,SKIRT_H:6,TB:10,DRAFT:1.5,FL:24,HOLE:4.8,SEAL_DEPTH:1.5,SEAL_CEM:3.5,
     PIN:{w:7.6,t:4.8,head:16,headL:5,grip:12,slotL:9,slotW:3.4,tip:4},WEDGE:{L:36,h0:3,h1:8.5,t:3}};
   // Sello de la marca en la cara inferior: logotipos originales de assets/img/logo, tamaño proporcional al ancho de la
   // maceta (ratio) entre un mínimo legible en cemento y un máximo. Si no cabe, se cae al emblema; si tampoco, no va.
@@ -2168,7 +2168,7 @@
   // visor y su STL, así los tres coinciden. Se guarda en caché por medidas: la búsqueda del sitio no es instantánea.
   const SEAL_CACHE=new Map();
   // profundidad del sello: MOLD.SEAL_DEPTH (2 mm), pero con patas bajas el relieve deja 1 mm libre bajo las patas
-  // en el Molde 3D de cemento el logotipo va más hondo (SEAL_CEM = 2,5 mm): en el mortero, con su grano y su color parejo,
+  // en el Molde 3D de cemento el logotipo va más hondo (SEAL_CEM = 3,5 mm): en el mortero, con su grano y su color parejo,
   // 1,5 mm casi no se veía (pedido del usuario); el yeso, la impresión 3D y la silicona siguen con SEAL_DEPTH
   const sealDepth=s=>{ const D=s.mode==='mold'&&!s.skinMode&&!s.printable&&!s.plasterMode?MOLD.SEAL_CEM:MOLD.SEAL_DEPTH; return s.feet>0?Math.max(0.6,Math.min(D,s.feet-1)):D; };
   function computeSeal(s,notes,inner){
@@ -2379,7 +2379,7 @@
     const up=pt.print==='base'?-1:1;   // la punta de la gota mira hacia arriba al imprimir
     let cuts=pt.cutAt!=null?[pt.cutAt]:Array.from({length:n-1},(_,k)=>lo+(hi-lo)*(k+1)/n);
     // no cortar por el sello: el corte se corre lo justo, si el trozo mayor sigue cabiendo
-    if(seal&&pt.key==='feet') cuts=cuts.map(c=>{ const sc=seal.c[ax===0?0:1], half=(ax===0?seal.w:seal.h)/2+4; if(Math.abs(c-sc)>=half) return c; for(const c2 of [sc-half,sc+half].sort((a,b)=>Math.abs(a-c)-Math.abs(b-c))){ const ok=[lo,...cuts.map(x=>x===c?c2:x),hi].every((x,i,A)=>i===0||fits(A[i]-A[i-1]+0.5,other,size[2])||fits(other,A[i]-A[i-1]+0.5,size[2])); if(ok) return c2; } return c; });
+    if(seal&&pt.key==='feet') cuts=cuts.map(c=>{ const sc=seal.c[ax===0?0:1], half=(ax===0?seal.w:seal.h)/2+(s.moldPlate==='patas'?9:4); if(Math.abs(c-sc)>=half) return c; for(const c2 of [sc-half,sc+half].sort((a,b)=>Math.abs(a-c)-Math.abs(b-c))){ const ok=[lo,...cuts.map(x=>x===c?c2:x),hi].every((x,i,A)=>i===0||fits(A[i]-A[i-1]+0.5,other,size[2])||fits(other,A[i]-A[i-1]+0.5,size[2])); if(ok) return c2; } return c; });
     const solids=solidsOf(pt.T);
     // el plano no puede pasar justo por un vértice
     cuts=cuts.map(c=>{ for(let k=0;k<20;k++){ let hit=false; for(let i=ax;i<pt.T.length;i+=3) if(Math.abs(pt.T[i]-c)<0.06){ hit=true; break; } if(!hit) return c; c+=0.37; } return c; });
@@ -2880,12 +2880,30 @@
           const Ls=nestLoops(rasterLoops(cv).map(L=>L.map(([u,v])=>[x0+u/kp,z0+v/kp]))).filter(r=>r.d===0).map(r=>r.L).sort((a2,b2)=>ar(b2)-ar(a2)); return Ls[0]||offLoop(P,cw); };
         let loose=0; fh.forEach((P,k)=>{ const S=sleeveOf(P); prism(A,S,[P],y0,ft,XZ); const c=cen2D(P), sx=Math.sign(c[0])||1, sz=Math.sign(c[1])||1, touch=S.some(p=>!pip(fin,p));
           const made=bridge(P,[[sx,0],[0,sz],[-sx,0],[0,-sz]],touch?1:2,k,cw-1); if(!made&&!touch) loose++; });
-        let med=null; if(seal){ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; seal.regions.filter(r=>r.d===0).forEach(r=>r.L.forEach(([x,z])=>{ x0=Math.min(x0,x); x1=Math.max(x1,x); z0=Math.min(z0,z); z1=Math.max(z1,z); }));
-          for(const m of [6,4.5,3.5]){ const M=rrect(x0-m,z0-m,x1+m,z1+m,Math.min(5,m)); if(!HD.some(Q=>Q.some(p=>pip(M,p)))&&!dens(M).some(p=>fh.some(Q=>pip(Q,p)))){ med=M; break; } }
-          if(med){ if(INS){ prism(A,med,[],y0,ft-PD,XZ); prism(A,med,[POC],ft-PD-0.2,ft,XZ); insUsed=true; }
+        let med=null, band=null; if(seal){ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; seal.regions.filter(r=>r.d===0).forEach(r=>r.L.forEach(([x,z])=>{ x0=Math.min(x0,x); x1=Math.max(x1,x); z0=Math.min(z0,z); z1=Math.max(z1,z); }));
+          // LOGOTIPO INTEGRADO (el usuario veía el medallón colgado de un travesaño como una pieza aparte): una FRANJA maciza de lado a
+          // lado de la plantilla, del ancho del logotipo + 6 mm, que cruza el fondo por el eje corto y se funde con el marco; apoya en el
+          // fondo enrasado y lleva el logotipo saliente SEAL_CEM mm, que queda grabado en el cemento. Si la franja tapara la boca de
+          // una pata se prueba el otro eje y, si tampoco, vuelve el medallón con travesaños.
+          const clipHP=(P,nx,nz,c)=>{ const out=[], n=P.length, f=q=>nx*q[0]+nz*q[1]-c; for(let i=0;i<n;i++){ const a=P[i], b2=P[(i+1)%n], fa=f(a), fb=f(b2); if(fa>=0) out.push(a); if((fa>=0)!==(fb>=0)){ const u=fa/(fa-fb); out.push([a[0]+(b2[0]-a[0])*u,a[1]+(b2[1]-a[1])*u]); } } return out; };
+          const cz=(z0+z1)/2, cx=(x0+x1)/2, half2=(Bd,sd)=>sd==='+z'?clipHP(Bd,0,1,z0-6):sd==='-z'?clipHP(Bd,0,-1,-(z1+6)):sd==='+x'?clipHP(Bd,1,0,x0-6):clipHP(Bd,-1,0,-(x1+6));
+          const loB=ringC(xs+CLR+MOLD.SKIRT-1,SK), bandZ=()=>clipHP(clipHP(loB,1,0,x0-6),-1,0,-(x1+6)), bandX=()=>clipHP(clipHP(loB,0,1,z0-6),0,-1,-(z1+6));   // loB: 1 mm dentro del contorno, sin vértices comunes con el marco
+          const cand=(s.L>=s.W?[['z'],['x']]:[['x'],['z']]).concat((s.L>=s.W?['z','x']:['x','z']).flatMap(a=>{ const c0=a==='z'?cz:cx; return c0<=0?[[a,'-'+a],[a,'+'+a]]:[[a,'+'+a],[a,'-'+a]]; }));
+          for(const [ax,sd] of cand){ let Bd=ax==='z'?bandZ():bandX(); if(sd) Bd=half2(Bd,sd);
+            if(Bd.length>=3&&!HD.some(Q=>Q.some(q=>pip(Bd,q)))&&!dens(Bd).some(q=>fh.some(Q=>pip(Q,q)))){ band=Bd; break; } }
+          // si las patas cierran el paso al marco por todos lados (redonda, hexagonal, octogonal), la franja termina en la camisa de la
+          // pata más cercana (1,5 mm antes de su boca, dentro de la pared de 3 mm): el logotipo queda unido a la plantilla igual
+          if(!band){ const HP=HD.flat(); for(const sd of ['-z','+z','-x','+x']){ const zA=sd[1]==='z', lo2=zA?x0-7:z0-7, hi2=zA?x1+7:z1+7, along=q=>zA?q[1]:q[0], across=q=>zA?q[0]:q[1];
+              const P2=HP.filter(q=>across(q)>lo2&&across(q)<hi2&&(sd[0]==='-'?along(q)<(zA?z0:x0)-6:along(q)>(zA?z1:x1)+6)); if(!P2.length) continue;
+              const st=sd[0]==='-'?Math.max(...P2.map(along))+1.5:Math.min(...P2.map(along))-1.5; let Bd=half2(zA?bandZ():bandX(),sd);
+              Bd=sd==='-z'?clipHP(Bd,0,1,st):sd==='+z'?clipHP(Bd,0,-1,-st):sd==='-x'?clipHP(Bd,1,0,st):clipHP(Bd,-1,0,-st);
+              if(Bd.length>=3&&!HD.some(Q=>Q.some(q=>pip(Bd,q)))&&!dens(Bd).some(q=>fh.some(Q=>pip(Q,q)))){ band=Bd; break; } } }
+          if(band){ med=band; prism(A,band,[],y0,ft,XZ); seal.regions.filter(r=>r.d%2===0).forEach(r=>prism(A,r.L,r.kids,ft-0.3,ft+dp,XZ)); }
+          else for(const m of [6,4.5,3.5]){ const M=rrect(x0-m,z0-m,x1+m,z1+m,Math.min(5,m)); if(!HD.some(Q=>Q.some(p=>pip(M,p)))&&!dens(M).some(p=>fh.some(Q=>pip(Q,p)))){ med=M; break; } }
+          if(med&&!band){ if(INS){ prism(A,med,[],y0,ft-PD,XZ); prism(A,med,[POC],ft-PD-0.2,ft,XZ); insUsed=true; }
             else { prism(A,med,[],y0,ft,XZ); seal.regions.filter(r=>r.d%2===0).forEach(r=>prism(A,r.L,r.kids,ft-0.3,ft+dp,XZ)); }
             if(!bridge(med,s.L>=s.W?[[0,1],[0,-1],[1,0],[-1,0]]:[[1,0],[-1,0],[0,1],[0,-1]],2,-1,-1)) loose++; } }
-        notes.push(`Plantilla abierta de patas: marco que apoya en el canto de los gajos, ${fh.length} camisa${fh.length>1?'s':''} de ${cw} mm abiertas arriba y abajo${med?', medallón con el logotipo':''} y travesaños de ${BH} mm solo por arriba (no tocan el fondo). El fondo se enrasa ANTES con la regla en el canto (lo que sobra vuelve al balde); después se asienta la plantilla y cada pata se llena por arriba: no queda aire encerrado.`);
+        notes.push(`Plantilla abierta de patas: marco que apoya en el canto de los gajos, ${fh.length} camisa${fh.length>1?'s':''} de ${cw} mm abiertas arriba y abajo${band?', una franja maciza unida al marco con el logotipo (sale '+String(dp).replace('.',',')+' mm y queda grabado en el fondo)':med?', medallón con el logotipo':''} y travesaños de ${BH} mm solo por arriba (no tocan el fondo). El fondo se enrasa ANTES con la regla en el canto (lo que sobra vuelve al balde); después se asienta la plantilla y cada pata se llena por arriba: no queda aire encerrado.`);
         if(seal&&!med) notes.push('El logotipo no cupo entre las patas: márcalo con el sello de mano en el fondo fresco.');
         if(seal&&med&&s.sealMode==='up') notes.push('Con la plantilla abierta el logotipo va rehundido: el medallón lo marca en el mortero fresco (uno en relieve no se llenaría).');
         if(loose) notes.push(`${loose} pieza${loose>1?'s':''} de la plantilla no encontró travesaño libre hasta el marco: revisa la vista 3D.`);
@@ -5165,7 +5183,7 @@
   // paredes, repartido en el largo Ll); espesor t = √(6M/σ) con σ admisible 1,2 MPa (mortero con fibra: rotura ≈ 4 MPa,
   // seguridad 3); + 1,5 mm por el relieve del sello; entre 1,2 y 3,5 cm. El usuario coló una base de 3 cm (regla antigua
   // 0,45·alto) y pidió una medida calculada. Después pidió fondo y paredes delgados como de cerámica (asegura la resistencia con
-  // mortero fino, fibra y superplastificante: rotura a flexión ≈ 6–8 MPa): σ admisible 2,5 MPa, + 2,5 mm por el logotipo
+  // mortero fino, fibra y superplastificante: rotura a flexión ≈ 6–8 MPa): σ admisible 2,5 MPa, + MOLD.SEAL_CEM (3,5 mm) por el logotipo
   // rehundido del Molde 3D, entre la pared (mín. 0,7 cm) y 2,5 cm (antes 1,2 MPa y 1,2–3,5 cm).
   // ---------- Ficha de la maceta terminada (panel izquierdo, todas las secciones) ----------
   // El usuario se confundía entre la maceta y el molde: Largo/Ancho/Alto son SIEMPRE la maceta terminada; aquí se lista lo
@@ -5278,7 +5296,7 @@
   function renderFicha(s,b){ const el=$('ficha'); if(!el) return; try{ el.innerHTML=fichaRows(s,b).map(([k,v])=>k==='§'?`<dt class="sec">${esc(v)}</dt>`:`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join(''); }catch(e){ el.textContent=''; } }
   function cementBase(H,feet,L,W,t){ if(L==null||W==null) return Math.round(Math.min(2.5,Math.max(0.8,(H-feet)*0.45))*10)/10;
     t=t||2; const Li=Math.max(2,L-2*t), Wi=Math.max(2,W-2*t), hs=Math.max(1,H-feet-2), soil=Li*Wi*hs/1000*1.8, pot=Math.max(0,L*W*(H-feet)-Li*Wi*hs)/1000*2.2, P=(soil+2+pot)*9.81*2;
-    const Ls=Math.min(Li,Wi)*10, Ll=Math.max(Li,Wi)*10, M=P*Ls/(4*Ll), mm=Math.sqrt(6*M/2.5)+2.5; return Math.round(Math.min(2.5,Math.max(0.7,t,mm/10))*10)/10; }
+    const Ls=Math.min(Li,Wi)*10, Ll=Math.max(Li,Wi)*10, M=P*Ls/(4*Ll), mm=Math.sqrt(6*M/2.5)+MOLD.SEAL_CEM; return Math.round(Math.min(2.5,Math.max(0.7,t,mm/10))*10)/10; }
   function baseHint(){ const h=$('baseHint'); if(!h) return; const v=cementBase(+$('H').value,+$('feet').value,+$('L').value,+$('W').value,+$('t').value); h.textContent=`calculado por resistencia: ${String(v).replace('.',',')} cm (losa apoyada en las paredes, carga ×2 al apoyar, mortero fino con fibra a 2,5 MPa; nunca más delgado que la pared)`; }
   // estilo de pata que acompaña a cada modelo: formales → escalonada; informales → nube; inclinados y pequeños → cuña;
   // cascadas y raíces expuestas → voluta; bandejas, literati y ovaladas bajas → puente
