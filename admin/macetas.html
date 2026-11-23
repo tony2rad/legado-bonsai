@@ -39,8 +39,8 @@
   .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
   .mold-lead{font-size:12.5px;line-height:1.45;color:var(--muted);margin:6px 0 10px}
 #cemAnim{margin:8px 0}#cemAnim canvas{width:100%;height:230px;display:block;border-radius:8px}#cemAnim .ca-bar{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}#cemAnim .ca-bar .btn{padding:4px 10px}#caTxt{flex:1 1 140px;font-size:12px;line-height:1.35;color:var(--muted)}
-#skAnim{margin:8px 0}#skAnim canvas{width:100%;height:230px;display:block;border-radius:8px}#skAnim .ca-bar{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}#skAnim .ca-bar .btn{padding:4px 10px}#skTxt{flex:1 1 140px;font-size:12px;line-height:1.35;color:var(--muted)}
-#skAnim.big{position:fixed;inset:4vh 4vw;z-index:300;margin:0;background:var(--panel,#1d2621);padding:12px;border-radius:12px;box-shadow:0 12px 50px rgba(0,0,0,.55);display:flex;flex-direction:column}#skAnim.big canvas{flex:1 1 0;min-height:0;height:auto}#skAnim.big #skTxt{font-size:15px}
+#skAnim,#shAnim{margin:8px 0}#skAnim canvas,#shAnim canvas{width:100%;height:230px;display:block;border-radius:8px}#skAnim .ca-bar,#shAnim .ca-bar{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}#skAnim .ca-bar .btn,#shAnim .ca-bar .btn{padding:4px 10px}#skTxt,#shTxt{flex:1 1 140px;font-size:12px;line-height:1.35;color:var(--muted)}#shAnim[hidden]{display:none}
+#skAnim.big,#shAnim.big{position:fixed;inset:4vh 4vw;z-index:300;margin:0;background:var(--panel,#1d2621);padding:12px;border-radius:12px;box-shadow:0 12px 50px rgba(0,0,0,.55);display:flex;flex-direction:column}#skAnim.big canvas,#shAnim.big canvas{flex:1 1 0;min-height:0;height:auto}#skAnim.big #skTxt,#shAnim.big #shTxt{font-size:15px}
 #cemAnim.big{position:fixed;inset:4vh 4vw;z-index:300;margin:0;background:var(--panel,#1d2621);padding:12px;border-radius:12px;box-shadow:0 12px 50px rgba(0,0,0,.55);display:flex;flex-direction:column}#cemAnim.big canvas{flex:1 1 0;min-height:0;height:auto}#cemAnim.big #caTxt{font-size:15px}
   .mold-out{font-size:12.5px;line-height:1.45;margin-top:10px;display:grid;gap:8px}
   .mold-out table{width:100%;border-collapse:collapse;font:12px/1.4 var(--mono);font-variant-numeric:tabular-nums}
@@ -464,6 +464,8 @@
         <label class="f"><span>Base con núcleo</span><select id="moldBase"><option value="cuartos" selected>4 cuartos con piso (se embonan)</option><option value="mitades">2 mitades con piso</option><option value="entera">Entera</option></select><small class="hint">Partida: impresiones cortas en vez de un bloque; espigas de unión en las juntas, los gajos atornillados la cierran y el drenaje y los alambres son espigas que traban los trozos.</small></label>
         <label class="f"><span>Placa de patas</span><select id="moldPlate"><option value="patas" selected>Plantilla abierta: enrasas el fondo y llenas las patas por arriba (recomendada)</option><option value="maciza">Entera: base cerrada, con respiraderos</option><option value="calada">Calada: el fondo se alisa con espátula</option></select><small class="hint">Plantilla abierta: el fondo se enrasa con regla en el canto de los gajos y lo que sobra vuelve al balde; después la plantilla (marco, camisas de las patas y medallón del logotipo) se apoya en el canto y cada pata se llena por arriba, sin aire encerrado. La más liviana de imprimir.</small></label>
       </div>
+      <figure id="shAnim" hidden><canvas id="shAnimCv" aria-label="Animación: el colado con el molde de cáscara, pieza por pieza"></canvas>
+        <figcaption class="ca-bar"><button class="btn ghost" id="shPrev" type="button" aria-label="Paso anterior">◀</button><button class="btn ghost" id="shPlay" type="button" aria-label="Pausa">⏸</button><button class="btn ghost" id="shNext" type="button" aria-label="Paso siguiente">▶</button><button class="btn ghost" id="shBig" type="button" aria-label="Ver en grande">⛶</button><span id="shTxt"></span></figcaption></figure>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="btnMold3mf" type="button">Abrir en Bambu Studio (3MF)</button><button class="btn ghost" id="btnMold" type="button">STL sueltos (ZIP)</button><button class="btn ghost" id="btnLink" type="button">Enlace a este diseño</button></div>
       <div id="moldOut" class="mold-out"></div>
     </details>
@@ -2552,12 +2554,13 @@
           cuts=nc.map(a=>((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI)).sort((a,c)=>a-c); if(!ch) break; } }
       const NPn=cuts.length;
       // --- paredes
-      const pans=[]; let ex0=0;
+      const pans=[], clipAt=[], bridgeAt=[]; let ex0=0;
       for(let k=0;k<NPn;k++){ const a0=cuts[k], a1=k+1<NPn?cuts[k+1]:cuts[0]+2*Math.PI, m=Math.max(10,Math.ceil((a1-a0)/(0.6*Math.PI/180)));
         const D=Array.from({length:m+1},(_,i)=>dirOf(a0+(a1-a0)*i/m)), rin=loops.map(L=>radii(L,D)), rout=rin.map(r=>r.slice());
         rout[J-1]=rin[J-1].map(r=>r+TS+FW);
         for(let j=J-2;j>=0;j--) for(let i=0;i<=m;i++) rout[j][i]=Math.max(rin[j][i]+TS,rout[j+1][i]-(EX[j+1].Y-EX[j].Y)*TL);
         for(let i=0;i<=m;i++) ex0=Math.max(ex0,rout[0][i]-rin[0][i]-TS);
+        clipAt.push({a:a0,r:Math.max(...rout.map(q=>q[0]))+4}); bridgeAt.push({a:(a0+a1)/2,r:rin[J-1][Math.round(m/2)]+TS+FW*0.55});
         const A=adder(), V=(r,i,j)=>[D[i][0]*r,EX[j].Y,D[i][1]*r];
         for(let j=0;j<J-1;j++) for(let i=0;i<m;i++){ A.quad(V(rin[j][i],i,j),V(rin[j][i+1],i+1,j),V(rin[j+1][i+1],i+1,j+1),V(rin[j+1][i],i,j+1)); A.quad(V(rout[j][i],i,j),V(rout[j+1][i],i,j+1),V(rout[j+1][i+1],i+1,j+1),V(rout[j][i+1],i+1,j)); }
         for(const j of [0,J-1]) for(let i=0;i<m;i++) A.quad(V(rin[j][i],i,j),V(rout[j][i],i,j),V(rout[j][i+1],i+1,j),V(rin[j][i+1],i+1,j));
@@ -2633,7 +2636,7 @@
       const dowR=[]; for(let i=0;i<parts.length;i++){ const pt=parts[i]; if(!/^(cBase|cCore|cBridge)$/.test(pt.key)) continue; const sp=splitToFit(THREE,pt,s,seal); if(!sp) continue; parts.splice(i,1,...sp.parts); i+=sp.parts.length-1; dowR.push(...sp.dowels); notes.push(sp.note); }
       const dowK=[...dowR,...new Set(dowR)].sort((a,c)=>c-a);
       if(dowK.length){ const A=adder(), flat=(u,v,w)=>[u,v,w]; dowK.forEach((r,i)=>prism(A,circle([3+(i%8)*(DOWEL.dia+5),3+Math.floor(i/8)*(DOWEL.dia+5)],r-0.2,24),[],0,DOWEL.len,flat)); parts.push({key:'kit',name:'Espigas de unión de los trozos',file:'cascara-espigas',T:A.T,print:'flat',color:0x888888,explode:[0,0,0]}); }
-      return {parts,notes,seal,skin:null,shell:{n:NPn,cups:nCups,mortar:mort,floor:floorV,clips,TS,TC,wall:s.t,base:Yf-ft},plate:'cascara',click:false,baseSplit:1,hw:{pins:0,used:0,pegs:0,pegList:[],bolt:0,boltLen:0,at:[],dowels:dowK.length,dowSizes:[...new Set(dowR)].map(r=>String(Math.round((2*r-0.4)*10)/100).replace('.',','))}};
+      return {parts,notes,seal,skin:null,shell:{n:NPn,cups:nCups,mortar:mort,floor:floorV,clips,TS,TC,wall:s.t,base:Yf-ft,Yf,clipAt,bridgeAt,per:Math.max(2,Math.ceil((H-ft)/50))},plate:'cascara',click:false,baseSplit:1,hw:{pins:0,used:0,pegs:0,pegList:[],bolt:0,boltLen:0,at:[],dowels:dowK.length,dowSizes:[...new Set(dowR)].map(r=>String(Math.round((2*r-0.4)*10)/100).replace('.',','))}};
     }
 
     // --- molde exterior en gajos (2 mitades o 4 cuartos)
@@ -5167,7 +5170,8 @@
       $('cemTNote').innerHTML=`El grosor de la maceta lo da la <b>distancia entre los dos perfiles</b> (el de cemento menos el de arena), no el grosor del plástico. Ahora: pared de ${cm(s.t)} cm y fondo de ${cm(s.base)} cm; cámbialos aquí y los dos perfiles se recalculan. Con mortero con fibra, 0,8–1 cm sirve hasta unos 25 cm de largo.`;
       if(mano) handAnim(s,b); }
     if($('cemAnim').classList.contains('big')&&!(s.mode==='cement'&&$('cemSys').value==='mano')) $('caBig').click(); $('baseF').hidden=clay||!!s.plasterMode; $('boardF').hidden=clay; syncStlUI(clay); $('moldBox').hidden=s.mode!=='mold'||s.obj==='mesa';
-    { const cas=s.moldSys==='cascara'&&!s.skinMode; $('moldSysF').hidden=!!s.skinMode; ['moldParts','moldWall','moldCore','moldJoin','moldClick','moldClip','moldBase','moldPlate'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=cas; }); } $('skinBox').hidden=!s.skinMode||s.obj==='mesa'; $('silBox').hidden=!s.skinMode||s.obj==='mesa'; if(!$('silBox').hidden) silPanel(s,b); $('v2DrainF').hidden=!s.v2Mode; $('skLeadC').hidden=!s.skinCups; $('skLeadG').hidden=!s.skinGlove; $('skLeadM').hidden=!!(s.skinGlove||s.skinCups); $('skinTF').hidden=!!s.skinCups; ['sealMode','moldClick','moldPlate','sealPart'].forEach(id=>{ const el=$(id); if(el){ el.disabled=!!(s.skinMode&&(s.skinGlove||s.skinCups)); el.title=el.disabled?'No aplica al guante: sin placa de patas; el logotipo sale en relieve desde la silicona':''; } }); if(s.skinMode&&s.obj!=='mesa') prepareSeal(s).then(()=>skinAnim(s,b)).catch(()=>{}); else if($('skAnim').classList.contains('big')) $('skBig').click(); $('moldParts').closest('label').hidden=!!s.skinMode||s.moldSys==='cascara'; $('plasterBox').hidden=s.mode!=='plaster'; { const pk=!!s.pskinMode, v2=!!s.v2Mode; ['pSplit','pModel','pFloor','pWalls','pEscOwn','pNumD','pNum','pDeco','pCollar','pLipP'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=pk||v2&&!['pNumD','pNum','pDeco'].includes(id); }); ['sprigBox','btnEscKit','btnNumKit','btnWallKit'].forEach(id=>{ if($(id)) $(id).hidden=pk||v2&&(id==='btnEscKit'||id==='btnWallKit'); }); $('pskinLead').hidden=!pk; $('v2Lead').hidden=!v2; $('v2Foto').hidden=!v2||!(v2Photo.st&&v2Photo.st.r); $('plasterLead').hidden=pk||v2; $('plasterSum').textContent=pk?'Contramolde de yeso':v2?'Molde de yeso v2: tapón y dos mitades':'Molde de yeso para barbotina'; } $('sprigBox').hidden=s.mode!=='plaster'; $('pObj').closest('label').hidden=s.mode==='plaster'; $('printBox').hidden=s.mode!=='print'||s.obj==='mesa'; $('tableBox').hidden=!((s.mode==='print'||s.mode==='mold')&&s.obj==='mesa'); $('btnTableStl').hidden=s.mode!=='print'; $('btnTableMold').hidden=s.mode!=='mold'; $('pInF').hidden=!(s.mode==='print'&&s.obj!=='mesa'); $('pSealF').hidden=!(s.mode==='print'||s.mode==='plaster'||s.mode==='mold'&&s.obj==='mesa'); $('printerBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; $('sealPartF').hidden=s.mode==='print'||(s.mode==='mold'&&!s.skinMode); $('calcBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; if(s.mode==='print'||s.mode==='plaster'){ $('clayOpts').hidden=s.mode!=='plaster'; $('shrinkF').hidden=true; }
+    { const cas=s.moldSys==='cascara'&&!s.skinMode; $('moldSysF').hidden=!!s.skinMode; $('shAnim').hidden=!cas||s.obj==='mesa'; ['moldParts','moldWall','moldCore','moldJoin','moldClick','moldClip','moldBase','moldPlate'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=cas; }); } $('skinBox').hidden=!s.skinMode||s.obj==='mesa'; $('silBox').hidden=!s.skinMode||s.obj==='mesa'; if(!$('silBox').hidden) silPanel(s,b); $('v2DrainF').hidden=!s.v2Mode; $('skLeadC').hidden=!s.skinCups; $('skLeadG').hidden=!s.skinGlove; $('skLeadM').hidden=!!(s.skinGlove||s.skinCups); $('skinTF').hidden=!!s.skinCups; ['sealMode','moldClick','moldPlate','sealPart'].forEach(id=>{ const el=$(id); if(el){ el.disabled=!!(s.skinMode&&(s.skinGlove||s.skinCups)); el.title=el.disabled?'No aplica al guante: sin placa de patas; el logotipo sale en relieve desde la silicona':''; } }); if(s.mode==='mold'&&!s.skinMode&&s.moldSys==='cascara'&&s.obj!=='mesa') prepareSeal(s).then(()=>shellAnim(s,b)).catch(()=>{}); else if($('shAnim').classList.contains('big')) $('shBig').click();
+    if(s.skinMode&&s.obj!=='mesa') prepareSeal(s).then(()=>skinAnim(s,b)).catch(()=>{}); else if($('skAnim').classList.contains('big')) $('skBig').click(); $('moldParts').closest('label').hidden=!!s.skinMode||s.moldSys==='cascara'; $('plasterBox').hidden=s.mode!=='plaster'; { const pk=!!s.pskinMode, v2=!!s.v2Mode; ['pSplit','pModel','pFloor','pWalls','pEscOwn','pNumD','pNum','pDeco','pCollar','pLipP'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=pk||v2&&!['pNumD','pNum','pDeco'].includes(id); }); ['sprigBox','btnEscKit','btnNumKit','btnWallKit'].forEach(id=>{ if($(id)) $(id).hidden=pk||v2&&(id==='btnEscKit'||id==='btnWallKit'); }); $('pskinLead').hidden=!pk; $('v2Lead').hidden=!v2; $('v2Foto').hidden=!v2||!(v2Photo.st&&v2Photo.st.r); $('plasterLead').hidden=pk||v2; $('plasterSum').textContent=pk?'Contramolde de yeso':v2?'Molde de yeso v2: tapón y dos mitades':'Molde de yeso para barbotina'; } $('sprigBox').hidden=s.mode!=='plaster'; $('pObj').closest('label').hidden=s.mode==='plaster'; $('printBox').hidden=s.mode!=='print'||s.obj==='mesa'; $('tableBox').hidden=!((s.mode==='print'||s.mode==='mold')&&s.obj==='mesa'); $('btnTableStl').hidden=s.mode!=='print'; $('btnTableMold').hidden=s.mode!=='mold'; $('pInF').hidden=!(s.mode==='print'&&s.obj!=='mesa'); $('pSealF').hidden=!(s.mode==='print'||s.mode==='plaster'||s.mode==='mold'&&s.obj==='mesa'); $('printerBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; $('sealPartF').hidden=s.mode==='print'||(s.mode==='mold'&&!s.skinMode); $('calcBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; if(s.mode==='print'||s.mode==='plaster'){ $('clayOpts').hidden=s.mode!=='plaster'; $('shrinkF').hidden=true; }
     $('moldPartsHint').textContent=s.moldAuto?(s.autoBeds?`elegido: ${autoTxt(s)} · ${s.autoInfo.n} cama${s.autoInfo.n>1?'s':''} de la ${s.bedName} (${s.autoBeds[2]} con 2 mitades, ${s.autoBeds[4]} con 4 cuartos)`:'se decide al ver el molde en 3D o al descargarlo'):'';
     $('tLabel').innerHTML=clay?'Grosor de la placa de arcilla <b>cm</b>':'Pared cemento <b>cm</b>';
     { const f1=x=>String(Math.round(x*10)/10).replace('.',','), ln=Math.round(s.pT/0.42); $('t').closest('label').hidden=s.printable||!!s.plasterMode;
@@ -6209,6 +6213,76 @@
     const dir=new THREE.Vector3(-0.25,0.6,-1).normalize(), asp=cv.clientWidth&&cv.clientHeight?cv.clientWidth/cv.clientHeight:1.33;
     st.ctl.target.copy(c); st.cam.position.copy(c).add(dir.clone().multiplyScalar(rad/Math.sin(15*Math.PI/180)*0.62*Math.max(1,1.5/asp))); st.ctl.minDistance=rad*0.2; st.ctl.maxDistance=rad*8; st.ctl.update();
     st.home={t:st.ctl.target.clone(),p:st.cam.position.clone()}; st.views={}; Object.entries(S.views||{}).forEach(([k,v])=>{ st.views[k]={t:v.c.clone(),p:v.c.clone().add(v.dir.clone().multiplyScalar(v.r/Math.sin(15*Math.PI/180)*0.4*Math.max(1,1.5/asp)))}; }); st.focusView={t:S.focus.c.clone(),p:S.focus.c.clone().add(dir.multiplyScalar(S.focus.r/Math.sin(15*Math.PI/180)*0.75))}; st.kPrev=null; }
+  // ANIMACIÓN DEL COLADO con el molde de cáscara (pedido del usuario: el proceso con todas las piezas). Todo derecho, en las
+  // coordenadas de la maceta (x, Y arriba, z); la base apoya en la mesa. Mientras sube el mortero las paredes van translúcidas.
+  const SH_STEPS=['1. BASE sobre una mesa nivelada, con desmoldante. Forma el fondo de la maceta y lleva el logotipo y los postes de drenaje y alambre.',
+    '2. COPAS DE PATA: una en cada agujero de la base, al ras. Cada copa forma una pata.',
+    '3. PAREDES: cada una entra desde afuera hasta el bordillo de la base; sus pestañas quedan juntas en las esquinas.',
+    '4. VINCHAS: {P} por esquina aprietan las pestañas. Sella las juntas por fuera con plastilina.',
+    '5. MORTERO, primero ≈ {F} L: llena las patas (pincha con un palito para sacar el aire) y el fondo hasta cubrir los postes.',
+    '6. NÚCLEO lleno de arena seca: bájalo girándolo hasta que apoye en los postes. Forma el hueco de la maceta.',
+    '7. PUENTE: sus rayos centran el cuello del núcleo; una vincha lo sujeta a la aleta de cada pared.',
+    '8. PAREDES: llénalas entre los rayos en capas de 3–4 cm, golpeando por fuera con un mazo de goma. Enrasa el borde, cubre con plástico y espera 24–48 h.',
+    '9. DESMOLDE: quita el puente, saca la arena y el núcleo hacia arriba, quita las vinchas y separa cada pared hacia afuera.',
+    '10. Levanta la maceta: la base se queda en la mesa y cada copa sale aparte, girándola. Curado: 7 días húmedo y 3 días en agua.'];
+  function shellScene(THREE,s,b){ const MD=buildMold(THREE,s,b), S=MD.shell; if(!S) throw new Error('sin cáscara');
+    const H=s.H, ft=s.feet, grp=new THREE.Group(), all=new THREE.Group(); grp.add(all);
+    const geo=T=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(T),3)); g.computeVertexNormals(); return g; };
+    const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.6,metalness:0.05,side:THREE.DoubleSide,flatShading:true},o));
+    const P=re=>MD.parts.filter(pt=>re.test(pt.key)), one=pt=>{ const G=new THREE.Group(); G.add(new THREE.Mesh(geo(pt.T),mat(pt.color))); all.add(G); return G; };
+    const base=P(/^cBase/).map(one), cups=P(/^cPata/).map(one), core=P(/^cCore/).map(one), bridge=P(/^cBridge/).map(one);
+    const pans=P(/^cPared/).map(pt=>{ const G=one(pt), e=pt.explode||[0,0,0]; G.userData.v=new THREE.Vector3(e[0],0,e[2]).multiplyScalar(1.4); return G; });
+    // vinchas: un bloque oscuro por cada pinza (en las esquinas, a lo alto, y sobre la aleta de cada pared para el puente)
+    const clipMat=mat(0x2b2b2b,{flatShading:false,metalness:0.4,roughness:0.4}), clipGeo=new THREE.BoxGeometry(12,16,14), mkClip=(a,r,Y,par)=>{ const m=new THREE.Mesh(clipGeo,clipMat); m.position.set(Math.cos(a)*r,Y,Math.sin(a)*r); m.rotation.y=-a; par.add(m); return m; };
+    const clips=new THREE.Group(), bclips=new THREE.Group(); all.add(clips,bridge.length?bclips:new THREE.Group());
+    S.clipAt.forEach(c=>{ for(let i=0;i<S.per;i++) mkClip(c.a,c.r,ft+(H-ft)*(i+0.5)/S.per,clips); });
+    S.bridgeAt.forEach(c=>mkClip(c.a,c.r,H+2,bclips));
+    // el mortero = la maceta derecha, recortada desde abajo mientras se llena
+    const fill=new THREE.Plane(new THREE.Vector3(0,-1,0),1e6), mort=potGroup(THREE,s,b,{tree:false,cut:false});
+    mort.traverse(o=>{ if(o.material){ o.material=o.material.clone(); o.material.clippingPlanes=[fill]; } }); all.add(mort);
+    const bb=new THREE.Box3(); base.forEach(o=>bb.expandByObject(o)); all.position.y=-bb.min.y; const lift=all.position.y;
+    const box=new THREE.Box3(); [...base,...pans].forEach(o=>box.expandByObject(o)); const potX=box.max.x+Math.max(0,...pans.map(G=>G.userData.v.x))+Math.max(s.L,s.W)*0.6+50;
+    const e=x=>x<=0?0:x>=1?1:x*x*(3-2*x), N=SH_STEPS.length, up=Math.max(70,H*1.4), Lt=x=>String(Math.round(x/1e5)/10).replace('.',',');
+    const txt=SH_STEPS.map(x=>x.replace('{P}',S.per).replace('{F}',Lt(S.floor*1.1)));
+    const see=(list,on,op)=>list.forEach(G=>G.traverse(o=>{ if(o.material){ o.material.transparent=on; o.material.opacity=on?op:1; o.material.depthWrite=!on; } }));
+    const set=U=>{ const k=Math.floor(U)%N, pr=U-Math.floor(U), q=e(pr/0.8);
+      base.forEach(G=>{ G.position.y=k===0?(1-q)*up:0; });
+      // al final las copas suben pegadas a las patas y, mientras la maceta baja a la mesa, quedan aparte, a su lado
+      cups.forEach((G,i)=>{ G.visible=k>=1; let y=k===1?(1-e((pr-i*0.08)/0.6))*up*0.7:0, x=0; if(k===9){ const f=e(pr/0.45); if(pr<0.5){ x=f*potX; y=f*up*0.35; } else { x=potX+Math.max(s.L,s.W)*0.8; y=0; } } G.position.set(x,y,0); });
+      pans.forEach(G=>{ G.visible=k>=2; const o=k===2?1-q:k>=3&&k<=7?0:k===8?q:1; G.position.copy(G.userData.v).multiplyScalar(o); });
+      clips.visible=k>=3&&k<=8; clips.position.y=k===3?(1-q)*up*0.5:k===8?q*up*0.8:0; clips.children.forEach(m=>{ m.visible=!(k===8&&pr>0.6); });
+      core.forEach(G=>{ G.visible=k>=5&&k<=8; G.position.y=k===5?(1-q)*up:k===8?q*up*1.1:0; });
+      bridge.forEach(G=>{ G.visible=k>=6&&k<=8; G.position.y=k===6?(1-q)*up*1.2:k===8?q*up*1.6:0; }); bclips.visible=k>=6&&k<=8; bclips.position.y=k===6?(1-q)*up*1.2:k===8?q*up*1.6:0;
+      mort.visible=k>=4; fill.constant=1e6; if(k===4) fill.constant=lift+S.Yf*q; else if(k===5||k===6) fill.constant=lift+S.Yf; else if(k===7) fill.constant=lift+S.Yf+(H+1-S.Yf)*q;
+      const f9=k===9?e(pr/0.45):0; mort.position.set(f9*potX,f9*up*0.35*(1-e((pr-0.55)/0.35)),0);
+      see(pans,k>=4&&k<=7,0.25); see(core,k===7,0.45);
+      $('shTxt').textContent=txt[k]; };
+    set(0); box.expandByPoint(new THREE.Vector3(0,lift+H+up*0.5,0));
+    const pb=new THREE.Box3().setFromObject(mort);
+    return {grp,set,N,box,focus:{c:new THREE.Vector3(potX,(pb.max.y-pb.min.y)/2,0),r:pb.getSize(new THREE.Vector3()).length()/2+20}}; }
+  async function shellAnim(s,b){ const cv=$('shAnimCv'); if(!cv) return; const st=shellAnim.st||(shellAnim.st={U:0,play:true});
+    let THREE; try{ THREE=await import('three'); }catch(e){ $('shTxt').textContent='La animación necesita conexión a internet la primera vez.'; return; }
+    if(!st.r){ if(st.loading) return; st.loading=true; let OC; try{ ({OrbitControls:OC}=await import('three/addons/controls/OrbitControls.js')); }catch(e){ st.loading=false; return; }
+      const r=new THREE.WebGLRenderer({canvas:cv,antialias:true}); r.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); r.localClippingEnabled=true;
+      const sc=new THREE.Scene(); sc.background=new THREE.Color(0xf3efe6); sc.add(new THREE.HemisphereLight(0xffffff,0x8a8478,1.3));
+      const sun=new THREE.DirectionalLight(0xffffff,1.7); sun.position.set(-300,500,-400); sc.add(sun); const fl=new THREE.DirectionalLight(0xffffff,0.5); fl.position.set(400,200,300); sc.add(fl);
+      const table=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({color:0xd8c7a6,roughness:0.95})); table.rotation.x=-Math.PI/2; table.position.y=-0.05; sc.add(table);
+      const cam=new THREE.PerspectiveCamera(30,4/3,1,20000), ctl=new OC(cam,cv); ctl.enableDamping=true; ctl.enablePan=false; ctl.maxPolarAngle=Math.PI*0.48;
+      const fit=()=>{ const w=cv.clientWidth, h=cv.clientHeight; if(w&&h&&(st.w!==w||st.h!==h)){ st.w=w; st.h=h; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); } };
+      Object.assign(st,{r,sc,cam,ctl,table,fit,last:performance.now()}); st.loading=false;
+      const loop=now=>{ requestAnimationFrame(loop); const dt=Math.min(0.1,(now-st.last)/1000); st.last=now; if(!cv.isConnected||!cv.getClientRects().length) return; fit();
+        if(st.scene){ if(st.play) st.U=(st.U+dt/5)%st.N; st.scene.set(st.U); const k=Math.floor(st.U)%st.N; if(k!==st.kPrev){ const vw=x=>x===st.N-1||!!(st.views&&st.views[x]); if(vw(k)||vw(st.kPrev)) st.fly=1.5; st.kPrev=k; }
+          if(st.fly>0&&st.home){ const W=k===st.N-1?st.focusView:(st.views&&st.views[k])||st.home; ctl.target.lerp(W.t,0.09); cam.position.lerp(W.p,0.09); st.fly-=dt; } }
+        ctl.update(); r.render(sc,cam); };
+      requestAnimationFrame(loop); }
+    const key=JSON.stringify([s,PAN]); if(st.key===key) return; st.key=key;
+    if(st.scene){ st.sc.remove(st.scene.grp); st.scene.grp.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); }
+    let S; try{ S=shellScene(THREE,s,b); }catch(e){ $('shTxt').textContent='No se pudo armar la animación para este diseño.'; return; }
+    st.scene=S; st.N=S.N; st.sc.add(S.grp);
+    const c=S.box.getCenter(new THREE.Vector3()), rad=S.box.getSize(new THREE.Vector3()).length()/2; st.table.scale.setScalar(rad*40); c.y*=0.55;
+    const dir=new THREE.Vector3(-0.25,0.6,-1).normalize(), asp=cv.clientWidth&&cv.clientHeight?cv.clientWidth/cv.clientHeight:1.33;
+    st.ctl.target.copy(c); st.cam.position.copy(c).add(dir.clone().multiplyScalar(rad/Math.sin(15*Math.PI/180)*0.62*Math.max(1,1.5/asp))); st.ctl.minDistance=rad*0.2; st.ctl.maxDistance=rad*8; st.ctl.update();
+    st.home={t:st.ctl.target.clone(),p:st.cam.position.clone()}; st.views={}; Object.entries(S.views||{}).forEach(([k,v])=>{ st.views[k]={t:v.c.clone(),p:v.c.clone().add(v.dir.clone().multiplyScalar(v.r/Math.sin(15*Math.PI/180)*0.4*Math.max(1,1.5/asp)))}; }); st.focusView={t:S.focus.c.clone(),p:S.focus.c.clone().add(dir.multiplyScalar(S.focus.r/Math.sin(15*Math.PI/180)*0.75))}; st.kPrev=null; }
   async function handAnim(s,b){ const cv=$('cemAnimCv'); if(!cv) return; const st=handAnim.st||(handAnim.st={U:0,play:true});
     let THREE; try{ THREE=await import('three'); }catch(e){ $('caTxt').textContent='La animación necesita conexión a internet la primera vez.'; return; }
     if(!st.r){ if(st.loading) return; st.loading=true; let OC; try{ ({OrbitControls:OC}=await import('three/addons/controls/OrbitControls.js')); }catch(e){ st.loading=false; return; }
@@ -6404,6 +6478,13 @@
     const big=on=>{ const f=$('skAnim'); if(on){ document.body.append(f); f.classList.add('big'); } else { f.classList.remove('big'); home.after(f); } $('skBig').setAttribute('aria-label',on?'Cerrar':'Ver en grande'); $('skBig').textContent=on?'✕':'⛶'; };
     $('skBig').addEventListener('click',()=>big(!$('skAnim').classList.contains('big')));
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('skAnim').classList.contains('big')) big(false); }); }
+  $('shPlay').addEventListener('click',()=>{ const st=shellAnim.st; if(!st) return; st.play=!st.play; $('shPlay').textContent=st.play?'⏸':'▶︎'; $('shPlay').setAttribute('aria-label',st.play?'Pausa':'Reproducir'); });
+  $('shPrev').addEventListener('click',()=>{ const st=shellAnim.st; if(!st||!st.N) return; st.U=((Math.floor(st.U)-1)%st.N+st.N)%st.N; });
+  $('shNext').addEventListener('click',()=>{ const st=shellAnim.st; if(!st||!st.N) return; st.U=(Math.floor(st.U)+1)%st.N; });
+  { const home=document.createComment('shAnim'); $('shAnim').before(home);
+    const big=on=>{ const f=$('shAnim'); if(on){ document.body.append(f); f.classList.add('big'); } else { f.classList.remove('big'); home.after(f); } $('shBig').setAttribute('aria-label',on?'Cerrar':'Ver en grande'); $('shBig').textContent=on?'✕':'⛶'; };
+    $('shBig').addEventListener('click',()=>big(!$('shAnim').classList.contains('big')));
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('shAnim').classList.contains('big')) big(false); }); }
   $('cemSys').addEventListener('change',()=>render()); $('cemDual').addEventListener('change',()=>render());
   $('t').addEventListener('input',keepWall);
   [['cemT','t'],['cemB','base']].forEach(([a,c])=>$(a).addEventListener('input',()=>{ $(c).value=$(a).value; $(c).dispatchEvent(new Event('input',{bubbles:true})); $(c).dispatchEvent(new Event('change',{bubbles:true})); }));
