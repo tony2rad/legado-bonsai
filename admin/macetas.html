@@ -4176,7 +4176,7 @@
           ...CS.map((c,i)=>({key:'carcasaY',name:`Carcasa, ${NPc===2?'mitad':'cuarto'} ${i+1} de ${NPc} (de pie)`,file:`yeso-contramolde-carcasa-${i+1}`,T:shift(c.T,PT),map:id,color:0x7fa6c8})),
           ...keep);
         const nc=Math.max(2,Math.ceil((Ztop-PT)/50)), c1=x=>(Math.round(x)/10).toFixed(1).replace('.',','), f1=x=>x.toFixed(1).replace('.',',');
-        PS={madre:MD.T,cs:CS,aro:null,yBody:YB.T,yBase:YF.T,PT,Zb,ZL1,Ztop,vB,vF,clips:NPc*2*nc,ncl:nc,H:Ztop,air:!!air,single:true,ncs:NPc};
+        PS={madre:MD.T,cs:CS,aro:null,yBody:YB.T,yBase:YF.T,PT,Zb,ZL1,Ztop,vB,vF,clips:NPc*2*nc,ncl:nc,H:Ztop,air:!!air,airAt:air,single:true,ncs:NPc};
         notes.push(`Contramolde de yeso de UNA SOLA COLADA: la madre (la maceta agrandada, boca abajo, con patas y logotipo arriba) va impresa con su placa; la carcasa en ${NPc} piezas curvas la rodea a ${String(TH).replace('.',',')} mm (el grosor del yeso), calza en el lomo en V de la placa y se cierra con ${PS.clips} prensas o ganchos (${nc} por pestaña). Una colada de ≈ ${f1(vB+vF)} L de yeso hasta el borde de la carcasa, enrasada: sale el molde entero en un bloque, con la boca abajo. Alto total ${c1(Ztop)} cm.${air?' La madre lleva un canal de aire: al desmoldar, sopla aire comprimido por debajo de la placa y la madre se despega del yeso.':''}`);
         notes.push('Imprime la carcasa en PETG: el yeso se calienta a 40–50 °C al fraguar y la pared de 3 mm de PLA se puede deformar. La madre puede ir en PLA.');
         notes.push(`La reserva de ${PL.spare} mm va en la madre, sobre el borde: el cuerpo de yeso la incluye y el borde de la maceta se recorta en cuero por la marca.`);
@@ -4508,22 +4508,50 @@
     const toV=T=>{ const A=new Float32Array(T.length); for(let i=0;i<T.length;i+=3){ A[i]=T[i]; A[i+1]=T[i+2]; A[i+2]=-T[i+1]; } return A; };
     const mk=(T,color,extra)=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(toV(T),3)); g.computeVertexNormals(); return new THREE.Mesh(g,new THREE.MeshStandardMaterial(Object.assign({color,roughness:0.75,side:THREE.DoubleSide,flatShading:true},extra||{}))); };
     if(!P||P.empty){ G.userData={setExplode(){},box:new THREE.Box3(new THREE.Vector3(-120,0,-120),new THREE.Vector3(120,80,120)),plasterMsg:PM.notes.join(' ')}; return G; }
-    const tr=o=>({transparent:true,opacity:o,depthWrite:false}), madre=mk(P.madre,0xb98c5a), cs=P.cs.map(c=>mk(c.T,0x7fa6c8,tr(0.42))), yb=mk(P.yBody,0xf3efe6,tr(0.75)), yf=mk(P.yBase,0xf3efe6,tr(0.75));
-    G.add(madre,...cs,yb,yf);
-    const e=x=>x<=0?0:x>=1?1:x*x*(3-2*x); let T0=opt.explode??0, U=1;
-    const place=()=>{ const op=Math.max(T0,e((U-0.78)/0.12)), lift=Math.max(T0,e((U-0.9)/0.1));
-      cs.forEach((m,i)=>{ const a=P.cs[i].mid; m.position.set(Math.cos(a)*op*80,0,-Math.sin(a)*op*80); });
-      // una sola colada: el yeso sube entero (cuerpo y fondo a la vez) y sale como un bloque
-      yb.visible=U>0.04; yb.material.opacity=0.75*Math.min(1,(U-0.04)/0.3); yf.visible=U>0.3; yf.material.opacity=0.75*Math.min(1,(U-0.3)/0.3);
-      yb.position.y=lift*(P.H*0.5); yf.position.y=lift*(P.H*0.5); };
-    G.userData={setExplode:t=>{ T0=t; place(); },setProc:u=>{ U=u; place(); },playSelf:true,box:null,
-      plasterMsg:PM.notes.join(' ')+' «▶ Ver proceso»: una sola colada de yeso hasta el borde de la carcasa, se abre la carcasa y el molde sale entero (la madre se despega con aire).'};
-    U=1; T0=1; place();
+    // «▶ Ver proceso» (16 s, ud.dur), como el video de referencia: 1) las piezas curvas de la carcasa se cierran alrededor de la
+    // madre y se ponen las prensas; 2) UNA colada: el yeso sube con un plano de recorte y un chorro cae entre la carcasa y la
+    // madre; 3) se enrasa con una regla; 4) se quitan las prensas y se abre la carcasa; 5) aire comprimido por el canal de la
+    // madre; 6) el bloque de yeso se levanta y se voltea: el molde entero, con el hueco de la maceta hacia arriba.
+    const tr=o=>({transparent:true,opacity:o,depthWrite:false}), madre=mk(P.madre,0xb98c5a), cs=P.cs.map(c=>mk(c.T,0x7fa6c8,tr(0.42)));
+    const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),1e5), yb=mk(P.yBody,0xf3efe6,{clippingPlanes:[clip]}), yf=mk(P.yBase,0xf3efe6,{clippingPlanes:[clip]});
+    yb.material.side=yf.material.side=THREE.DoubleSide;
+    const bb=new THREE.Box3().setFromObject(yb).union(new THREE.Box3().setFromObject(yf)), bc=bb.getCenter(new THREE.Vector3()), blk=new THREE.Group(), yIn=new THREE.Group();
+    blk.position.copy(bc); yIn.position.copy(bc).negate(); yIn.add(yb,yf); blk.add(yIn); G.add(madre,...cs,blk);
+    const H=P.H, lh=Math.max(13,Math.max(s.L,s.W,s.H)*PM.k*0.085), n=P.cs.length, st=2*Math.PI/n;
+    // radio exterior de la carcasa por dirección (coordenadas del yeso: ángulo en el plano x-y)
+    const rAt=(a0,tol=0.05)=>{ let r=0, z0=1e9, z1=-1e9; P.cs.forEach(c=>{ const T=c.T; for(let i=0;i<T.length;i+=3){ let d=Math.atan2(T[i+1],T[i])-a0; d=Math.atan2(Math.sin(d),Math.cos(d)); if(Math.abs(d)<tol){ r=Math.max(r,Math.hypot(T[i],T[i+1])); z0=Math.min(z0,T[i+2]); z1=Math.max(z1,T[i+2]); } } }); return {r,z0,z1}; };
+    const dark=new THREE.MeshStandardMaterial({color:0x2e2e2e,roughness:0.5,metalness:0.4}), clamps=[];
+    for(let k=0;k<n;k++){ const a=-Math.PI/2+k*st, q=rAt(a,0.06); if(!q.r) continue; [0.3,0.72].forEach(f=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(16,Math.max(6,(q.z1-q.z0)*0.18),26),dark); m.position.set(Math.cos(a)*(q.r+5),q.z0+(q.z1-q.z0)*f,-Math.sin(a)*(q.r+5)); m.rotation.y=a; clamps.push(m); G.add(m); }); }
+    const R0=rAt(0,0.08).r||bb.max.x, Rmax=Math.max(bb.max.x,-bb.min.x,bb.max.z,-bb.min.z);
+    const pourM=new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:0.6,transparent:true,opacity:0.95}), stream=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.8,1,12),pourM);
+    stream.position.x=R0-(PM.TH||30)/2-4; G.add(stream);
+    const ruler=new THREE.Mesh(new THREE.BoxGeometry(5,4,2*Rmax+50),new THREE.MeshStandardMaterial({color:0xc8a06a,roughness:0.7})); G.add(ruler);
+    const airM=new THREE.MeshStandardMaterial({color:0x39c6ff,emissive:0x0a4a66,transparent:true,opacity:0.85,depthWrite:false}), air=new THREE.Group();
+    if(P.airAt){ const ax=P.airAt[0], az=-P.airAt[1], cone=new THREE.Mesh(new THREE.ConeGeometry(6,12,16),airM), stem=new THREE.Mesh(new THREE.CylinderGeometry(2,2,22,10),airM), ch=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,P.Zb,10),airM);
+      cone.position.set(ax,-8,az); stem.position.set(ax,-25,az); ch.position.set(ax,P.Zb/2,az); air.add(cone,stem,ch); G.add(air); }
+    const CAP=['1. Las piezas curvas de la carcasa rodean la madre y se aprietan con prensas','2. UNA sola colada de yeso, despacio, entre la carcasa y la madre','3. Se enrasa el fondo con una regla apoyada en el borde','4. Se quitan las prensas y se abre la carcasa',P.airAt?'5. Aire comprimido por el canal de la madre: se despega del yeso':'5. La madre se despega del yeso','6. El molde de yeso sale entero, en un bloque'];
+    let cap=null, capI=-1, capY=H+lh*4.2; const setCap=i=>{ if(i===capI) return; capI=i; if(cap){ G.remove(cap); cap=null; } if(i<0) return; cap=label3(THREE,CAP[i],lh,true); cap.position.set(0,capY,0); G.add(cap); };
+    const e=x=>x<=0?0:x>=1?1:x*x*(3-2*x), ph=(a,b2)=>e((U-a)/(b2-a)), v=new THREE.Vector3(); let T0=opt.explode??0, U=1, anim=false;
+    const place=()=>{ const inC=anim?1-ph(0,0.1):0, open=Math.max(T0,ph(0.62,0.72)), far=Math.max(inC,open);
+      cs.forEach((m,i)=>{ const a=P.cs[i].mid, d=far*((PM.TH||30)+70); m.position.set(Math.cos(a)*d,0,-Math.sin(a)*d); });
+      const cl=anim?ph(0.1,0.15)*(1-ph(0.58,0.62)):(T0<0.5&&U<0.6?1:0); clamps.forEach(m=>{ m.visible=cl>0.02; m.scale.setScalar(Math.max(0.02,cl)); });
+      // yeso: sube con el plano de recorte durante la colada
+      const lv=bb.min.y+(bb.max.y-bb.min.y+0.5)*ph(0.17,0.52), pouring=U>0.17&&U<0.55; yb.visible=yf.visible=U>0.17;
+      G.updateMatrixWorld(true); yIn.localToWorld(v.set(0,pouring?lv:1e5,0)); clip.constant=pouring?v.y:1e5;
+      stream.visible=anim&&U>0.17&&U<0.52; if(stream.visible){ const top=H+lh*2.6; stream.scale.y=Math.max(1,top-lv); stream.position.y=(top+lv)/2; }
+      ruler.visible=anim&&U>0.52&&U<0.62; ruler.position.set(-Rmax+2*Rmax*ph(0.53,0.61),H+2.5,0);
+      air.visible=anim&&U>0.72&&U<0.86; if(air.visible) air.position.y=Math.sin(U*160)*1.5;
+      const lift=Math.max(T0,ph(0.78,0.88)), flip=anim?ph(0.87,0.98):0;
+      blk.position.set(bc.x,bc.y+lift*(H*0.9+30)+flip*(bb.max.y-bb.min.y)*0.2,bc.z); blk.rotation.x=flip*Math.PI;
+      setCap(anim?(U<0.16?0:U<0.52?1:U<0.62?2:U<0.72?3:U<0.86?4:5):-1); };
+    G.userData={setExplode:t=>{ T0=t; place(); },setProc:u=>{ anim=u>0&&u<1||anim&&u>=1; U=u; place(); },playSelf:true,dur:16000,box:null,
+      plasterMsg:PM.notes.join(' ')+' «▶ Ver proceso»: la carcasa de piezas curvas se cierra con prensas, una sola colada de yeso, se enrasa, se abre la carcasa, la madre se suelta con aire comprimido y el molde sale entero.'};
+    U=1; T0=1; anim=true; place(); anim=false; setCap(-1);   // la caja del visor con el bloque volteado (el final de «Ver proceso»)
     // la maceta terminada (cocida, a tamaño real) a la derecha del molde, con árbol si está marcado (pedido del usuario)
     { const mb=new THREE.Box3().setFromObject(G), big=Math.max(s.L,s.W,s.H), lh=Math.max(13,big*PM.k*0.085), fin=potGroup(THREE,s,b,{tree:!!opt.tree,cut:false}), fb=new THREE.Box3().setFromObject(fin);
       fin.position.set(mb.max.x+big*0.5-fb.min.x,-fb.min.y,(mb.min.z+mb.max.z)/2-(fb.min.z+fb.max.z)/2); G.add(fin); const f2=new THREE.Box3().setFromObject(fin);
       const lab=label3(THREE,`Maceta terminada · ${s.type==='round'?`Ø ${cm(s.L)} × ${cm(s.H)}`:`${cm(s.L)} × ${cm(s.W)} × ${cm(s.H)}`} cm · encoge ${Math.round((1-1/PM.k)*100)} %`,lh,true); lab.position.set((f2.min.x+f2.max.x)/2,f2.max.y+lh*0.6,(f2.min.z+f2.max.z)/2); G.add(lab);
-      const lm=label3(THREE,`Contramolde de yeso (la maceta ${(Math.round((PM.k-1)*1000)/10).toString().replace('.',',')} % más grande)`,lh); lm.position.set((mb.min.x+mb.max.x)/2,mb.max.y+lh*0.6,(mb.min.z+mb.max.z)/2); G.add(lm); }
+      const lm=label3(THREE,`Contramolde de yeso (la maceta ${(Math.round((PM.k-1)*1000)/10).toString().replace('.',',')} % más grande)`,lh); lm.position.set((mb.min.x+mb.max.x)/2,mb.max.y+lh*0.6,(mb.min.z+mb.max.z)/2); G.add(lm); capY=mb.max.y+lh*2.1; }
     G.userData.box=new THREE.Box3().setFromObject(G); T0=opt.explode??0; U=opt.proc??1; place(); return G; }
   // ---------- SELLO PARA LA ARCILLA (sección «Grabado 3D») ----------
   // Sello de mano con el logotipo (sealShape: los mismos contornos de assets/img/logo que el sello de los moldes, con los
@@ -6587,7 +6615,7 @@
     $('v2FotoTree').addEventListener('change',()=>{ if(last3&&V3&&V3.THREE) v2Photo(V3.THREE,last3.s,last3.b); });
     $('v3sPrev').addEventListener('click',sg(u=>u.stepGo(V2A.step-1))); $('v3sNext').addEventListener('click',sg(u=>u.stepGo(V2A.step+1))); $('v3sPlay').addEventListener('click',sg(u=>u.toggle())); }
   $('v3play').addEventListener('click',()=>{ const ud=V3&&V3.pot&&V3.pot.userData; if(!ud||!ud.setProc) return; const t0=performance.now();
-    if(ud.playSelf){ $('v3exp').value=0; ud.setExplode(0); const st=()=>{ const u=Math.min(1,(performance.now()-t0)/6500); $('v3proc').value=u; ud.setProc(u); if(u<1) requestAnimationFrame(st); }; st(); return; }
+    if(ud.playSelf){ $('v3exp').value=0; ud.setExplode(0); const st=()=>{ const u=Math.min(1,(performance.now()-t0)/(ud.dur||6500)); $('v3proc').value=u; ud.setProc(u); if(u<1) requestAnimationFrame(st); }; st(); return; }
     $('v3exp').value=1; ud.setExplode(1);
     const step=()=>{ const dt=(performance.now()-t0)/1000; if(dt<3){ const u=dt/3; $('v3proc').value=u; ud.setProc(u); } else if(dt<4.5){ $('v3proc').value=1; ud.setProc(1); const t=1-(dt-3)/1.5; $('v3exp').value=t; ud.setExplode(t); } else { $('v3exp').value=0; ud.setExplode(0); return; } requestAnimationFrame(step); }; step(); });
   $('v3mold').addEventListener('input',()=>setMode($('v3mold').checked?'mold':(MODE==='mold'||MODE==='skin'?'cement':MODE)));
