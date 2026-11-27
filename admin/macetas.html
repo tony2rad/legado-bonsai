@@ -552,6 +552,7 @@
     {id:'panelcamp',  name:'Rectangular acampanada',       style:'Shakan · Moyogi (paredes abiertas)',         note:'Paredes muy abiertas hacia la boca, panel y moldura inferior. El fondo es bastante menor que la boca.',       type:'rect', L:22, W:16, H:7,   t:0.7, flare:1.4, feet:1,   paper:'A3', rim:'sotoen',  body:'cinturon', corner:'recta',    panel:true, panelStyle:'corte', panelMode:'rehundido', finish:'shudei'},
     {id:'ovallabio',  name:'Ovalada baja con labio',       style:'Yose-ue · Moyogi (ovalada de exposición)',   note:'Óvalo bajo y ancho con labio vuelto y patas discretas. Forma de exposición muy versátil.',                  type:'oval', L:30, W:22, H:5,   t:0.8, flare:0,   feet:0.8, paper:'A3', rim:'sotoen',  body:'liso',     corner:'recta',    finish:'shudei'},
     {id:'cuadpanel',  name:'Cuadrada profunda con panel',  style:'Han-kengai · Kengai (cuadrada con panel)',   note:'Cuadrada honda de esquinas suaves, labio externo y un panel en cada cara.',                                 type:'rect', L:14, W:14, H:9.5, t:0.8, flare:0.6, feet:1.2, paper:'A4', rim:'sotoen',  body:'liso',     corner:'nadekaku', panel:true, panelStyle:'doble', finish:'gres'},
+    {id:'loto',       name:'Semicascada loto',              style:'Han-kengai (hexagonal con paneles, loto)',   note:'Hexagonal honda de paredes inclinadas, labio ancho, un panel rehundido en cada cara y una pata de bloque en cada esquina (réplica de una maceta de referencia de terracota).', type:'hex', L:20, W:20, H:11, t:0.8, flare:1.6, flareC:1.4, feet:1.0, paper:'A3', rim:'sotoen', body:'liso', corner:'recta', panel:true, panelStyle:'recto', panelMode:'rehundido', allFeet:true, finish:'shudei'},
     {id:'chinaremaches',name:'Rectangular china con remaches', style:'Moyogi · Shakan (estilo chino de Yixing)',       note:'Barro púrpura sin esmalte: esquinas entrantes en arco, paredes que se abren hacia un labio vuelto, cinturón bajo con una fila de remaches y patas de voluta.', type:'rect', L:28, W:20, H:9.5, t:0.8, flare:0.8, feet:1.4, paper:'A3', rim:'sotoen', body:'cinturon', corner:'mokko', finish:'zisha', belt:0.75, studs:'rivets'},
     {id:'lunaroca',   name:'Media luna de roca',           style:'Bunjin · Shakan (media luna, cuerno alto)',     note:'Losa de roca curvada como una luna creciente: cuerno alto a la izquierda, borde irregular y textura de piedra. Se hace en Impresión 3D.', type:'luna', L:30, W:17, H:17, t:0.7, flare:0, feet:0, paper:'A3', rim:'kittate', body:'liso', corner:'recta', finish:'roca', lunaC:0.38, lunaR:0.5},
     {id:'lunaconcha', name:'Media luna baja (concha)',     style:'Moyogi · Shakan (concha de roca, baja)',        note:'Concha de arenisca baja y abierta, con un cuerno que se levanta a la izquierda y el borde ondulado. Se hace en Impresión 3D.', type:'luna', L:30, W:20, H:12, t:0.7, flare:0, feet:0, paper:'A3', rim:'kittate', body:'liso', corner:'recta', finish:'arenisca', lunaC:0.36, lunaR:0.55}
@@ -672,7 +673,8 @@
     s.c=Math.min(25,Math.max(8,Math.min(s.L,s.W)*0.12)); // corner size
     if(s.corner==='mokko') s.c=Math.min(40,Math.max(12,Math.min(s.L,s.W)*0.18));
     s.mode=(document.querySelector('input[name=mode]:checked')||{}).value||'clay'; s.printable=s.mode==='print'; if(s.mode==='skin'){ s.mode='mold'; s.skinMode=true; s.skin=+$('skinT').value||10; s.moldParts=2; s.moldAuto=false; const sty=$('skinType').value; s.skinCups=sty==='copas'; s.skinGlove=sty==='guante'; if(s.skinCups) s.skin=12; if(s.skinGlove||s.skinCups){ s.moldClick=false; s.sealPart=false; s.sealMode='up'; } }
-    if(s.mode==='mold'&&!s.skinMode) s.sealPart=false;   // Molde 3D: el logotipo es parte de la placa o de la plantilla, no un inserto (pedido del usuario)
+    if(s.mode==='mold'&&!s.skinMode) s.sealPart=false;
+    s.allFeet=(()=>{ try{ return !!(current&&current.allFeet&&current.type===s.type); }catch(e){ return false; } })();   // Molde 3D: el logotipo es parte de la placa o de la plantilla, no un inserto (pedido del usuario)
     if(s.mode==='pskin'){ s.mode='plaster'; s.pskinMode=true; }
     // MEDIA LUNA: se dibuja e imprime como un óvalo canónico que lunaGroup() curva (cuernos, borde de roca); fuera de
     // Impresión 3D no hay plantillas ni moldes para ella y se usa su óvalo de base, con aviso
@@ -1395,7 +1397,7 @@
   // Centros de las patas de bloque (cemento, o arcilla con «bloque»): los usan el visor y el molde de vaciado.
   function blockFeet(s){
     const lb=s.L/2-s.flare, wb=s.W/2-s.flare, f=footSize(s.L,s.W), N=SHP(s);
-    if(N){ const Rb=lb/Math.cos(Math.PI/N)*0.82, a0=Math.PI/2+Math.PI/N, out=[]; for(let k=0;k<N;k+=2){ const a=a0+k*2*Math.PI/N; out.push([Rb*Math.cos(a),Rb*Math.sin(a)]); } return out; }
+    if(N){ const Rb=lb/Math.cos(Math.PI/N)*0.82, a0=Math.PI/2+Math.PI/N, out=[]; for(let k=0;k<N;k+=s.allFeet?1:2){ const a=a0+k*2*Math.PI/N; out.push([Rb*Math.cos(a),Rb*Math.sin(a)]); } return out; }   // allFeet (modelo «loto»): una pata en cada esquina
     // la pata nunca sobresale del fondo: en esquinas cortadas, redondeadas o entrantes se mete lo justo para quedar dentro
     if(s.type==='rect'){ const inset=s.c*({sumiiri:1.05,mokko:0.75,sumikiri:0.5,nadekaku:0.3}[s.corner]||0); return [[-1,-1],[1,-1],[-1,1],[1,1]].map(([sx,sz])=>[sx*(lb-inset-f/2-2),sz*(wb-inset-f/2-2)]); }
     const k=s.type==='round'?3:4; return Array.from({length:k},(_,i)=>{ const a=(k===3?Math.PI/2:Math.PI/4)+i*2*Math.PI/k; return [(lb-s.t)*0.72*Math.cos(a),(wb-s.t)*0.72*Math.sin(a)]; });
@@ -2176,7 +2178,7 @@
   const sealDepth=s=>{ const D=s.mode==='mold'&&!s.skinMode&&!s.printable&&!s.plasterMode?MOLD.SEAL_CEM:MOLD.SEAL_DEPTH; return s.feet>0?Math.max(0.6,Math.min(D,s.feet-1)):D; };
   function computeSeal(s,notes,inner){
     if((s.mat!=='cement'&&!s.printable&&!s.plasterMode)||!s.seal||s.seal==='none') return null;
-    const key=JSON.stringify([!!s.plasterMode,s.plasterMode?s.pCast:0,SEAL_MIN,!!inner,inner?s.pBase:0,!!s.printable,s.type,s.L,s.W,s.H,s.t,s.flare,s.feet,s.foot,s.base,s.rim,s.lip,s.body,s.corner,s.c,s.lobes,s.seal,!!s.sealCenter]);
+    const key=JSON.stringify([!!s.plasterMode,s.plasterMode?s.pCast:0,SEAL_MIN,!!inner,inner?s.pBase:0,!!s.printable,s.type,s.L,s.W,s.H,s.t,s.flare,s.feet,s.foot,s.base,s.rim,s.lip,s.body,s.corner,s.c,s.lobes,s.seal,!!s.sealCenter,!!s.allFeet]);
     let hit=SEAL_CACHE.get(key);
     if(!hit){ hit=computeSealRaw(s,inner); if(hit.ok) SEAL_CACHE.set(key,hit); }
     if(notes) notes.push(...hit.notes);
@@ -2656,7 +2658,20 @@
       notes.push(`Mortero por maceta ≈ ${Lt(mort*1.08)} L (con 8 % de más): primero ≈ ${Lt(floorV*1.1)} L para el fondo y las patas, después el resto por las paredes. Vinchas (pinzas binder de 25 mm): ${clips} (${Math.max(2,Math.ceil((H-ft)/50))} por cada unión de paredes y una por pared para el puente).`);
       if(dC>s.flare+0.05) notes.push(`El núcleo lleva ${MOLD.DRAFT}° de salida para poder sacarlo: la cavidad es ${cm(dC-s.flare)} cm más estrecha abajo.`);
       if(s.rim==='uchien') notes.push('El labio interno no se puede moldear (el núcleo no saldría): el núcleo se hace recto.');
-      if(s.panel) notes.push('El panel decorativo no se moldea: pégalo o tállalo después.');
+      // PANELES REHUNDIDOS (modelo «loto»): cada pared de la cáscara lleva por dentro el panel en relieve, con los cantos en bisel
+      // (el mismo de Impresión 3D, espejado hacia la maceta): deja el panel hundido ~1,9 mm en el cemento y sale al separar la pared
+      // hacia afuera; de pie, el bisel de abajo queda a unos 58° (sin soportes). En relieve o inciso no se moldea.
+      if(s.panel&&PAN.mode==='rehundido'&&(s.type==='rect'||SHP(s))){ const hb=H-ft, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ph=(hb-lh0)*PAN.ph, yc=ft+(hb-lh0)/2, tilt=Math.atan2(s.flare,hb), N2=SHP(s), faces=[];
+        if(N2){ const a0=Math.PI/2+Math.PI/N2, side=2*(s.L/2-s.flare*0.5)*Math.tan(Math.PI/N2); for(let k=0;k<N2;k++){ const am=a0+(k+0.5)*2*Math.PI/N2; faces.push([side,Math.cos(am),Math.sin(am),s.L/2]); } }
+        else { faces.push([s.L,0,1,s.W/2],[s.L,0,-1,s.W/2]); if(PAN.where==='todas') faces.push([s.W,1,0,s.L/2],[s.W,-1,0,s.L/2]); }
+        let nP=0; faces.forEach(([fw,nx,nz,half])=>{ const w=fw*PAN.pw, subs=panelSubpaths(0,0,w,ph).map(d=>samplePath(d,72).map(([x,y])=>[x,-y])), off=half-s.flare*0.5;
+          const sh=new THREE.Shape(); subs[0].forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y)); if(subs[1]){ const ho=new THREE.Path(); subs[1].forEach(([x,y],i)=>i?ho.lineTo(x,y):ho.moveTo(x,y)); sh.holes.push(ho); }
+          const g=new THREE.ExtrudeGeometry(sh,{depth:0.5,bevelEnabled:true,bevelThickness:1.9,bevelSize:3,bevelOffset:-3,bevelSegments:1}).toNonIndexed(), o=new THREE.Object3D(); o.position.set(nx*off,yc,nz*off); o.rotation.y=Math.atan2(nx,nz); o.rotateX(tilt); o.updateMatrix();
+          g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(o.matrix,new THREE.Matrix4().makeScale(1,1,-1).multiply(new THREE.Matrix4().makeTranslation(0,0,-0.5))));
+          let am=Math.atan2(nz,nx); const pn=pans.find(q=>{ let a=am; while(a<q.a0) a+=2*Math.PI; return a<=q.a1; }); if(!pn){ g.dispose(); return; }
+          const Pp=g.attributes.position.array; for(let i=0;i<Pp.length;i++) pn.A.T.push(Pp[i]); g.dispose(); nP++; });
+        if(nP) notes.push(`Paneles rehundidos: ${nP} pared${nP>1?'es':''} lleva${nP>1?'n':''} el panel en relieve por dentro (cantos en bisel); el cemento sale con el panel hundido unos 2 mm y la pared se separa hacia afuera sin trabarse.`); }
+      else if(s.panel) notes.push('El panel decorativo no se moldea en relieve ni inciso: pégalo o tállalo después (rehundido sí se moldea).');
       const dowR=[]; for(let i=0;i<parts.length;i++){ const pt=parts[i]; if(!/^(cBase|cCore|cBridge)$/.test(pt.key)) continue; const sp=splitToFit(THREE,pt,s,seal); if(!sp) continue; parts.splice(i,1,...sp.parts); i+=sp.parts.length-1; dowR.push(...sp.dowels); notes.push(sp.note); }
       const dowK=[...dowR,...new Set(dowR)].sort((a,c)=>c-a);
       if(dowK.length){ const A=adder(), flat=(u,v,w)=>[u,v,w]; dowK.forEach((r,i)=>prism(A,circle([3+(i%8)*(DOWEL.dia+5),3+Math.floor(i/8)*(DOWEL.dia+5)],r-0.2,24),[],0,DOWEL.len,flat)); parts.push({key:'kit',name:'Espigas de unión de los trozos',file:'cascara-espigas',T:A.T,print:'flat',color:0x888888,explode:[0,0,0]}); }
@@ -5483,7 +5498,7 @@
   function baseHint(){ const h=$('baseHint'); if(!h) return; const v=cementBase(+$('H').value,+$('feet').value,+$('L').value,+$('W').value,+$('t').value); h.textContent=`calculado por resistencia: ${String(v).replace('.',',')} cm (losa apoyada en las paredes, carga ×2 al apoyar, mortero fino con fibra a 2,5 MPa; nunca más delgado que la pared)`; }
   // estilo de pata que acompaña a cada modelo: formales → escalonada; informales → nube; inclinados y pequeños → cuña;
   // cascadas y raíces expuestas → voluta; bandejas, literati y ovaladas bajas → puente
-  const FOOT_BY={chokkan:'escalon',moyogi:'nube',shakan:'cuna',kengai:'voluta',hankengai:'voluta',bunjin:'puente',mame:'cuna',shohin:'cuna',fukinagashi:'cuna',yose:'puente',ishitsuki:'puente',sokan:'nube',neagari:'voluta',kusamono:'puente',rokkaku:'nube',hakkaku:'voluta',rinka:'nube',panelbaja:'nube',panelcamp:'escalon',ovallabio:'puente',cuadpanel:'escalon',chinaremaches:'voluta'};
+  const FOOT_BY={loto:'bloque',chokkan:'escalon',moyogi:'nube',shakan:'cuna',kengai:'voluta',hankengai:'voluta',bunjin:'puente',mame:'cuna',shohin:'cuna',fukinagashi:'cuna',yose:'puente',ishitsuki:'puente',sokan:'nube',neagari:'voluta',kusamono:'puente',rokkaku:'nube',hakkaku:'voluta',rinka:'nube',panelbaja:'nube',panelcamp:'escalon',ovallabio:'puente',cuadpanel:'escalon',chinaremaches:'voluta'};
   function applyPreset(id){
     const p=PRESETS.find(x=>x.id===id); if(!p){ current=null; render(); return; }
     current=p; const clay=$('matClay').checked;
@@ -5491,7 +5506,7 @@
     $('rim').value=p.rim; $('body').value=p.body; $('corner').value=p.corner; $('foot').value=FOOT_BY[p.id]||'nube'; $('panel').checked=!!p.panel; $('panelStyle').value=p.panelStyle||'ventana'; $('panelMode').value=p.panelMode||'relieve'; $('panelW').value=60; $('panelH').value=58; $('panelWhere').value='todas'; $('lobes').value=p.lobes||0; if(p.finish&&(clay||p.type==='luna')) $('finish').value=p.finish; $('beltPos').value=p.belt>0.5?'0.75':'0.5'; $('rivets').value=p.studs==='rivets'?'rivets':'none'; $('pDeco').value=p.studs||'none'; if(p.type==='luna'){ $('lunaC').value=Math.round(p.lunaC*100); $('lunaR').value=Math.round(p.lunaR*100); } $('lip').value=p.L<=12?0.4:0.6;
     if(clay){ $('t').value=p.t; $('flare').value=p.flare; }
     else {
-      $('t').value=cementWall(p); $('flare').value=p.type==='oval'?0:0.5; $('base').value=cementBase(p.H,p.feet,p.L,p.W||p.L,cementWall(p)); baseHint();
+      $('t').value=cementWall(p); $('flare').value=p.type==='oval'?0:(p.flareC??0.5); $('base').value=cementBase(p.H,p.feet,p.L,p.W||p.L,cementWall(p)); baseHint();
       const lip=p.rim==='sotoen'?(p.L<=12?0.8:1.2):0;
       const tallest=Math.max(p.W+lip+0.6, p.H+3);
       if(tallest>17.6&&$('paper').value!=='single') $('paper').value='A3';
