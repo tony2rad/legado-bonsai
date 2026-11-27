@@ -695,13 +695,14 @@
       s.pCast=Math.max(3,Math.min(12,+$('pCast').value||6));
       s.studs=$('pDeco').value; if(s.studs==='panel'){ s.panel=true; s.studs='none'; }
       if(s.panel&&!(s.type==='rect'||SHP(s))){ s.plasterNotes.push('Panel decorativo: en yeso solo en macetas rectangulares o poligonales (paredes planas).'); s.panel=false; }
-      if(s.panel){ if(PAN.where==='todas') s.plasterNotes.push('Panel solo en las paredes largas: en las cortas quedaría enganchado al abrir las mitades.'); if(PAN.mode!=='relieve') s.plasterNotes.push('Panel en relieve: rehundido o inciso no salen del molde; si los quieres, tállalos en la maceta en cuero.'); PAN.where='largas'; PAN.mode='relieve'; }
+      if(s.panel&&s.pskinMode){ if(PAN.mode==='inciso') s.plasterNotes.push('Panel inciso: la madre no lo lleva (es solo una línea); márcalo a mano en la maceta en cuero.'); }
+      else if(s.panel){ if(PAN.where==='todas') s.plasterNotes.push('Panel solo en las paredes largas: en las cortas quedaría enganchado al abrir las mitades.'); if(PAN.mode!=='relieve') s.plasterNotes.push('Panel en relieve: rehundido o inciso no salen del molde; si los quieres, tállalos en la maceta en cuero.'); PAN.where='largas'; PAN.mode='relieve'; }
       if(s.studs==='rivets'&&s.body!=='cinturon') s.plasterNotes.push('Remaches: sin cinturón van como una fila de tachones a media altura.');
       if(s.v2Mode){ s.v2Drain=$('v2Drain').checked; s.pCollar='integrada'; s.pSplit='dos'; s.pModel='macizo'; s.pFloor='impreso'; s.pWalls='impresas'; }
-      if(s.pskinMode){ s.pNumDWas=s.pNumD; s.pCollar='integrada'; s.sealPart=false; s.pNumD='none'; s.studs='none'; s.panel=false; s.pSplit='auto'; s.pModel='macizo';
+      if(s.pskinMode){ s.pNumDWas=s.pNumD; s.pCollar='integrada'; s.sealPart=false; s.pNumD='none'; s.studs='none'; s.pSplit='auto'; s.pModel='macizo';
         // panza o cinturón (hexagonal, octogonal, cascada, tambor…): el cuerpo de yeso de UNA pieza no saldría hacia arriba de la madre;
         // el contramolde hace el cuerpo recto y lo avisa (para conservarlos, «Molde de yeso» con el cuerpo en dos mitades)
-        if(s.body!=='liso'){ s.plasterNotes.push(`Cuerpo recto: la ${s.body==='panza'?'panza':'el cinturón'} no sale de un cuerpo de yeso de una pieza, así que el contramolde hace las paredes rectas (la maceta terminada del visor ya se ve así). Para conservar ${s.body==='panza'?'la panza':'el cinturón'}, usa «Molde de yeso», que parte el cuerpo en dos mitades.`); s.body='liso'; } }
+        if(s.body!=='liso'){ s.plasterNotes.push(`Cuerpo recto: ${s.body==='panza'?'la panza':'el cinturón'} no sale de un cuerpo de yeso de una pieza, así que el contramolde hace las paredes rectas (la maceta terminada del visor ya se ve así). Para conservar ${s.body==='panza'?'la panza':'el cinturón'}, usa «Molde de yeso», que parte el cuerpo en dos mitades.`); s.body='liso'; } }
       s.sprig={motif:$('spMotif').value,w:Math.max(20,Math.min(200,+$('spW').value||60)),d:Math.max(0.5,Math.min(6,+$('spD').value||2)),frame:$('spFrame').value,curve:$('spCurve').value==='pot',inv:$('spInv').checked,soft:({fino:0.4,medio:0.6,suave:1.6})[$('spSoft').value]||0.8,text:$('spText').value.trim()}; if(s.pskinMode) s.sprig={motif:'none'}; }
     if(!s.plasterMode&&!s.printable&&s.mat==='clay'&&s.body==='cinturon'&&$('rivets').value==='rivets') s.studs='rivets';   // en arcilla se pegan a mano
     s.pLip=$('pLip').value; s.pFeet=$('pFeet').value; s.pFit=$('pFit').value; s.pIn=$('pIn').value; s.inSeal=$('pSeal').value==='none'?'C':$('pSeal').value; s.tClay=s.t;
@@ -1787,7 +1788,7 @@
         const grp=new THREE.Group();
         if(PAN.mode==='inciso'){ subs.forEach(P=>{ const gl=new THREE.BufferGeometry().setFromPoints(P.concat([P[0]]).map(([x,y])=>new THREE.Vector3(x,y,0.5))); grp.add(new THREE.Line(gl,lmat)); }); }
         else { const sh=new THREE.Shape(); subs[0].forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y)); if(subs[1]){ const ho=new THREE.Path(); subs[1].forEach(([x,y],i)=>i?ho.lineTo(x,y):ho.moveTo(x,y)); sh.holes.push(ho); }
-          const bev=relief&&s.printable, m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,bev?{depth:0.5,bevelEnabled:true,bevelThickness:1.9,bevelSize:3,bevelOffset:-3,bevelSegments:1}:{depth:relief?2.4:0.7,bevelEnabled:false}),pmat); m.position.z=relief?-0.5:-0.2; grp.add(m); }   // en bisel (versión para imprimir): cantos a 55°, sin voladizo
+          const bev=relief&&s.printable, bs=Math.max(3,1.9/Math.tan(Math.max(0.2,40*Math.PI/180-Math.abs(tilt)))), m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,bev?{depth:0.5,bevelEnabled:true,bevelThickness:1.9,bevelSize:bs,bevelOffset:-bs,bevelSegments:1}:{depth:relief?2.4:0.7,bevelEnabled:false}),pmat); m.position.z=relief?-0.5:-0.2; grp.add(m); }   // en bisel (versión para imprimir): cantos a 55°, sin voladizo
         grp.position.set(nx*off,yc,nz*off); grp.rotation.y=Math.atan2(nx,nz); grp.rotateX(tilt); G.add(grp);
       });
     }
@@ -3566,7 +3567,7 @@
     const vol=T=>Math.abs(stlOrient(T).volume);
     const band=(A,R)=>{ for(let i=0;i<R.length-1;i++){ const L1=R[i].loop, L2=R[i+1].loop, m=L1.length; for(let j=0;j<m;j++){ const q=(j+1)%m; A.quad([L1[j][0],R[i].Y,L1[j][1]],[L1[q][0],R[i].Y,L1[q][1]],[L2[q][0],R[i+1].Y,L2[q][1]],[L2[j][0],R[i+1].Y,L2[j][1]]); } } };
     // ¿cuerpo en una pieza? Con panza o cinturón el hueco tiene contrasalida y la maceta no saldría hacia arriba
-    const deco=!!(s.studs&&s.studs!=='none')||!!s.panel, canOne=s.body==='liso'&&!deco, one=!deco&&(s.pSplit==='una'||(s.pSplit!=='dos'&&canOne));
+    const deco=!!(s.studs&&s.studs!=='none')||!!s.panel, canOne=s.body==='liso'&&(!deco||!!s.pskinMode&&!(s.studs&&s.studs!=='none')), one=s.pskinMode?canOne:!deco&&(s.pSplit==='una'||(s.pSplit!=='dos'&&canOne));
     if(deco&&!one) notes.push('Con panel, tachones o remaches el cuerpo va en dos mitades: esos relieves salen al abrir las mitades hacia los lados.');
     if(s.pSplit==='una'&&!canOne) notes.push('Cuerpo en una pieza con '+(s.body==='panza'?'panza':'cinturón')+': la maceta tendrá que salir forzando el yeso; conviene elegir «Dos mitades».');
     if(!one&&s.pSplit!=='dos'&&!deco) notes.push('Cuerpo en dos mitades: con '+(s.body==='panza'?'panza':'cinturón')+' la maceta no saldría hacia arriba de un bloque de una pieza.');
@@ -4083,8 +4084,24 @@
       if(!canOne){ notes.push('Contramolde de yeso: con panza o cinturón el cuerpo de yeso no sale hacia arriba de la madre. Para esta maceta usa la sección «Molde de yeso» (cuerpo en dos mitades).'); PS={empty:true}; }
       else { const lev0=[...(COL?[]:[{x:ext[0][0],Y:Ytop}]),...ext.map(([x,y])=>({x,Y:Math.max(0,(Hb-y)*k)}))]; lev0[lev0.length-1].Y=0;
         const lev=[]; lev0.forEach(l=>{ const z=PT+Ytop-l.Y; if(!lev.length||z-lev[lev.length-1].z>0.05) lev.push({x:l.x,z}); });
+        // PANEL DECORATIVO en la madre (el usuario no podía ponerlo): la madre es rígida y sale del bloque de yeso hacia su
+        // fondo, así que el borde del panel que roza al desmoldar va en RAMPA LARGA (largo = hondo / tan(inclinación de la pared)
+        // × 1,25): al levantar el yeso, la pared inclinada se separa más rápido de lo que sube la rampa. Rehundido = rampa larga
+        // en el borde de abajo del panel (del lado de las patas); en relieve = en el de arriba (del lado del labio). La maceta
+        // de barbotina sale igual, y además encoge. Los otros bordes, 3 mm. Anillos cada 1 mm en la maceta.
+        const PF=s.panel&&PAN.mode!=='inciso'?panelFrames(s):[];
+        if(PF.length){ const D=[]; for(let i=0;i<lev.length-1;i++){ const a=lev[i], c=lev[i+1], q=Math.max(1,Math.ceil((c.z-a.z)/1)); for(let j=0;j<q;j++) D.push({x:a.x+(c.x-a.x)*j/q,z:a.z+(c.z-a.z)*j/q}); } D.push(lev[lev.length-1]); lev.length=0; lev.push(...D); }
         const xb=lev[lev.length-1].x, nPot=lev.length; lev.push({x:xb,z:ZL1},{x:xb,z:Ztop});
         const potL=lev.map(l=>mir(ringAt(l.x))), inL=lev.map(l=>mir(ringAt(l.x+TH/k))), Z=lev.map(l=>l.z), J=lev.length;
+        if(PF.length){ const rel=PAN.mode==='relieve', v3=new THREE.Vector3();
+          const PI=PF.map(fr=>{ const tn=Math.max(1e-3,Math.tan(Math.abs(fr.tilt))), dep=Math.min(1.9,fr.ph*0.6*tn/1.25), M=panelMatrix(THREE,fr); return {fr,M,I:M.clone().invert(),dep,rL:Math.max(3,dep/tn*1.25)}; }), ok=PI.filter(f=>f.dep>=0.6);
+          const sdist=(P,q)=>{ let ins=false, md=1e9; for(let a=0,b2=P.length-1;a<P.length;b2=a++){ const A1=P[a], B1=P[b2]; if((A1[1]>q[1])!==(B1[1]>q[1])&&q[0]<(B1[0]-A1[0])*(q[1]-A1[1])/(B1[1]-A1[1])+A1[0]) ins=!ins; const ex=B1[0]-A1[0], ey=B1[1]-A1[1], l2=ex*ex+ey*ey||1, u=Math.max(0,Math.min(1,((q[0]-A1[0])*ex+(q[1]-A1[1])*ey)/l2)); md=Math.min(md,Math.hypot(q[0]-A1[0]-u*ex,q[1]-A1[1]-u*ey)); } return ins?md:-md; };
+          const vdist=(P,q)=>{ let up=1e9, dn=1e9; for(let a=0,b2=P.length-1;a<P.length;b2=a++){ const A1=P[a], B1=P[b2]; if((A1[0]>q[0])===(B1[0]>q[0])) continue; const y=A1[1]+(B1[1]-A1[1])*(q[0]-A1[0])/(B1[0]-A1[0]); if(y>=q[1]) up=Math.min(up,y-q[1]); else dn=Math.min(dn,q[1]-y); } return {up,dn}; };
+          const dent=(p,z)=>{ for(const f of ok){ v3.set(p[0]/k,(PT+Ytop-z)/k+s.feet,-p[1]/k).applyMatrix4(f.I); if(Math.abs(v3.z)>4) continue; const P=f.fr.subs[0], d=sdist(P,[v3.x,v3.y]); if(d<=0) continue;
+            const vd=vdist(P,[v3.x,v3.y]), fac=Math.min(1,d/3,(rel?vd.up:vd.dn)/f.rL); v3.z+=(rel?1:-1)*f.dep*fac; v3.applyMatrix4(f.M); return [v3.x*k,-v3.z*k]; } return null; };
+          for(let j=0;j<nPot;j++) potL[j]=potL[j].map(q=>dent(q,Z[j])||q);
+          if(ok.length) notes.push(`Panel decorativo ${rel?'en relieve':'rehundido'} en ${ok.length} cara${ok.length>1?'s':''} de la madre, ${String(Math.round(ok[0].dep*10)/10).replace('.',',')} mm, con el borde ${rel?'de arriba':'de abajo'} en rampa de ${Math.round(ok[0].rL)} mm: así la madre sale del yeso sin trabarse (la pared se separa al levantar) y la maceta también.`);
+          if(ok.length<PI.length) notes.push('Panel decorativo: en paredes casi rectas no sale del yeso de una pieza (necesita inclinación); dale «Inclinación» a la maceta o usa «Molde de yeso» con el cuerpo en dos mitades.'); }
         // radios por dirección, con el filtro de 40° hacia arriba y hacia abajo (solo agranda: más yeso, nunca menos)
         const radT=dirs=>{ const R=inL.map(L=>radii(L,dirs)), t=Math.tan(40*Math.PI/180);
           for(let i=0;i<dirs.length;i++){ for(let j=1;j<J;j++) R[j][i]=Math.max(R[j][i],R[j-1][i]-t*(Z[j]-Z[j-1])); for(let j=J-1;j>0;j--) R[j-1][i]=Math.max(R[j-1][i],R[j][i]-t*(Z[j]-Z[j-1])); }
@@ -5273,7 +5290,7 @@
     if($('cemAnim').classList.contains('big')&&!(s.mode==='cement'&&$('cemSys').value==='mano')) $('caBig').click(); $('baseF').hidden=clay||!!s.plasterMode; $('boardF').hidden=clay; syncStlUI(clay); $('moldBox').hidden=s.mode!=='mold'||s.obj==='mesa';
     { const cas=s.moldSys==='cascara'&&!s.skinMode; $('moldSysF').hidden=!!s.skinMode; $('shAnim').hidden=!cas||s.obj==='mesa'; ['moldParts','moldWall','moldCore','moldJoin','moldClick','moldClip','moldBase','moldPlate'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=cas; }); } $('skinBox').hidden=!s.skinMode||s.obj==='mesa'; $('silBox').hidden=!s.skinMode||s.obj==='mesa'; if(!$('silBox').hidden) silPanel(s,b); $('v2DrainF').hidden=!s.v2Mode; $('skLeadC').hidden=!s.skinCups; $('skLeadG').hidden=!s.skinGlove; $('skLeadM').hidden=!!(s.skinGlove||s.skinCups); $('skinTF').hidden=!!s.skinCups; ['sealMode','moldClick','moldPlate','sealPart'].forEach(id=>{ const el=$(id); if(el){ el.disabled=!!(s.skinMode&&(s.skinGlove||s.skinCups)); el.title=el.disabled?'No aplica al guante: sin placa de patas; el logotipo sale en relieve desde la silicona':''; } }); if(s.mode==='mold'&&!s.skinMode&&s.moldSys==='cascara'&&s.obj!=='mesa') prepareSeal(s).then(()=>shellAnim(s,b)).catch(()=>{}); else if($('shAnim').classList.contains('big')) $('shBig').click();
     if(s.skinMode&&s.obj!=='mesa') prepareSeal(s).then(()=>skinAnim(s,b)).catch(()=>{}); else if($('skAnim').classList.contains('big')) $('skBig').click(); $('moldParts').closest('label').hidden=!!s.skinMode||s.moldSys==='cascara'; $('plasterBox').hidden=s.mode!=='plaster'; { const pk=!!s.pskinMode, v2=!!s.v2Mode; ['pSplit','pModel','pFloor','pWalls','pEscOwn','pNumD','pNum','pDeco','pCollar','pLipP'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=pk||v2&&!['pNumD','pNum','pDeco'].includes(id); }); ['sprigBox','btnEscKit','btnNumKit','btnWallKit'].forEach(id=>{ if($(id)) $(id).hidden=pk||v2&&(id==='btnEscKit'||id==='btnWallKit'); }); $('pskinLead').hidden=!pk; $('v2Lead').hidden=!v2; $('v2Foto').hidden=!v2||!(v2Photo.st&&v2Photo.st.r); $('plasterLead').hidden=pk||v2; $('plasterSum').textContent=pk?'Contramolde de yeso':v2?'Molde de yeso v2: tapón y dos mitades':'Molde de yeso para barbotina'; } $('sprigBox').hidden=s.mode!=='plaster'; $('pObj').closest('label').hidden=s.mode==='plaster'; $('printBox').hidden=s.mode!=='print'||s.obj==='mesa'; $('tableBox').hidden=!((s.mode==='print'||s.mode==='mold')&&s.obj==='mesa'); $('btnTableStl').hidden=s.mode!=='print'; $('btnTableMold').hidden=s.mode!=='mold'; $('pInF').hidden=!(s.mode==='print'&&s.obj!=='mesa'); $('pSealF').hidden=!(s.mode==='print'||s.mode==='plaster'||s.mode==='mold'&&s.obj==='mesa'); $('printerBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; $('sealPartF').hidden=s.mode==='print'||(s.mode==='mold'&&!s.skinMode); $('calcBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; if(s.mode==='print'||s.mode==='plaster'){ $('clayOpts').hidden=s.mode!=='plaster'; $('shrinkF').hidden=true; }
-    if(s.mode==='mold'&&s.obj!=='mesa') $('clayOpts').hidden=false;   // panel decorativo también en Molde 3D y en Cemento y silicona
+    if((s.mode==='mold'||s.mode==='print')&&s.obj!=='mesa') $('clayOpts').hidden=false;   // panel decorativo también en Molde 3D y en Cemento y silicona
     $('moldPartsHint').textContent=s.moldAuto?(s.autoBeds?`elegido: ${autoTxt(s)} · ${s.autoInfo.n} cama${s.autoInfo.n>1?'s':''} de la ${s.bedName} (${s.autoBeds[2]} con 2 mitades, ${s.autoBeds[4]} con 4 cuartos)`:'se decide al ver el molde en 3D o al descargarlo'):'';
     $('tLabel').innerHTML=clay?'Grosor de la placa de arcilla <b>cm</b>':'Pared cemento <b>cm</b>';
     { const f1=x=>String(Math.round(x*10)/10).replace('.',','), ln=Math.round(s.pT/0.42); $('t').closest('label').hidden=s.printable||!!s.plasterMode;
@@ -5407,8 +5424,11 @@
         set('H',`cavidad de ${cm(b.core)} de hondo`); set('t',''); set('shrink',''); set('feet',''); set('lip',s.rim==='kittate'?'sin labio':'');
       }
       if(s.plasterMode){ set('L',`maceta cocida · hueco del molde en crudo ${cm(s.L*s.pk)}`); set('W',s.type==='round'?'igual al diámetro':SHP(s)?'igual: medida entre caras':`maceta cocida · hueco del molde ${cm(s.W*s.pk)}`); set('H',`maceta cocida · hueco del molde ${cm(s.H*s.pk)}`); set('feet',`en crudo ${cm(s.feet*s.pk)}`); set('lip','');
-        $('h_pCast').textContent=`colar ≈ ${castMin(s)} min · en crudo ${String(Math.round(s.pCast*s.pk*10)/10).replace('.',',')} mm`; $('panelMode').value='relieve'; $('panelWhere').value='largas'; $('panelMode').disabled=true; $('panelWhere').disabled=true; }
-      $('t').closest('label').hidden=!!s.plasterMode; $('shrinkF').hidden=!clay||!!s.plasterMode; $('clayBuild').hidden=!!s.plasterMode||s.mode==='mold'; $('plantBox').hidden=!!s.plasterMode||s.mode==='mold'; $('nest').closest('label').hidden=!!s.plasterMode||s.mode==='mold'; $('clayOpts').querySelector('h2').hidden=!!s.plasterMode||s.mode==='mold';
+        $('h_pCast').textContent=`colar ≈ ${castMin(s)} min · en crudo ${String(Math.round(s.pCast*s.pk*10)/10).replace('.',',')} mm`; if(!s.pskinMode){ $('panelMode').value='relieve'; $('panelWhere').value='largas'; } }
+      // el molde de yeso de mitades solo admite panel en relieve en las paredes largas; en el resto de secciones (y en el
+      // contramolde) los selectores quedan libres: antes se quedaban bloqueados al salir de yeso
+      $('panelMode').disabled=$('panelWhere').disabled=!!s.plasterMode&&!s.pskinMode;
+      $('t').closest('label').hidden=!!s.plasterMode; $('shrinkF').hidden=!clay||!!s.plasterMode; { const noClay=!!s.plasterMode||s.mode==='mold'||s.mode==='print'; $('clayBuild').hidden=noClay; $('plantBox').hidden=noClay; $('nest').closest('label').hidden=noClay; $('clayOpts').querySelector('h2').hidden=noClay; }
       $('clayOpts').querySelector('h2').textContent=s.plasterMode?'Panel decorativo (en relieve, paredes largas)':'Construcción en placas';
       renderFicha(s,b); renderReco(s,b,guard);
       if(s.plasterMode) $('h_pThick').textContent=$('pThick').value==='auto'?`${s.pThick} mm para esta maceta`:`recomendado ${recPlaster(s)} mm para esta maceta`;
