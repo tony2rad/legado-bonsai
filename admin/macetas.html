@@ -338,7 +338,7 @@
     </details>
     <details class="gloss" id="plasterBox" open hidden style="border:1px solid var(--line);border-radius:8px;padding:8px 10px">
       <summary id="plasterSum">Molde de yeso para barbotina</summary>
-      <p class="mold-lead" id="pskinLead" hidden>Se arma como el contramolde de silicona: la <b>madre</b> (la maceta agrandada, boca abajo, con patas y logotipo) va impresa con su placa y la rodea una <b>carcasa en dos mitades</b> que calza en la placa y se cierra con <b>ganchos de presión</b>. Una sola armada: <b>colada 1</b> el cuerpo del molde (con el <b>aro del zócalo</b> puesto), quitas el aro, jabón, <b>colada 2</b> el fondo encima. Abres la carcasa y salen las dos piezas de yeso, que encajan exactas. Se imprime una vez y sirve para muchos moldes; la carcasa conviene en PETG.</p>
+      <p class="mold-lead" id="pskinLead" hidden>Se arma como el contramolde de silicona: la <b>madre</b> (la maceta agrandada, boca abajo, con patas y logotipo) va impresa con su placa y la rodea una <b>carcasa en dos mitades</b> que calza en la placa y se cierra con <b>ganchos de presión</b>. Una sola armada y <b>una sola colada</b>: llenas de yeso hasta el borde, enrasas, abres la carcasa y la madre sale con <b>aire comprimido</b>. Queda el molde entero en un bloque. En macetas grandes la carcasa va en 4, 6 u 8 piezas curvas con prensas. Se imprime una vez y sirve para muchos moldes; la carcasa conviene en PETG.</p>
       <p class="mold-lead" id="v2Lead" hidden><b>Molde de yeso v2</b>: tres piezas de yeso para colar barbotina con la maceta <b>boca arriba</b>. Las <b>dos mitades</b> (iguales, con llaves de bola y junta en V) bajan hasta la mesa y <b>abrazan el tapón</b> del fondo, que tiene el borde inclinado 12°: lo centran y lo traban. La barbotina entra por un <b>cuello de llenado</b> de 2,5 cm que se corta a ras del labio. Se imprimen dos cajas con <b>filos para pinzas de resorte</b>: la de las mitades (un tablero que se cuela dos veces, dos tablas de cabecera y dos de extremo) y la del tapón (tablero del fondo y anillo inclinado).</p>
       <p class="mold-lead" id="plasterLead">El molde de yeso tiene al menos <b>dos piezas</b>, para poder desmontarlo: el <b>cuerpo</b> (un bloque con el hueco de toda la maceta, abierto por la boca y por abajo) y el <b>fondo</b> (patas y logotipo). Se imprime una <b>caja por pieza</b>, con el positivo dentro: en la caja 1 la maceta boca abajo, en la caja 2 la base con las patas. Cuelas yeso en cada caja, fragua, lo sacas y esa es la pieza. Para desmoldar se quita el fondo y la maceta sale hacia arriba (o se empuja desde abajo). Con panza o cinturón el cuerpo va en dos mitades iguales con llaves, hechas en una misma caja que se cuela dos veces (tres piezas de yeso, dos cajas). Colada por drenaje: la pared la da el tiempo (6–8 mm en 15–25 min).</p>
       <div class="grid2">
@@ -1901,7 +1901,7 @@
     $('v3finish').value=$('finish').value;
   }
   function dims3(s,b){
-    if(s.plasterMode){ const k=s.pk, f=x=>cm(x*k), two=s.type==='rect'||s.type==='oval'; return [`Madre   ${s.type==='round'?'Ø '+f(s.L):two?f(s.L)+' × '+f(s.W):f(s.L)+' e/caras'} × ${f(s.H)} cm (maceta × ${k.toFixed(3).replace('.',',')})`,`Cocida  ${s.type==='round'?'Ø '+cm(s.L):two?cm(s.L)+' × '+cm(s.W):cm(s.L)+' e/caras'} × ${cm(s.H)} cm · encoge ${Math.round((1-1/k)*100)} %`,`Yeso    ${s.pSplit==='dos'||s.panel||(s.studs&&s.studs!=='none')||(s.pSplit!=='una'&&s.body!=='liso')?'mitades A y B + fondo':'cuerpo de una pieza + fondo'} · pared ${cm(s.pThick)} cm`,`Colada  por drenaje: pared y fondo de ${String(s.pCast).replace('.',',')} mm en ≈ ${castMin(s)} min`,`Hondo útil ≈ ${cm(s.H-s.feet-s.pCast)} cm (cocida)`].join('\n'); }
+    if(s.plasterMode){ const k=s.pk, f=x=>cm(x*k), two=s.type==='rect'||s.type==='oval'; return [`Madre   ${s.type==='round'?'Ø '+f(s.L):two?f(s.L)+' × '+f(s.W):f(s.L)+' e/caras'} × ${f(s.H)} cm (maceta × ${k.toFixed(3).replace('.',',')})`,`Cocida  ${s.type==='round'?'Ø '+cm(s.L):two?cm(s.L)+' × '+cm(s.W):cm(s.L)+' e/caras'} × ${cm(s.H)} cm · encoge ${Math.round((1-1/k)*100)} %`,`Yeso    ${s.pskinMode?'un bloque, una sola colada':s.pSplit==='dos'||s.panel||(s.studs&&s.studs!=='none')||(s.pSplit!=='una'&&s.body!=='liso')?'mitades A y B + fondo':'cuerpo de una pieza + fondo'} · pared ${cm(s.pThick)} cm`,`Colada  por drenaje: pared y fondo de ${String(s.pCast).replace('.',',')} mm en ≈ ${castMin(s)} min`,`Hondo útil ≈ ${cm(s.H-s.feet-s.pCast)} cm (cocida)`].join('\n'); }
     if(s.obj==='mesa'&&(s.mode==='print'||s.mode==='mold')) return [`Mesa    ${{4:'cuadrada',6:'hexagonal',8:'octogonal'}[s.tN]} · ${cm(s.tW)} cm entre caras`,`Esquinas ${cm(s.tW/Math.cos(Math.PI/s.tN))} cm`,`Alto    ${cm(s.tH)} cm · cubierta ${cm(s.tTop)} cm`,`Faldón  ${cm(s.tApron)} × ${cm(s.tApT)} cm · ${s.tFret==='no'?'sin calado':'calado en rombos'}`,`Patas   ${s.tFoot==='recta'?'rectas':'de voluta'} de ${cm(s.tLeg)} cm`].join('\n');
     const clay=s.mat==='clay', kf=1-s.shrink/100, two=s.type==='rect'||s.type==='oval', L=[];
     L.push(`Boca    ${s.type==='round'?'Ø '+cm(s.L):two?cm(s.L)+' × '+cm(s.W):cm(s.L)+' e/caras'} cm`);
@@ -4072,11 +4072,13 @@
     // los mismos de la caja del fondo) va impresa con su PLACA; alrededor, una CARCASA en dos mitades (± x) que sigue el perfil
     // de la maceta a la distancia del yeso (TH; el radio no baja ni sube más de 40° por capa, así se imprime de pie sin
     // soportes), calza con una ranura en V en el lomo en V de la placa y se cierra con ganchos de presión en dos pestañas por
-    // junta. Colada 1 = cuerpo del molde hasta PB mm sobre la cara de arriba de la madre; el ARO DEL ZÓCALO (pared de 1,68 mm
-    // sobre el borde de esa cara) reserva el hueco del zócalo. Se quita el aro, jabón de moldes, y colada 2 = fondo, en la misma
-    // carcasa, hasta su borde: las dos piezas de yeso encajan exactas porque se cuelan una contra la otra.
+    // junta (en macetas grandes, 4, 6 u 8 piezas curvas). Una sola colada hasta el borde de la carcasa.
     let PS=null;
-    if(s.pskinMode){ const PT=5, CT=3, FW=14, FT=4, m=72, Zb=PT+Ytop, ZL1=Zb+PB, Ztop=ZL1+ftk+TH, mir=L=>L.map(([x,z])=>[x,-z]), keep=parts.filter(p=>p.key==='cajaCol'||p.key==='colNucleo');
+    // UNA SOLA COLADA (pedido del usuario con un video de Willow Bonsai Ceramics: carcasa de piezas curvas selladas y apretadas
+    // con prensas alrededor de la madre, una colada de yeso, se enrasa el fondo, se quita la carcasa y la madre sale con AIRE
+    // COMPRIMIDO): el molde de yeso es UN bloque (antes cuerpo + fondo con el aro del zócalo entre dos coladas). ZL1 queda a
+    // 0,5 mm de la base de la madre (sin zócalo); la madre lleva un canal de aire de Ø 3,2 mm de la placa a su cara de arriba.
+    if(s.pskinMode){ const PT=5, CT=3, FW=14, FT=4, m=72, Zb=PT+Ytop, ZL1=Zb+0.5, Ztop=ZL1+ftk+TH, mir=L=>L.map(([x,z])=>[x,-z]), keep=parts.filter(p=>p.key==='cajaCol'||p.key==='colNucleo');
       notes.splice(nSeal); parts.length=0; boxes.length=0;
       if(!canOne){ notes.push('Contramolde de yeso: con panza o cinturón el cuerpo de yeso no sale hacia arriba de la madre. Para esta maceta usa la sección «Molde de yeso» (cuerpo en dos mitades).'); PS={empty:true}; }
       else { const lev0=[...(COL?[]:[{x:ext[0][0],Y:Ytop}]),...ext.map(([x,y])=>({x,Y:Math.max(0,(Hb-y)*k)}))]; lev0[lev0.length-1].Y=0;
@@ -4105,29 +4107,37 @@
             prism(A,P,[],0,FT,(u,v,w)=>[u*d[0]+w*tn[0],u*d[1]+w*tn[1],v]); });
           return A.T; };
         const fitXY=T=>{ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; for(let i=0;i<T.length;i+=3){ x0=Math.min(x0,T[i]); x1=Math.max(x1,T[i]); y0=Math.min(y0,T[i+1]); y1=Math.max(y1,T[i+1]); } const dx=x1-x0, dy=y1-y0, bx=(s.bedX||330)-1, by=(s.bedY||320)-1; return (dx<=bx&&dy<=by)||(dx<=by&&dy<=bx); };
-        let CS=[[-Math.PI/2,Math.PI/2],[Math.PI/2,3*Math.PI/2]].map(([a,b2])=>({T:sector(a,b2),mid:(a+b2)/2}));
-        if(!CS.every(c=>fitXY(c.T))) CS=[[-Math.PI/2,0],[0,Math.PI/2],[Math.PI/2,Math.PI],[Math.PI,3*Math.PI/2]].map(([a,b2])=>({T:sector(a,b2),mid:(a+b2)/2}));
+        // piezas curvas de la carcasa: 2, 4, 6 u 8 (las macetas muy grandes), cada junta con sus pestañas para prensas
+        let CS=null; for(const nS of [2,4,6,8]){ const st=2*Math.PI/nS; CS=Array.from({length:nS},(_,q)=>{ const a=-Math.PI/2+q*st; return {T:sector(a,a+st),mid:a+st/2}; }); if(CS.every(c=>fitXY(c.T))) break; }
         const NPc=CS.length;
         // placa con el lomo en V (bajo el eje de la pared de la carcasa) y la madre encima
         const MF=144, angF=Array.from({length:MF},(_,i)=>2*Math.PI*i/MF), dirF=angF.map(a=>[Math.cos(a),Math.sin(a)]), RF=radT(dirF), MD=adder();
         const PO=angF.map((a,i)=>[(RF[0][i]+CT+4)*Math.cos(a),(RF[0][i]+CT+4)*Math.sin(a)]);
-        prism(MD,PO,[],0,PT,id);   // la placa sobresale 4 mm de la carcasa (antes 8): menos piel en la pieza más grande
+        // canal de aire: el punto libre más cercano al centro de la cara de arriba de la madre, a 10 mm del borde y lejos (6 mm) de
+        // patas, logotipo y granitos; Ø 3,2 mm de la placa a la cara de arriba (al colar se tapa arriba con cinta)
+        let air=null; { const silT=potL[nPot-1], inn=inset(silT,10), pin=(L,q)=>{ let c=false; for(let i=0,j=L.length-1;i<L.length;j=i++){ const a=L[i], b2=L[j]; if((a[1]>q[1])!==(b2[1]>q[1])&&q[0]<(b2[0]-a[0])*(q[1]-a[1])/(b2[1]-a[1])+a[0]) c=!c; } return c; };
+          const FV=[], FT2=[]; if(fondoFeat){ const T0=fondoFeat.T; for(let i=0;i<T0.length;i+=9) FT2.push([[T0[i],T0[i+1]],[T0[i+3],T0[i+4]],[T0[i+6],T0[i+7]]]); for(let i=0;i<T0.length;i+=3) FV.push([T0[i],T0[i+1]]); }
+          const inTri=(q,[a,b2,c])=>{ const d=(b2[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b2[1]-a[1]); if(Math.abs(d)<1e-9) return false; const l1=((q[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(q[1]-a[1]))/d, l2=((b2[0]-a[0])*(q[1]-a[1])-(q[0]-a[0])*(b2[1]-a[1]))/d; return l1>=0&&l2>=0&&l1+l2<=1; };
+          let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; inn.forEach(([x,y])=>{ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); });
+          const cand=[]; for(let x=x0;x<=x1;x+=2) for(let y=y0;y<=y1;y+=2) cand.push([x,y]); cand.sort((a,c)=>Math.hypot(a[0],a[1])-Math.hypot(c[0],c[1]));
+          for(const q of cand){ if(!pin(inn,q)) continue; if(FV.some(v=>Math.hypot(v[0]-q[0],v[1]-q[1])<6)) continue; if(FT2.some(tr=>inTri(q,tr))) continue; air=q; break; } }
+        const airL=air?Array.from({length:20},(_,i)=>{ const a=i/20*2*Math.PI; return [air[0]+1.6*Math.cos(a),air[1]+1.6*Math.sin(a)]; }):null;
+        const airP=air?Array.from({length:20},(_,i)=>{ const a=i/20*2*Math.PI; return [air[0]+1.7*Math.cos(a),air[1]+1.7*Math.sin(a)]; }):null;   // la placa, 0,1 mm más ancha: sin caras coincidentes con el canal del cuerpo
+        prism(MD,PO,airP?[airP]:[],0,PT,id);   // la placa sobresale 4 mm de la carcasa (antes 8): menos piel en la pieza más grande
         const iPl=MD.T.length;
         { const sc=[[-0.8,-0.3],[0.8,-0.3],[0,0.8]], R=angF.map((a,i)=>sc.map(([dr,dz])=>P3(RF[0][i]+CT/2+dr,PT+dz,a)));
           for(let i=0;i<MF;i++){ const i2=(i+1)%MF; for(let q=0;q<3;q++){ const q2=(q+1)%3; MD.quad(R[i][q],R[i][q2],R[i2][q2],R[i2][q]); } } }
         { const R=[{L:potL[0],z:PT-0.3},...potL.slice(0,nPot).map((L,j)=>({L,z:Z[j]}))];
           for(let j=0;j<R.length-1;j++){ const L1=R[j].L, L2=R[j+1].L, q=L1.length; for(let i=0;i<q;i++){ const i2=(i+1)%q; MD.quad([L1[i][0],L1[i][1],R[j].z],[L1[i2][0],L1[i2][1],R[j].z],[L2[i2][0],L2[i2][1],R[j+1].z],[L2[i][0],L2[i][1],R[j+1].z]); } }
-          fill2D(MD,R[0].L,[],(u,v)=>[u,v,R[0].z]); fill2D(MD,R[R.length-1].L,[],(u,v)=>[u,v,Zb]); }
+          fill2D(MD,R[0].L,airL?[airL]:[],(u,v)=>[u,v,R[0].z]); fill2D(MD,R[R.length-1].L,airL?[airL]:[],(u,v)=>[u,v,Zb]);
+          if(airL) for(let i=0;i<airL.length;i++){ const a=airL[i], c=airL[(i+1)%airL.length]; MD.quad([a[0],a[1],R[0].z],[c[0],c[1],R[0].z],[c[0],c[1],Zb],[a[0],a[1],Zb]); } }
         if(fondoFeat) for(let i=0;i<fondoFeat.T.length;i+=3) MD.T.push(fondoFeat.T[i],fondoFeat.T[i+1],fondoFeat.T[i+2]-fondoFeat.zt+Zb);
-        // aro del zócalo: pared de 1,68 mm sobre el borde de la cara de arriba de la madre, con un escalón a PB mm (hasta ahí
-        // llega la colada 1); se quita antes de la colada 2
-        const sil=potL[nPot-1], AR=adder(); prism(AR,sil,[inset(sil,1.68)],Zb,ZL1,id); prism(AR,inset(sil,0.8),[inset(sil,1.68)],ZL1-0.3,ZL1+6,id);
         // el yeso (no se imprime): cuerpo entre la carcasa y la madre hasta ZL1; fondo = el zócalo y la losa hasta el borde
         const RIF=RF, potF=potL.map(L=>radii(L,dirF)), YB=adder(), YF=adder(), ringP=(R,z)=>R.map((r,i)=>P3(r,z,angF[i]));
         for(let j=0;j<J-2;j++){ const o1=ringP(RIF[j],Z[j]), o2=ringP(RIF[j+1],Z[j+1]), i1=ringP(potF[Math.min(j,nPot-1)],Z[j]), i2=ringP(potF[Math.min(j+1,nPot-1)],Z[j+1]);
           for(let i=0;i<MF;i++){ const q=(i+1)%MF; YB.quad(o1[i],o1[q],o2[q],o2[i]); YB.quad(i1[q],i1[i],i2[i],i2[q]); } }
         [[0,Z[0]],[J-2,Z[J-2]]].forEach(([j,z])=>{ const o=ringP(RIF[j],z), ii=ringP(potF[Math.min(j,nPot-1)],z); for(let i=0;i<MF;i++){ const q=(i+1)%MF; YB.quad(o[i],o[q],ii[q],ii[i]); } });
-        prism(YF,sil,[],Zb,ZL1+0.2,id); prism(YF,angF.map((a,i)=>[RIF[J-1][i]*Math.cos(a),RIF[J-1][i]*Math.sin(a)]),[],ZL1,Ztop,id);
+        const sil=potL[nPot-1]; prism(YF,sil,[],Zb,ZL1+0.2,id); prism(YF,angF.map((a,i)=>[RIF[J-1][i]*Math.cos(a),RIF[J-1][i]*Math.sin(a)]),[],ZL1,Ztop,id);
         const vB=vol(YB.T)/1e6, vF=vol(YF.T)/1e6;
         const shift=(T,dz)=>{ const o=T.slice(); for(let i=2;i<o.length;i+=3) o[i]-=dz; return o; };
         // MADRE PARTIDA (el usuario: el corte partía el logotipo y los trozos no tenían por dónde unirse): si no cabe, se corta a lo
@@ -4161,14 +4171,14 @@
             list.push({key:'madreY',name:`Madre con su placa · trozo ${q+1} de ${nP}${hasLogo?' (con el logotipo)':''}`,file:`yeso-contramolde-madre-trozo-${q+1}de${nP}`,T:A.T,map:id,color:0xb98c5a,piece:q}); }
           return {list,n:nP,nd,logoOk}; })();
         if(madreParts.n) notes.push(`Madre en ${madreParts.n} trozos${seal&&madreParts.logoOk?` con los cortes fuera del logotipo${madreParts.n===3?' (va entero en el trozo del centro)':''}`:''}, unidos por ${madreParts.nd} cola${madreParts.nd>1?'s':''} de milano en la placa (a cada lado de la maceta, con 0,15 mm de holgura): encaja cada cola bajando un trozo sobre el otro en una mesa plana y pega las caras del cuerpo con cianoacrilato o epoxi. Lija y sella la junta antes de colar.`);
-        if(NPc===4) notes.push('La carcasa va en 4 cuartos para caber en la cama: cada junta lleva sus dos pestañas para ganchos de presión, como las juntas de las mitades.');
+        if(NPc>2) notes.push(`La carcasa va en ${NPc} piezas curvas para caber en la cama: cada junta lleva sus dos pestañas para prensas o ganchos de presión, como en el video de referencia.`);
         parts.push(...madreParts.list,
           ...CS.map((c,i)=>({key:'carcasaY',name:`Carcasa, ${NPc===2?'mitad':'cuarto'} ${i+1} de ${NPc} (de pie)`,file:`yeso-contramolde-carcasa-${i+1}`,T:shift(c.T,PT),map:id,color:0x7fa6c8})),
-          {key:'aroZocalo',name:'Aro del zócalo (se quita entre las dos coladas)',file:'yeso-contramolde-aro-zocalo',T:shift(AR.T,Zb),map:id,color:0xd9a441},...keep);
+          ...keep);
         const nc=Math.max(2,Math.ceil((Ztop-PT)/50)), c1=x=>(Math.round(x)/10).toFixed(1).replace('.',','), f1=x=>x.toFixed(1).replace('.',',');
-        PS={madre:MD.T,cs:CS,aro:AR.T,yBody:YB.T,yBase:YF.T,PT,Zb,ZL1,Ztop,vB,vF,clips:NPc*2*nc,ncl:nc,H:Ztop};
-        notes.push(`Contramolde de yeso: una sola armada y dos coladas. La madre (la maceta agrandada, boca abajo, con patas y logotipo arriba) va impresa con su placa; la carcasa en 2 mitades la rodea a ${TH} mm (el grosor del yeso), calza en el lomo en V de la placa y se cierra con ${PS.clips} ganchos de presión (${nc} por pestaña${NPc===4?'; va en 4 cuartos':''}). Colada 1, cuerpo: ≈ ${f1(vB)} L de yeso hasta el escalón del aro del zócalo (${PB} mm sobre la base de la madre). Quita el aro, pasa jabón de moldes y colada 2, fondo: ≈ ${f1(vF)} L hasta el borde de la carcasa. Alto total ${c1(Ztop)} cm.`);
-        notes.push('Imprime la carcasa en PETG: el yeso se calienta a 40–50 °C al fraguar y la pared de 3 mm de PLA se puede deformar. La madre y el aro pueden ir en PLA.');
+        PS={madre:MD.T,cs:CS,aro:null,yBody:YB.T,yBase:YF.T,PT,Zb,ZL1,Ztop,vB,vF,clips:NPc*2*nc,ncl:nc,H:Ztop,air:!!air,single:true,ncs:NPc};
+        notes.push(`Contramolde de yeso de UNA SOLA COLADA: la madre (la maceta agrandada, boca abajo, con patas y logotipo arriba) va impresa con su placa; la carcasa en ${NPc} piezas curvas la rodea a ${String(TH).replace('.',',')} mm (el grosor del yeso), calza en el lomo en V de la placa y se cierra con ${PS.clips} prensas o ganchos (${nc} por pestaña). Una colada de ≈ ${f1(vB+vF)} L de yeso hasta el borde de la carcasa, enrasada: sale el molde entero en un bloque, con la boca abajo. Alto total ${c1(Ztop)} cm.${air?' La madre lleva un canal de aire: al desmoldar, sopla aire comprimido por debajo de la placa y la madre se despega del yeso.':''}`);
+        notes.push('Imprime la carcasa en PETG: el yeso se calienta a 40–50 °C al fraguar y la pared de 3 mm de PLA se puede deformar. La madre puede ir en PLA.');
         notes.push(`La reserva de ${PL.spare} mm va en la madre, sobre el borde: el cuerpo de yeso la incluye y el borde de la maceta se recorta en cuero por la marca.`);
         if(s.pNumDWas&&s.pNumDWas!=='none') notes.push('Número del molde: en el contramolde no hay fichas; si quieres numerarlo, márcalo a lápiz en el yeso.'); } }
     // MOLDE DE YESO v2 (s.v2Mode; propuesta del usuario: «la forma correcta como quería los moldes de yeso»): tres piezas de
@@ -4388,9 +4398,8 @@
   // a su posición de uso y llega al molde; así se ve que el fondo se usa volteado y que el zócalo entra en el cuerpo.
   // Sección «Piso y paredes»: la caja armada (piso opaco, paredes translúcidas); «Armado ↔ Desarmado» abre las paredes
   const boxKitState=s=>Object.assign({},s,{boxKit:s.cajaDims||{L:330,W:260,H:150},pWalls:'impresas',pFloor:'impreso'});
-  // CONTRAMOLDE DE YESO en el visor: placa y madre, la carcasa en dos mitades (translúcida), el aro del zócalo y las dos coladas.
-  // «▶ Ver proceso» (setProc, u = 0 → 1): colada 1 (cuerpo), se quita el aro, colada 2 (fondo), se abre la carcasa y se levantan
-  // las dos piezas de yeso. «Armado ↔ Desarmado» abre la carcasa y separa las piezas.
+  // CONTRAMOLDE DE YESO en el visor: placa y madre, la carcasa de piezas curvas (translúcida) y una sola colada.
+  // «▶ Ver proceso» (setProc, u = 0 → 1): el yeso sube hasta el borde, se abre la carcasa y se levanta el bloque de yeso. «Armado ↔ Desarmado» abre la carcasa y separa las piezas.
   // MOLDE DE YESO v2 en el visor: la animación del armado paso a paso del generador del usuario (Estudio STL): la cámara va a
   // cada caja, las piezas impresas llegan una por una (bajan y aparecen), el yeso sube al colarlo (un plano de corte que asciende)
   // y al final las dos mitades se cierran alrededor del tapón y entra la barbotina. Tres carriles en fila: caja del tapón, caja de
@@ -4499,16 +4508,16 @@
     const toV=T=>{ const A=new Float32Array(T.length); for(let i=0;i<T.length;i+=3){ A[i]=T[i]; A[i+1]=T[i+2]; A[i+2]=-T[i+1]; } return A; };
     const mk=(T,color,extra)=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(toV(T),3)); g.computeVertexNormals(); return new THREE.Mesh(g,new THREE.MeshStandardMaterial(Object.assign({color,roughness:0.75,side:THREE.DoubleSide,flatShading:true},extra||{}))); };
     if(!P||P.empty){ G.userData={setExplode(){},box:new THREE.Box3(new THREE.Vector3(-120,0,-120),new THREE.Vector3(120,80,120)),plasterMsg:PM.notes.join(' ')}; return G; }
-    const tr=o=>({transparent:true,opacity:o,depthWrite:false}), madre=mk(P.madre,0xb98c5a), cs=P.cs.map(c=>mk(c.T,0x7fa6c8,tr(0.42))), aro=mk(P.aro,0xd9a441), yb=mk(P.yBody,0xf3efe6,tr(0.75)), yf=mk(P.yBase,0xe9e2d2,tr(0.75));
-    G.add(madre,...cs,aro,yb,yf);
+    const tr=o=>({transparent:true,opacity:o,depthWrite:false}), madre=mk(P.madre,0xb98c5a), cs=P.cs.map(c=>mk(c.T,0x7fa6c8,tr(0.42))), yb=mk(P.yBody,0xf3efe6,tr(0.75)), yf=mk(P.yBase,0xf3efe6,tr(0.75));
+    G.add(madre,...cs,yb,yf);
     const e=x=>x<=0?0:x>=1?1:x*x*(3-2*x); let T0=opt.explode??0, U=1;
     const place=()=>{ const op=Math.max(T0,e((U-0.78)/0.12)), lift=Math.max(T0,e((U-0.9)/0.1));
       cs.forEach((m,i)=>{ const a=P.cs[i].mid; m.position.set(Math.cos(a)*op*80,0,-Math.sin(a)*op*80); });
-      yb.visible=U>0.04; yb.material.opacity=0.75*Math.min(1,(U-0.04)/0.2); aro.visible=U<0.46; aro.position.y=e((U-0.34)/0.12)*(P.H*0.6);
-      yf.visible=U>0.5; yf.material.opacity=0.75*Math.min(1,(U-0.5)/0.2);
-      yb.position.y=lift*(P.H*0.35); yf.position.y=lift*(P.H*0.9); };
+      // una sola colada: el yeso sube entero (cuerpo y fondo a la vez) y sale como un bloque
+      yb.visible=U>0.04; yb.material.opacity=0.75*Math.min(1,(U-0.04)/0.3); yf.visible=U>0.3; yf.material.opacity=0.75*Math.min(1,(U-0.3)/0.3);
+      yb.position.y=lift*(P.H*0.5); yf.position.y=lift*(P.H*0.5); };
     G.userData={setExplode:t=>{ T0=t; place(); },setProc:u=>{ U=u; place(); },playSelf:true,box:null,
-      plasterMsg:PM.notes.join(' ')+' «▶ Ver proceso»: colada 1 (cuerpo), se quita el aro del zócalo, colada 2 (fondo), se abre la carcasa y salen las dos piezas.'};
+      plasterMsg:PM.notes.join(' ')+' «▶ Ver proceso»: una sola colada de yeso hasta el borde de la carcasa, se abre la carcasa y el molde sale entero (la madre se despega con aire).'};
     U=1; T0=1; place();
     // la maceta terminada (cocida, a tamaño real) a la derecha del molde, con árbol si está marcado (pedido del usuario)
     { const mb=new THREE.Box3().setFromObject(G), big=Math.max(s.L,s.W,s.H), lh=Math.max(13,big*PM.k*0.085), fin=potGroup(THREE,s,b,{tree:!!opt.tree,cut:false}), fb=new THREE.Box3().setFromObject(fin);
@@ -4929,26 +4938,29 @@
     return nestLoops(pathLoops(G.d,sc,cx-gx*sc,cy+NUM.h/2)); }
   // hueco (o ficha, con d < 0) de ancho w y alto h con chaflán en las dos esquinas de arriba (y menor)
   const slotPoly=(cx,cy,d)=>{ const w=NUM.w/2+d, h=NUM.th/2+d, c=NUM.ch; return [[cx-w+c,cy-h],[cx+w-c,cy-h],[cx+w,cy-h+c],[cx+w,cy+h],[cx-w,cy+h],[cx-w,cy-h+c]]; };
-  // LEEME del contramolde de yeso: piezas, materiales, armado, las dos coladas y el desmolde
-  function pskinLeeme(PM,s,nm,dims){ const P=PM.ps||{}, f1=x=>x.toFixed(1).replace('.',','), PB=PL.plinth;
+  // LEEME del contramolde de yeso: piezas, materiales, armado, la colada única y el desmolde
+  function pskinLeeme(PM,s,nm,dims){ const P=PM.ps||{}, f1=x=>x.toFixed(1).replace('.',','), V=(P.vB||0)+(P.vF||0);
     if(PM.empty) return [`CONTRAMOLDE DE YESO — ${nm} ${dims}`,'',...PM.notes];
     return [`CONTRAMOLDE DE YESO PARA BARBOTINA — ${nm} ${dims}`,`Legado Bonsai · generado el ${new Date().toLocaleDateString('es-EC')}`,'',
-      'Una sola armada y dos coladas. La carcasa (dos mitades) rodea la madre: la maceta agrandada, boca abajo, impresa con su placa. Colada 1 = cuerpo del molde de yeso; colada 2 = fondo, encima, en la misma carcasa. Las dos piezas de yeso encajan exactas porque se cuelan una contra la otra.',
+      `Una sola armada y UNA SOLA COLADA. La carcasa (${P.ncs||2} piezas curvas) rodea la madre: la maceta agrandada, boca abajo, impresa con su placa. Se llena de yeso hasta el borde, se enrasa, se abre la carcasa y la madre sale con aire comprimido: queda el molde entero en un bloque, con el hueco de la maceta y el logotipo al fondo.`,
       `La maceta va agrandada un ${(Math.round((PM.k-1)*1000)/10).toString().replace('.',',')} % (la barbotina encoge ${Math.round((1-1/PM.k)*100)} % al secar y cocer). Pared de yeso de ${PM.TH} mm.`,'',
       'PIEZAS QUE SE IMPRIMEN (una vez; sirven para muchos moldes de yeso)',...PM.parts.map(p=>'  - '+p.name),
-      '  La carcasa en PETG (el yeso se calienta a 40–50 °C al fraguar); la madre y el aro pueden ir en PLA. Relleno: madre con 3 perímetros y CÚBICO ADAPTATIVO al 10 % (no lightning: en una pieza alta sus ramitas sueltas se despegan y la boquilla las tumba; el cúbico es una red continua amarrada a las paredes en cada capa); carcasa con 2 perímetros y 15 %; aro al 100 %. El 3MF ya trae esos ajustes.','  En PETG: elige PETG en «Filamento del 3MF» (el 3MF sale con 240 °C y la cama a 70 °C); seca el filamento 6–8 h a 65 °C si lleva días abierto (el PETG húmedo hace hilos y gotas que la boquilla arrastra y pueden tumbar el relleno); en placa lisa usa pegamento en barra como separador, porque el PETG se pega demasiado. Si una pieza vino en trozos, junta los trozos con las espigas y pégalos una sola vez.','',
-      'MATERIALES',`  - Yeso cerámico: colada 1 ≈ ${f1(P.vB)} L de yeso líquido y colada 2 ≈ ${f1(P.vF)} L (en total ≈ ${f1((P.vB+P.vF)*0.9)} kg de yeso con ${f1((P.vB+P.vF)*0.63)} L de agua; 100 de yeso por 63–70 de agua).`,
-      `  - ${P.clips} ganchos de presión (pinzas tipo binder de 25 mm): ${P.ncl} en cada una de las 4 pestañas.`,'  - Jabón de moldes (o vaselina), cinta doble faz, una regla para enrasar y un poco de plastilina.','',
-      'ARMAR (unos 5 minutos)','  1. Pasa jabón de moldes por la madre, por la placa y por dentro de la carcasa.',
-      '  2. Pon el aro del zócalo sobre la cara de arriba de la madre (la base de la maceta), con su borde alineado con el borde de la madre, y fíjalo con dos tiras de cinta doble faz.',
-      `  3. Cierra las dos mitades de la carcasa sobre la placa: la ranura de abajo de cada mitad calza en el lomo en V. Junta las pestañas y apriétalas con los ganchos (${P.ncl} por pestaña). Si alguna junta gotea, pasa un dedo de plastilina por fuera.`,'',
-      'COLADA 1 · CUERPO DEL MOLDE',`  4. Mezcla ≈ ${f1(P.vB)} L de yeso (espolvorea el yeso sobre el agua, espera un minuto y mezcla sin batir aire). Vierte despacio por un costado, entre la carcasa y la madre, hasta el escalón del aro del zócalo (${PB} mm sobre la base de la madre). No dejes caer yeso dentro del aro.`,
-      '  5. Espera a que fragüe (30–40 min: se calienta y se pone mate). Quita el aro del zócalo: queda el hueco del zócalo con las patas, el logotipo y los granitos de la madre al fondo.',
-      '  6. Pasa jabón de moldes por la cara de arriba del yeso y por las paredes del hueco (tres manos, retirando la espuma con una esponja), para que la colada 2 no se pegue.','',
-      'COLADA 2 · FONDO DEL MOLDE',`  7. Mezcla ≈ ${f1(P.vF)} L de yeso y llena hasta el borde de la carcasa. Enrasa con una regla apoyada en el borde: esa cara es la base de apoyo del molde.`,'  8. Espera 40–60 min.','',
-      'DESMOLDE','  9. Quita los ganchos y abre las dos mitades de la carcasa hacia los lados.','  10. Levanta el fondo de yeso. Después levanta el cuerpo: sale hacia arriba porque la maceta se abre hacia la boca.',
-      '  11. Limpia la madre, la carcasa y el aro: sirven para el siguiente molde. Deja secar el molde de yeso 7–10 días antes de colar barbotina.','',
-      'COLAR LA MACETA',`  Arma el molde (el zócalo del fondo entra en el cuerpo), llena de barbotina por la boca, espera unos ${castMin(s)} min para una pared de ${String(s.pCast||6).replace('.',',')} mm, vacía el sobrante y abre cuando la pieza suelte del molde.`,'',
+      '  La carcasa en PETG (el yeso se calienta a 40–50 °C al fraguar); la madre puede ir en PLA. Relleno: madre con 3 perímetros y CÚBICO ADAPTATIVO al 10 % (no lightning: en una pieza alta sus ramitas sueltas se despegan); carcasa con 2 perímetros y 15 %. El 3MF ya trae esos ajustes.','  En PETG: elige PETG en «Filamento del 3MF» (240 °C y cama a 70 °C); seca el filamento 6–8 h a 65 °C si lleva días abierto; en placa lisa usa pegamento en barra como separador. Si una pieza vino en trozos, júntalos con las colas de milano y pégalos una sola vez.',
+      '  Lija suave la madre (sus líneas de capa se copian en el yeso) y séllala con goma laca o barniz: así suelta mejor.','',
+      'MATERIALES',`  - Yeso cerámico: ≈ ${f1(V)} L de yeso líquido en una sola colada (≈ ${f1(V*0.9)} kg de yeso con ${f1(V*0.63)} L de agua; 100 de yeso por 63–70 de agua).`,
+      `  - ${P.clips} prensas pequeñas o ganchos de presión (pinzas tipo binder de 25 mm): ${P.ncl} en cada pestaña.`,
+      '  - Sellador: silicona o plastilina para las juntas de la carcasa y el pie; jabón de moldes; una regla dentada para enrasar; cinta adhesiva.'+(P.air?' Una pistola de aire comprimido (compresor) para sacar la madre.':''),'',
+      'ARMAR (unos 5 minutos)','  1. Pasa jabón de moldes (o desmoldante) por la madre, por la placa y por dentro de la carcasa.',
+      ...(P.air?['  2. Tapa con un trocito de cinta el agujero del canal de aire en la cara de arriba de la madre (para que no entre yeso).']:[]),
+      `  3. Cierra las piezas de la carcasa sobre la placa: la ranura de abajo de cada una calza en el lomo en V. Junta las pestañas y apriétalas con las prensas (${P.ncl} por pestaña).`,
+      '  4. Sella bien: un cordón de silicona o plastilina por fuera en cada junta y en el pie de la carcasa. Tiene que quedar estanca: el yeso líquido se escapa por cualquier rendija.','',
+      'COLADA (una sola)',`  5. Mezcla ≈ ${f1(V)} L de yeso (espolvorea el yeso sobre el agua, espera un minuto y mezcla despacio sin batir aire).`,
+      '  6. Vierte DESPACIO por un costado, en un hilo continuo, entre la carcasa y la madre, hasta el borde de la carcasa. Golpea suave la mesa para que suban las burbujas.',
+      '  7. Cuando empiece a espesar, enrasa con la regla dentada apoyada en el borde de la carcasa y alisa: esa cara es la base de apoyo del molde.','  8. Espera a que fragüe (40–60 min: se calienta y se pone mate).','',
+      'DESMOLDE','  9. Quita las prensas y abre las piezas de la carcasa hacia los lados: queda el bloque de yeso sobre la madre.',
+      P.air?'  10. Voltea el conjunto con cuidado (el yeso abajo) o déjalo como está y sopla aire comprimido por el agujero de la placa de la madre: el aire entra entre la madre y el yeso y la madre se despega. Levántala.':'  10. Levanta el bloque de yeso: sale hacia arriba porque la maceta se abre hacia la boca.',
+      '  11. Limpia la madre y la carcasa: sirven para el siguiente molde. Deja secar el molde de yeso 7–10 días antes de colar barbotina.','',
+      'COLAR LA MACETA',`  Pon el molde con la boca arriba, llena de barbotina, espera unos ${castMin(s)} min para una pared de ${String(s.pCast||6).replace('.',',')} mm, vacía el sobrante y saca la maceta cuando se despegue sola del yeso (al encoger suelta de las paredes).`,'',
       'NOTAS',...PM.notes.map(t=>'  - '+t)]; }
   function v2Leeme(PM,s,nm,dims){ const I=PM.info||{}, f1=x=>x.toFixed(1).replace('.',','), c1=x=>(Math.round(x)/10).toFixed(1).replace('.',',');
     return [`MOLDE DE YESO v2 PARA BARBOTINA — ${nm} ${dims}`,`Legado Bonsai · generado el ${new Date().toLocaleDateString('es-EC')}`,'',
@@ -5628,7 +5640,7 @@
   // página (el diálogo #dlg3d abierto sin ventana, clase .inline, colocado junto a las hojas) para ajustar el diseño
   // con los campos del panel lateral antes de exportar. Cada sección fija el material (Impresión 3D usa las paredes
   // delgadas de la arcilla; Molde 3D, el cemento).
-  const MODE_HINT={sello:'Sello de mano para marcar la arcilla con el logotipo de Legado Bonsái: variantes de grabado (logotipo, emblema, texto, sello circular y firma), impresas en 3D sin soportes.',yeso2:'Molde de yeso de tres piezas para barbotina: dos mitades que abrazan un tapón de borde inclinado, con cuello de llenado. Cajas con filos para pinzas de resorte.',pskin:'Molde de yeso armado como el contramolde: la madre con su placa y una carcasa en dos mitades con ganchos. Una sola armada: colada 1 el cuerpo, colada 2 el fondo encima; abres la carcasa y salen las dos piezas.',caja:'Solo el piso y las paredes de las cajas donde se cuela el yeso: se imprimen una vez para la medida que pongas y se arman con ganchos de presión.',clay:'Plantillas a escala 1:1 para macetas de arcilla por placas.',cement:'Plato-guía y perfiles de la máquina de barrido para colar en cemento.',print:'La maceta en plástico para tu impresora 3D: ajusta labio y patas mirándola en 3D y descárgala.',mold:'Molde de vaciado para cemento, impreso en 3D: ajústalo mirándolo en 3D y descarga el kit.',skin:'Macetas de cemento con moldes de silicona: imprimes UNA vez las matrices (madre, carcasa con fondo plano, caja y tapón interior) y con ellas haces juegos de dos copas de silicona que se paran solas. Cada maceta es mortero entre las dos copas, sin piezas impresas. Abajo: materiales, receta y costo por maceta.',plaster:'Molde de yeso para colar barbotina: se imprimen cajas con el modelo dentro y en cada una se cuela una pieza del molde (cuerpo y fondo).'};
+  const MODE_HINT={sello:'Sello de mano para marcar la arcilla con el logotipo de Legado Bonsái: variantes de grabado (logotipo, emblema, texto, sello circular y firma), impresas en 3D sin soportes.',yeso2:'Molde de yeso de tres piezas para barbotina: dos mitades que abrazan un tapón de borde inclinado, con cuello de llenado. Cajas con filos para pinzas de resorte.',pskin:'Molde de yeso de una sola colada: la madre con su placa y una carcasa de piezas curvas con prensas; llenas, enrasas, abres la carcasa y la madre sale con aire comprimido. Queda el molde entero en un bloque.',caja:'Solo el piso y las paredes de las cajas donde se cuela el yeso: se imprimen una vez para la medida que pongas y se arman con ganchos de presión.',clay:'Plantillas a escala 1:1 para macetas de arcilla por placas.',cement:'Plato-guía y perfiles de la máquina de barrido para colar en cemento.',print:'La maceta en plástico para tu impresora 3D: ajusta labio y patas mirándola en 3D y descárgala.',mold:'Molde de vaciado para cemento, impreso en 3D: ajústalo mirándolo en 3D y descarga el kit.',skin:'Macetas de cemento con moldes de silicona: imprimes UNA vez las matrices (madre, carcasa con fondo plano, caja y tapón interior) y con ellas haces juegos de dos copas de silicona que se paran solas. Cada maceta es mortero entre las dos copas, sin piezas impresas. Abajo: materiales, receta y costo por maceta.',plaster:'Molde de yeso para colar barbotina: se imprimen cajas con el modelo dentro y en cada una se cuela una pieza del molde (cuerpo y fondo).'};
   let MODE='clay';
   function setMode(m){
     MODE=m; try{ localStorage.setItem('legadoSeccion',m); }catch(e){} const r=$('mode'+{clay:'Clay',cement:'Cement',print:'Print',mold:'Mold',skin:'Skin',plaster:'Plaster',caja:'Caja',pskin:'Pskin',yeso2:'Yeso2',sello:'Sello'}[m]); if(r) r.checked=true;
