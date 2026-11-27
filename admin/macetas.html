@@ -267,7 +267,7 @@
           <label class="f"><span>Técnica</span><select id="panelMode"><option value="relieve">En relieve · placa aplicada</option><option value="rehundido">Rehundido · vaciado</option><option value="inciso">Inciso · solo línea</option></select></label>
           <label class="f"><span>Ancho del panel <b>%</b></span><input id="panelW" type="number" step="5" min="30" max="90" value="60"></label>
           <label class="f"><span>Alto del panel <b>%</b></span><input id="panelH" type="number" step="5" min="30" max="85" value="58"></label>
-          <label class="f"><span>Paredes</span><select id="panelWhere"><option value="todas">Las cuatro</option><option value="largas">Solo las largas</option></select></label>
+          <label class="f"><span>Paredes</span><select id="panelWhere"><option value="todas">Todas</option><option value="largas">Solo las largas</option></select></label>
         </div>
       </div>
       <div id="cemPrintBox" style="margin-top:12px" hidden>
@@ -2724,13 +2724,26 @@
       // --- madre con placa de vertido (una pieza): la maceta maciza por fuera (solo el exterior, del borde a la cara
       // inferior y 6 mm más para llenar al ras) colgando de una placa igual a la de la base, con la misma ranura, así la
       // carcasa se arma encima con sus pasadores y la silicona se cuela en el hueco. Se imprime con la placa en la cama.
-      const A=adder(), plateM=baseProf.map(([x,y])=>({loop:ringC(x,SK),Y:H-y})), body=[...ext.map(([x,y])=>({loop:ringC(x),Y:H-y})),...(GL?[]:[{loop:ringC(ext[ext.length-1][0]),Y:ft-6}])];
+      const A=adder(), plateM=baseProf.map(([x,y])=>({loop:ringC(x,SK),Y:H-y}));
+      let body=[...ext.map(([x,y])=>({loop:ringC(x),Y:H-y})),...(GL?[]:[{loop:ringC(ext[ext.length-1][0]),Y:ft-6}])];
+      // PANEL DECORATIVO en la madre (el usuario no podía ponerlo en el contramolde; la silicona copia todo y es flexible):
+      // en relieve = el panel en bisel encima de la pared; rehundido = la pared de la madre hundida 1,9 mm dentro del contorno
+      // del panel, con borde en rampa de 3 mm (anillos cada 1 mm entre la boca y la cara inferior)
+      const PF=panelFrames(s);
+      const DSG=PAN.mode==='rehundido'?1:PAN.mode==='relieve'?-1:0;   // hacia adentro (rehundido) o hacia afuera (relieve)
+      if(PF.length&&DSG){ const dense=[]; for(let i=0;i<ext.length-1;i++){ const [x1,y1]=ext[i],[x2,y2]=ext[i+1], k=Math.max(1,Math.ceil(Math.abs(y2-y1)/1)); for(let j=0;j<k;j++){ const u=j/k; dense.push([x1+(x2-x1)*u,y1+(y2-y1)*u]); } } dense.push(ext[ext.length-1]);
+        const inv=PF.map(fr=>{ const M=panelMatrix(THREE,fr); return {fr,M,I:M.clone().invert()}; }), v3=new THREE.Vector3();
+        const sdist=(P,q)=>{ let ins=false, md=1e9; for(let a=0,b2=P.length-1;a<P.length;b2=a++){ const A1=P[a], B1=P[b2]; if((A1[1]>q[1])!==(B1[1]>q[1])&&q[0]<(B1[0]-A1[0])*(q[1]-A1[1])/(B1[1]-A1[1])+A1[0]) ins=!ins; const ex=B1[0]-A1[0], ey=B1[1]-A1[1], l2=ex*ex+ey*ey||1, u=Math.max(0,Math.min(1,((q[0]-A1[0])*ex+(q[1]-A1[1])*ey)/l2)); md=Math.min(md,Math.hypot(q[0]-A1[0]-u*ex,q[1]-A1[1]-u*ey)); } return ins?md:-md; };
+        const dent=(x,Y,z)=>{ for(const f of inv){ v3.set(x,Y,z).applyMatrix4(f.I); if(Math.abs(v3.z)>8) continue; const d=sdist(f.fr.subs[0],[v3.x,v3.y]); if(d<=0) continue; v3.z-=DSG*1.9*Math.min(1,d/3); v3.applyMatrix4(f.M); return [v3.x,v3.z]; } return null; };
+        body=[...dense.map(([x,y])=>{ const Y=H-y; return {loop:ringC(x).map(([px,pz])=>dent(px,Y,pz)||[px,pz]),Y}; }),...(GL?[]:[{loop:ringC(ext[ext.length-1][0]),Y:ft-6}])];
+        body[0]={loop:ringC(ext[0][0]),Y:H-ext[0][1]}; }
       // copas: 4 respiraderos por la placa, sobre la franja de silicona, para lo que sobra al hundir la madre
       const MV=[]; if(CUP){ const mid=ringC(ext[0][0]+SK/2,SK), rv=Math.max(1.5,Math.min(2.5,SK/2-1)); [[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{ const r=radii(mid,[d])[0]; MV.push(circle([d[0]*r,d[1]*r],rv,20)); }); }   // en el centro de cada lado: en las esquinas el anillo dilatado queda casi encima de la maceta
       bandA(A,plateM); fill2D(A,plateM[plateM.length-1].loop,MV,(u,v)=>[u,YB,v]);
       fill2D(A,plateM[0].loop,[body[0].loop,...MV],(u,v)=>[u,H,v]);
       MV.forEach(L=>{ for(let j=0,m=L.length;j<m;j++){ const k=(j+1)%m; A.quad([L[j][0],H,L[j][1]],[L[k][0],H,L[k][1]],[L[k][0],YB,L[k][1]],[L[j][0],YB,L[j][1]]); } });
       bandA(A,body); fill2D(A,body[body.length-1].loop,[],(u,v)=>[u,body[body.length-1].Y,v]);
+      if(PF.length) notes.push(PAN.mode==='inciso'?'Panel inciso: la madre no lo lleva (es solo una línea); márcalo a mano en el cemento fresco.':`Panel decorativo ${PAN.mode==='relieve'?'en relieve':'rehundido'} en ${PF.length} pared${PF.length>1?'es':''} de la madre: la silicona lo copia y la maceta sale con el panel.`);
       parts.push({key:'madre',name:CUP?'Madre: la maceta completa con su placa (se hunde en la silicona)':GL?'Madre: la maceta completa sobre su placa':'Madre con placa de vertido',file:'contramolde-madre',T:A.T,print:'base',color:0xb98c5a,explode:[0,0,0],noMold:true});
       // --- piel de silicona (no se imprime: se cuela): entre la maceta y la carcasa, del borde a la cara inferior
       if(!GL){ const A2=adder(), inS=ext.map(([x,y])=>({loop:ringC(x),Y:H-y})), outS=extS.map(([x,y])=>({loop:ringC(x,SK),Y:H-y}));
@@ -3140,7 +3153,7 @@
     }
     if(s.rim==='uchien') notes.push('El labio interno no se puede moldear (el núcleo no saldría): el núcleo se hace recto y el labio se forma a mano o se omite.');
     if(dC>s.flare+0.05) notes.push(`El núcleo lleva ${MOLD.DRAFT}° de salida para poder desmoldar: la cavidad es ${cm(dC-s.flare)} cm más estrecha abajo.`);
-    if(s.panel) notes.push('El panel decorativo no se moldea: pégalo o tállalo después.');
+    if(s.panel&&!SK) notes.push('El panel decorativo no se moldea en el molde de gajos: usa el molde de cáscara (rehundido) o el contramolde de silicona.');
     return {parts,notes,seal,skin:SK?{t:SK,vol:skinVol+cupIn,glove:GL&&!CUP,cups:CUP,out:skinVol,inn:cupIn,tin:TIc,mortar:gMort,level:gLevel,funnel:gFun}:null,plate:plateKind,click:!!s.moldClick,baseSplit:s.moldBase==='cuartos'?4:s.moldBase==='mitades'?2:1,hw:{pins:nPins,used:pinHoles/2,pegs:pegsOut.length,pegList:pegsOut.filter(q=>q.c).map(q=>({c:q.c,r0:q.r0,r1:q.r1,len:q.len,h:q.h,kind:q.kind})),bolt:s.moldBolt||0,boltLen:Math.ceil((2*MOLD.FS+9)/5)*5,at:pinAt,dowels:nDowK,dowSizes:[...new Set(dowR)].map(r=>String(Math.round((2*r-0.4)*10)/100).replace('.',','))}};
   }
   // Coordenadas de impresión (Z arriba, sin espejar): gajos con el canto inferior en la cama; base con núcleo con su cara
@@ -3486,6 +3499,15 @@
   }
   // Panel con marco en bisel (como el de Impresión 3D) en triángulos, coordenadas de la maceta derecha, solo paredes que
   // miran a ±z (salen al abrir las mitades); lo usa el positivo de la caja A/B del molde de yeso
+  // marcos de los paneles decorativos: una entrada por cara (normal en planta, distancia al centro, altura, inclinación de la
+  // pared, ancho y alto, contorno local en mm), los mismos que dibuja potGroup
+  function panelFrames(s){ if(!s.panel||!(s.type==='rect'||SHP(s))) return [];
+    const H=s.H, ft=s.feet, hb=H-ft, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ph=(hb-lh0)*PAN.ph, yc=ft+(hb-lh0)/2, tilt=Math.atan2(s.flare,hb), N2=SHP(s), bulge=s.body==='panza'?Math.min(6,Math.max(2,s.t*0.5))*0.8:0, faces=[];
+    if(N2){ const a0=Math.PI/2+Math.PI/N2, side=2*(s.L/2-s.flare*0.5)*Math.tan(Math.PI/N2); for(let k=0;k<N2;k++){ const am=a0+(k+0.5)*2*Math.PI/N2; faces.push([side,Math.cos(am),Math.sin(am),s.L/2]); } }
+    else { faces.push([s.L,0,1,s.W/2],[s.L,0,-1,s.W/2]); if(PAN.where==='todas') faces.push([s.W,1,0,s.L/2],[s.W,-1,0,s.L/2]); }
+    return faces.map(([fw,nx,nz,half])=>{ const w=fw*PAN.pw; return {nx,nz,off:half-s.flare*0.5+bulge,yc,tilt,w,ph,subs:panelSubpaths(0,0,w,ph).map(d=>samplePath(d,72).map(([x,y])=>[x,-y]))}; }); }
+  // matriz de la cara (local: x a lo largo, y hacia arriba, z hacia afuera)
+  function panelMatrix(THREE,fr){ const o=new THREE.Object3D(); o.position.set(fr.nx*fr.off,fr.yc,fr.nz*fr.off); o.rotation.y=Math.atan2(fr.nx,fr.nz); o.rotateX(fr.tilt); o.updateMatrix(); return o.matrix.clone(); }
   function panelTris(THREE,s){
     if(!s.panel||!(s.type==='rect'||SHP(s))) return []; const H=s.H, ft=s.feet, hb=H-ft, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ph=(hb-lh0)*PAN.ph, yc=ft+(hb-lh0)/2, tilt=Math.atan2(s.flare,hb), N2=SHP(s), bulge=s.body==='panza'?Math.min(6,Math.max(2,s.t*0.5))*0.8:0, faces=[];
     if(N2){ const a0=Math.PI/2+Math.PI/N2, side=2*(s.L/2-s.flare*0.5)*Math.tan(Math.PI/N2); for(let k=0;k<N2;k++){ const am=a0+(k+0.5)*2*Math.PI/N2; if(Math.abs(Math.sin(am))>0.7) faces.push([side,Math.cos(am),Math.sin(am),s.L/2]); } }
@@ -5211,6 +5233,7 @@
     if($('cemAnim').classList.contains('big')&&!(s.mode==='cement'&&$('cemSys').value==='mano')) $('caBig').click(); $('baseF').hidden=clay||!!s.plasterMode; $('boardF').hidden=clay; syncStlUI(clay); $('moldBox').hidden=s.mode!=='mold'||s.obj==='mesa';
     { const cas=s.moldSys==='cascara'&&!s.skinMode; $('moldSysF').hidden=!!s.skinMode; $('shAnim').hidden=!cas||s.obj==='mesa'; ['moldParts','moldWall','moldCore','moldJoin','moldClick','moldClip','moldBase','moldPlate'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=cas; }); } $('skinBox').hidden=!s.skinMode||s.obj==='mesa'; $('silBox').hidden=!s.skinMode||s.obj==='mesa'; if(!$('silBox').hidden) silPanel(s,b); $('v2DrainF').hidden=!s.v2Mode; $('skLeadC').hidden=!s.skinCups; $('skLeadG').hidden=!s.skinGlove; $('skLeadM').hidden=!!(s.skinGlove||s.skinCups); $('skinTF').hidden=!!s.skinCups; ['sealMode','moldClick','moldPlate','sealPart'].forEach(id=>{ const el=$(id); if(el){ el.disabled=!!(s.skinMode&&(s.skinGlove||s.skinCups)); el.title=el.disabled?'No aplica al guante: sin placa de patas; el logotipo sale en relieve desde la silicona':''; } }); if(s.mode==='mold'&&!s.skinMode&&s.moldSys==='cascara'&&s.obj!=='mesa') prepareSeal(s).then(()=>shellAnim(s,b)).catch(()=>{}); else if($('shAnim').classList.contains('big')) $('shBig').click();
     if(s.skinMode&&s.obj!=='mesa') prepareSeal(s).then(()=>skinAnim(s,b)).catch(()=>{}); else if($('skAnim').classList.contains('big')) $('skBig').click(); $('moldParts').closest('label').hidden=!!s.skinMode||s.moldSys==='cascara'; $('plasterBox').hidden=s.mode!=='plaster'; { const pk=!!s.pskinMode, v2=!!s.v2Mode; ['pSplit','pModel','pFloor','pWalls','pEscOwn','pNumD','pNum','pDeco','pCollar','pLipP'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=pk||v2&&!['pNumD','pNum','pDeco'].includes(id); }); ['sprigBox','btnEscKit','btnNumKit','btnWallKit'].forEach(id=>{ if($(id)) $(id).hidden=pk||v2&&(id==='btnEscKit'||id==='btnWallKit'); }); $('pskinLead').hidden=!pk; $('v2Lead').hidden=!v2; $('v2Foto').hidden=!v2||!(v2Photo.st&&v2Photo.st.r); $('plasterLead').hidden=pk||v2; $('plasterSum').textContent=pk?'Contramolde de yeso':v2?'Molde de yeso v2: tapón y dos mitades':'Molde de yeso para barbotina'; } $('sprigBox').hidden=s.mode!=='plaster'; $('pObj').closest('label').hidden=s.mode==='plaster'; $('printBox').hidden=s.mode!=='print'||s.obj==='mesa'; $('tableBox').hidden=!((s.mode==='print'||s.mode==='mold')&&s.obj==='mesa'); $('btnTableStl').hidden=s.mode!=='print'; $('btnTableMold').hidden=s.mode!=='mold'; $('pInF').hidden=!(s.mode==='print'&&s.obj!=='mesa'); $('pSealF').hidden=!(s.mode==='print'||s.mode==='plaster'||s.mode==='mold'&&s.obj==='mesa'); $('printerBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; $('sealPartF').hidden=s.mode==='print'||(s.mode==='mold'&&!s.skinMode); $('calcBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; if(s.mode==='print'||s.mode==='plaster'){ $('clayOpts').hidden=s.mode!=='plaster'; $('shrinkF').hidden=true; }
+    if(s.mode==='mold'&&s.obj!=='mesa') $('clayOpts').hidden=false;   // panel decorativo también en Molde 3D y en Cemento y silicona
     $('moldPartsHint').textContent=s.moldAuto?(s.autoBeds?`elegido: ${autoTxt(s)} · ${s.autoInfo.n} cama${s.autoInfo.n>1?'s':''} de la ${s.bedName} (${s.autoBeds[2]} con 2 mitades, ${s.autoBeds[4]} con 4 cuartos)`:'se decide al ver el molde en 3D o al descargarlo'):'';
     $('tLabel').innerHTML=clay?'Grosor de la placa de arcilla <b>cm</b>':'Pared cemento <b>cm</b>';
     { const f1=x=>String(Math.round(x*10)/10).replace('.',','), ln=Math.round(s.pT/0.42); $('t').closest('label').hidden=s.printable||!!s.plasterMode;
@@ -5345,7 +5368,7 @@
       }
       if(s.plasterMode){ set('L',`maceta cocida · hueco del molde en crudo ${cm(s.L*s.pk)}`); set('W',s.type==='round'?'igual al diámetro':SHP(s)?'igual: medida entre caras':`maceta cocida · hueco del molde ${cm(s.W*s.pk)}`); set('H',`maceta cocida · hueco del molde ${cm(s.H*s.pk)}`); set('feet',`en crudo ${cm(s.feet*s.pk)}`); set('lip','');
         $('h_pCast').textContent=`colar ≈ ${castMin(s)} min · en crudo ${String(Math.round(s.pCast*s.pk*10)/10).replace('.',',')} mm`; $('panelMode').value='relieve'; $('panelWhere').value='largas'; $('panelMode').disabled=true; $('panelWhere').disabled=true; }
-      $('t').closest('label').hidden=!!s.plasterMode; $('shrinkF').hidden=!clay||!!s.plasterMode; $('clayBuild').hidden=!!s.plasterMode; $('plantBox').hidden=!!s.plasterMode; $('nest').closest('label').hidden=!!s.plasterMode;
+      $('t').closest('label').hidden=!!s.plasterMode; $('shrinkF').hidden=!clay||!!s.plasterMode; $('clayBuild').hidden=!!s.plasterMode||s.mode==='mold'; $('plantBox').hidden=!!s.plasterMode||s.mode==='mold'; $('nest').closest('label').hidden=!!s.plasterMode||s.mode==='mold'; $('clayOpts').querySelector('h2').hidden=!!s.plasterMode||s.mode==='mold';
       $('clayOpts').querySelector('h2').textContent=s.plasterMode?'Panel decorativo (en relieve, paredes largas)':'Construcción en placas';
       renderFicha(s,b); renderReco(s,b,guard);
       if(s.plasterMode) $('h_pThick').textContent=$('pThick').value==='auto'?`${s.pThick} mm para esta maceta`:`recomendado ${recPlaster(s)} mm para esta maceta`;
