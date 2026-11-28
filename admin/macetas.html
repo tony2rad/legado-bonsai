@@ -1836,7 +1836,9 @@
     // (en el STL solo va el relieve: restar el grabado de la malla no es posible aquí)
     const sl=computeSeal(s);
     if(sl&&ft>=0&&!sepF&&!s.printable){
-      if(s.sealMode==='up'){ const T=[]; sl.regions.filter(r=>r.d%2===0).forEach(r=>prismXZ(THREE,r.L,r.kids,ft-sealDepth(s),ft+0.3,T));
+      if(s.silOne){ const T=[], T2=[]; prismXZ(THREE,medalLoop(sl),[],ft-MEDAL.t,ft+0.3,T); sl.regions.filter(r=>r.d%2===0).forEach(r=>prismXZ(THREE,r.L,r.kids,ft-MEDAL.t-MEDAL.d,ft-MEDAL.t+0.2,T2));   // medallón pegado al fondo
+        [[T,mat],[T2,dark]].forEach(([A,m])=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(A,3)); g.computeVertexNormals(); G.add(new THREE.Mesh(g,m)); }); }
+      else if(s.sealMode==='up'){ const T=[]; sl.regions.filter(r=>r.d%2===0).forEach(r=>prismXZ(THREE,r.L,r.kids,ft-sealDepth(s),ft+0.3,T));
         const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(T,3)); g.computeVertexNormals(); G.add(new THREE.Mesh(g,mat)); }
       else if(!opt.stl){ const T=[]; sl.regions.filter(r=>r.d%2===0).forEach(r=>{ const tmp=[]; prismXZ(THREE,r.L,r.kids,ft-0.08,ft-0.04,tmp); T.push(...tmp); });
         const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(T,3)); g.computeVertexNormals(); G.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:F.rim,roughness:1,side:THREE.DoubleSide}))); }
@@ -2215,6 +2217,13 @@
   // en el Molde 3D de cemento el logotipo va más hondo (SEAL_CEM = 3,5 mm): en el mortero, con su grano y su color parejo,
   // 1,5 mm casi no se veía (pedido del usuario); el yeso, la impresión 3D y la silicona siguen con SEAL_DEPTH
   const sealDepth=s=>{ const D=s.mode==='mold'&&!s.skinMode&&!s.printable&&!s.plasterMode?MOLD.SEAL_CEM:MOLD.SEAL_DEPTH; return s.feet>0?Math.max(0.6,Math.min(D,s.feet-1)):D; };
+  // MEDALLÓN DEL LOGOTIPO (molde de silicona de una pieza, «Silicona y resina»): la maceta se cuela boca abajo y el fondo es la
+  // superficie libre de la resina, así que ninguna pieza puede marcar el logotipo. Va en una plaquita de MEDAL.t mm con el
+  // logotipo en relieve de MEDAL.d mm que se cuela en el moldecito de las patas y se pega al fondo junto con ellas, en el
+  // mismo sitio que computeSeal (lejos de patas, drenajes y alambres). Contorno = rectángulo redondeado a MEDAL.m del logotipo.
+  const MEDAL={t:1.6,d:1.2,m:3,r:2.5};
+  function medalLoop(sl){ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; sl.regions.filter(r=>r.d===0).forEach(r=>r.L.forEach(([x,z])=>{ x0=Math.min(x0,x); x1=Math.max(x1,x); z0=Math.min(z0,z); z1=Math.max(z1,z); }));
+    x0-=MEDAL.m; x1+=MEDAL.m; z0-=MEDAL.m; z1+=MEDAL.m; const r=MEDAL.r, P=[]; [[x1-r,z1-r,0],[x0+r,z1-r,Math.PI/2],[x0+r,z0+r,Math.PI],[x1-r,z0+r,3*Math.PI/2]].forEach(([cx,cz,a0])=>{ for(let i=0;i<=6;i++){ const a=a0+Math.PI/2*i/6; P.push([cx+r*Math.cos(a),cz+r*Math.sin(a)]); } }); return P; }
   function computeSeal(s,notes,inner){
     if((s.mat!=='cement'&&!s.printable&&!s.plasterMode)||!s.seal||s.seal==='none') return null;
     const key=JSON.stringify([!!s.plasterMode,s.plasterMode?s.pCast:0,SEAL_MIN,!!inner,inner?s.pBase:0,!!s.printable,s.type,s.L,s.W,s.H,s.t,s.flare,s.feet,s.foot,s.base,s.rim,s.lip,s.body,s.corner,s.c,s.lobes,s.seal,!!s.sealCenter,!!s.allFeet]);
@@ -2636,6 +2645,10 @@
       if(ft>0){ if(FR) FR.forEach(r=>{ const m=r.o.length; let k=0; while(k<m){ if(r.dep[k]<=0.05){ k++; continue; } let e=k; while(e+1<m&&r.dep[e+1]>0.05) e++;
             if(e>k){ FS.push(ribbonTris(r.o.slice(k,e+1),r.i.slice(k,e+1),r.dep.slice(k,e+1).map(d=>ft-d),r.dep.slice(k,e+1).map(()=>ft+0.2))); for(let q=k;q<=e;q++) hMax=Math.max(hMax,r.dep[q]); } k=e+1; } });
         else feet.forEach(c=>{ const A=adder(); prism(A,sq(c),[],0,ft+0.2,XZ); FS.push(A.T); hMax=ft; }); }
+      // medallón del logotipo (el fondo queda libre al colar: nada lo marca): plaquita con el logotipo en relieve, con las patas
+      const nFeet=FS.length, seal=computeSeal(s,notes); let VMd=0;
+      if(seal){ const A=adder(); prism(A,medalLoop(seal),[],ft-MEDAL.t,ft+0.2,XZ); const Al=adder(); seal.regions.filter(r=>r.d%2===0).forEach(r=>prism(Al,r.L,r.kids,ft-MEDAL.t-MEDAL.d,ft-MEDAL.t+0.2,XZ));
+        VMd=vol(A.T); FS.push(A.T.concat(Al.T)); hMax=Math.max(hMax,MEDAL.t+MEDAL.d); }
       let FM=null, feetBox=null, VFm=0;
       if(FS.length){ VF=FS.reduce((a,Tr)=>a+vol(Tr),0)-FS.length*0.2*f*f*0;   // (el 0,2 mm que entra en la placa es despreciable)
         const rot=FS.map(Tr=>{ const o=[]; for(let i=0;i<Tr.length;i+=3) o.push(Tr[i],ft-Tr[i+1],-Tr[i+2]); return o; });
@@ -2646,22 +2659,23 @@
         const mg=6, hT=hMax+6, dr=Math.tan(3*Math.PI/180)*hT, rect=(a,c=0)=>[[X0-a-c,Z0-a-c],[X1+a+c,Z0-a-c],[X1+a+c,Z1+a+c],[X0-a-c,Z1+a+c]];
         prism(FM,rect(mg+CT+2),[],-PT,0,XZ);
         { const Bi=rect(mg), Bo=rect(mg+CT), Ti=rect(mg,dr), To=rect(mg+CT,dr); bandA(FM,[{loop:Bo,Y:-0.2},{loop:To,Y:hT}]); bandA(FM,[{loop:Bi,Y:-0.2},{loop:Ti,Y:hT}]); fill2D(FM,Bo,[Bi],(u,v)=>[u,-0.2,v]); fill2D(FM,To,[Ti],(u,v)=>[u,hT,v]); }
-        VFm=area(rect(mg,dr/2))*hT-VF; feetBox={X0,X1,Z0,Z1,hT,n:FS.length}; }
+        VFm=area(rect(mg,dr/2))*hT-VF; feetBox={X0,X1,Z0,Z1,hT,n:nFeet,medal:!!seal}; }
       parts.push({key:'madreSil',name:'Madre sobre su placa (la maceta sin patas, hueca, con sus drenajes)',file:'silicona-madre',T:MA.T,print:'ground',color:0xb98c5a,explode:[0,0,0]});
       parts.push({key:'carcasaSil',name:'Carcasa de una pieza (de pie)',file:'silicona-carcasa',T:CA.T,print:'ground',color:0x7fa6c8,explode:[0,H*0.9+40,0]});
       parts.push({key:'tapSil',name:'Tapón del núcleo (placa en la cama; después sostiene el molde al colar)',file:'silicona-tapon',T:TP.T,print:'base',color:0xc8a86e,explode:[0,H*1.8+90,0]});
-      if(FM) parts.push({key:'pataMat',name:`Matriz de las ${feetBox.n} patas (patas en positivo sobre una placa con marco)`,file:'silicona-matriz-patas',T:FM.T,print:'ground',color:0x9c8fbe,explode:[0,0,0],feetMat:true});
+      if(FM) parts.push({key:'pataMat',name:feetBox.n?`Matriz de las ${feetBox.n} patas${feetBox.medal?' y el medallón del logotipo':''} (en positivo sobre una placa con marco)`:'Matriz del medallón del logotipo (en positivo sobre una placa con marco)',file:'silicona-matriz-patas',T:FM.T,print:'ground',color:0x9c8fbe,explode:[0,0,0],feetMat:true});
       parts.push({key:'skinOne',name:'Molde de silicona de una pieza (se cuela, no se imprime)',file:'molde-silicona',T:SA.T,print:'flat',color:0xe58fa0,explode:[0,0,0],noPrint:true,noMold:true});
       const g0=x=>Math.round(x/1000*1.1);
       notes.push(`Molde de silicona de UNA PIEZA (como el de la foto): pared de ${T} mm que copia la maceta por fuera, ${T} mm sobre el borde y núcleo hueco de ${Tc} mm${ribQ.length?` con nervios en cruz de ${RW} × ${Math.round(hr)} mm`:''} y ${pins.length} espiga${pins.length>1?'s':''} de drenaje y alambre: ≈ ${g0(Vsil)} ml de silicona de platino (con 10 % de más)${FM?`, y el moldecito de las ${feetBox.n} patas ≈ ${g0(VFm)} ml`:''}. Las matrices se imprimen una vez y sirven para todos los moldes que quieras.`);
       if(s.silRib&&!ribQ.length) notes.push('Nervios en cruz: el núcleo de esta maceta es muy bajo o angosto para llevarlos; va liso por dentro.');
       notes.push(`Para colar: molde boca abajo sobre el tapón (que sostiene el núcleo), ≈ ${Math.round(Vbody*1.05/1000)} ml de resina al ras del molde: forma las paredes, el borde y el fondo, que queda arriba y se nivela solo.${FM?` Patas: ≈ ${Math.round(VF*1.1/1000)} ml en el moldecito, al ras; se pegan al fondo con la misma resina.`:''}`);
+      if(seal) notes.push(`Logotipo: el fondo de la maceta queda libre al colar (es la superficie que nivela la resina), así que va en un MEDALLÓN de ${String(MEDAL.t).replace('.',',')} mm con el logotipo en relieve de ${String(MEDAL.d).replace('.',',')} mm, ${cm(seal.w)} cm de ancho, que se cuela en el moldecito ${nFeet?'de las patas':'propio'} y se pega al fondo ${nFeet?'junto con ellas':''} en el sitio que muestra el visor.`);
       if(s.body!=='liso') notes.push('Con panza o cinturón la maceta sale estirando la silicona: hazla de dureza 20 Shore A o menos y despégala despacio.');
       if(s.panel) notes.push('El panel decorativo no va en la madre de este molde: pégalo o tállalo después.');
       const dowR=[]; for(let i=0;i<parts.length;i++){ const pt=parts[i]; if(!/^(madreSil|carcasaSil|tapSil|pataMat)$/.test(pt.key)) continue; const sp=splitToFit(THREE,pt,s,null); if(!sp) continue; parts.splice(i,1,...sp.parts); i+=sp.parts.length-1; dowR.push(...sp.dowels); notes.push(sp.note); }
       const dowK=[...dowR,...new Set(dowR)].sort((a,c)=>c-a);
       if(dowK.length){ const A=adder(), flat=(u,v,w)=>[u,v,w]; dowK.forEach((r,i)=>prism(A,circle([3+(i%8)*(DOWEL.dia+5),3+Math.floor(i/8)*(DOWEL.dia+5)],r-0.2,24),[],0,DOWEL.len,flat)); parts.push({key:'kit',name:'Espigas de unión de los trozos',file:'silicona-espigas',T:A.T,print:'flat',color:0x888888,explode:[0,0,0]}); }
-      return {parts,notes,seal:null,skin:{t:T,tin:Tc,one:true,vol:Vsil+VFm,out:Vsil,inn:0,feetMold:VFm,feet:VF,body:Vbody,mortar:Vbody+VF,level:0,Ytp,Yb,feetBox,rib:!!ribQ.length,nPins:pins.length,bodyT:MS.T},plate:'una',click:false,baseSplit:1,
+      return {parts,notes,seal:null,skin:{medal:!!seal,medalW:seal?seal.w:0,medalVol:VMd,t:T,tin:Tc,one:true,vol:Vsil+VFm,out:Vsil,inn:0,feetMold:VFm,feet:VF,body:Vbody,mortar:Vbody+VF,level:0,Ytp,Yb,feetBox,rib:!!ribQ.length,nPins:pins.length,bodyT:MS.T},plate:'una',click:false,baseSplit:1,
         hw:{pins:0,used:0,pegs:0,pegList:[],bolt:0,boltLen:0,at:[],dowels:dowK.length,dowSizes:[...new Set(dowR)].map(r=>String(Math.round((2*r-0.4)*10)/100).replace('.',','))}};
     }
     if(s.moldSys==='cascara'&&!SK){
@@ -5399,8 +5413,8 @@
       `  3. Mezcla ≈ ${ml(S.out)} ml de silicona de platino con su catalizador, pesando, sin batir aire. Viértela en un hilo fino por un costado: llena por fuera y por dentro de la madre hasta 1 cm bajo el canto de la carcasa.`,
       `  4. Baja el TAPÓN despacio y un poco inclinado hasta que su placa apoye en el canto de la carcasa: forma el núcleo hueco de ${S.tin} mm${S.rib?' con la cruz de nervios':''}. Lo que sobra sale por sus 8 respiraderos. Pon un peso encima.`,
       '  5. Cura 24 h a 20 °C. Saca el tapón, levanta la carcasa y despega el molde de la madre doblándolo hacia abajo. Lávalo con agua y jabón.','',
-      ...(S.feetBox?['B. EL MOLDECITO DE LAS PATAS (una vez)',
-        `  6. Desmoldante en la MATRIZ DE LAS PATAS y vierte ≈ ${ml(S.feetMold)} ml de silicona hasta el borde del marco. Cura 24 h y sácala doblándola: quedan ${S.feetBox.n} huecos con la forma de cada pata.`,'']:[]),
+      ...(S.feetBox?[S.feetBox.n?`B. EL MOLDECITO DE LAS PATAS${S.medal?' Y DEL MEDALLÓN':''} (una vez)`:'B. EL MOLDECITO DEL MEDALLÓN (una vez)',
+        `  6. Desmoldante en la MATRIZ y vierte ≈ ${ml(S.feetMold)} ml de silicona hasta el borde del marco. Cura 24 h y sácala doblándola: quedan ${S.feetBox.n?`${S.feetBox.n} huecos con la forma de cada pata${S.medal?' y el del medallón, con el logotipo rehundido':''}`:'el hueco del medallón, con el logotipo rehundido'}.`,'']:[]),
       'C. COLAR LA MACETA DE RESINA (cada vez)',
       '  7. Trabaja a 20–25 °C con guantes de nitrilo, gafas y buena ventilación. La silicona de platino suelta la resina sin desmoldante.',
       '  8. El TAPÓN en una mesa nivelada, con su placa abajo: es el apoyo. Voltea el molde (boca abajo) y asiéntalo sobre el tapón: entra en el núcleo hueco y lo sostiene para que la resina no lo deforme.',
@@ -5408,7 +5422,8 @@
       '  10. Vierte despacio en un hilo fino por UN solo costado: la resina baja por las paredes, forma el borde abajo y sube; el aire sale por el otro lado. Llena hasta el ras del molde: las puntas de las espigas quedan al ras y forman los drenajes.',
       '  11. Burbujas: pistola de calor o soplete pequeño a 10–15 cm sobre la superficie, 1–2 min. El fondo de la maceta es esa superficie: se nivela sola.',
       `  12. Desmolda a las ${R2.dm} (a 20–25 °C): levanta el molde del tapón, pela la silicona hacia abajo como un calcetín y saca la maceta.${Math.max(s.t,s.base)>R2.max?` OJO: la pieza más gruesa mide ${g0(Math.max(s.t,s.base))} mm y esta resina aguanta unos ${g0(R2.max)} mm por colada: usa la epóxica de colada lenta o añade carga mineral.`:''}`,
-      ...(S.feetBox?[`  13. Patas: vierte ≈ ${ml(S.feet)} ml de la misma resina en el moldecito, al ras. Cuando curen, lija la cara plana con lija 120, raya un poco el fondo de la maceta donde van (sus sitios son los del diseño: en las esquinas o bajo el borde) y pégalas con una gota de la misma resina o epoxi de 5 minutos.`]:[]),
+      ...(S.feetBox&&S.feetBox.n?[`  13. Patas${S.medal?' y medallón':''}: vierte ≈ ${ml(S.feet)} ml de la misma resina en el moldecito, al ras${S.medal?' (también el hueco del medallón: pasa antes un pincel fino por las letras para que no queden burbujas)':''}. Cuando curen, lija la cara plana con lija 120, raya un poco el fondo de la maceta donde van (sus sitios son los del diseño: las patas en las esquinas o bajo el borde${S.medal?'; el medallón donde lo muestra el visor, con la parte de arriba del logotipo hacia el frente de la maceta':''}) y pégalas con una gota de la misma resina o epoxi de 5 minutos.`]:[]),
+      ...(S.feetBox&&!S.feetBox.n&&S.medal?['  13. Medallón: pasa un pincel fino con resina por las letras del moldecito y llénalo al ras. Cuando cure, lija la cara plana con lija 120, raya el fondo de la maceta donde va (el sitio que muestra el visor) y pégalo con una gota de la misma resina o epoxi de 5 minutos.']:[]),
       '  14. Deja curar 7 días antes de plantar. Lija el borde y el fondo con lija al agua 400 → 1000. Si va al sol, barniz con filtro UV: la epóxica se pone amarilla con el sol.'];
   }
   // parte C del LEEME con resina (sección «Silicona y resina»)
@@ -6524,7 +6539,7 @@
     const fin=potGroup(THREE,s,b,{tree:true,cut:false}); gF.add(fin);
     const yA=-(S.Yb-5); gA.position.y=yA; gC.position.y=4; gF.position.y=5; const potX=Math.max(s.L,s.W)*1.1+40; fin.position.x=S.feetBox?potX:0; fm.visible=!!S.feetBox;
     const e=x=>x<=0?0:x>=1?1:x*x*(3-2*x), N=ONE_STEPS.length, up=Math.max(60,H*1.3), ml=x=>Math.round(x/1000*1.1);
-    const txt=ONE_STEPS.map(x=>x.replace('{A}',ml(S.out)).replace('{R}',Math.round(S.body*1.05/1000)).replace('{X}',S.rib?' con la cruz de nervios':'').replace('{F}',S.feetBox?`Patas · 9. Vierte la resina al ras en el moldecito de las patas (≈ ${ml(S.feet)} ml); cuando curen, pégalas al fondo con un poco de la misma resina.`:'Patas · 9. Esta maceta no lleva patas: el fondo es la base.'));
+    const txt=ONE_STEPS.map(x=>x.replace('{A}',ml(S.out)).replace('{R}',Math.round(S.body*1.05/1000)).replace('{X}',S.rib?' con la cruz de nervios':'').replace('{F}',S.feetBox?`${S.feetBox.n?'Patas':'Logotipo'} · 9. Vierte la resina al ras en el moldecito ${S.feetBox.n?`de las patas${S.medal?' y del medallón del logotipo':''}`:'del medallón del logotipo'} (≈ ${ml(S.feet)} ml); cuando curen, ${S.feetBox.n?'pégalas':'pégalo'} al fondo con un poco de la misma resina.`:'Patas · 9. Esta maceta no lleva patas: el fondo es la base.'));
     const set=U=>{ const k=Math.floor(U)%N, pr=U-Math.floor(U), q=e(pr/0.8);
       gA.visible=k<=3; gC.visible=k>=4&&k<=7; gF.visible=k>=8;
       carc.position.y=k===0?up*(1-q):k===3?up*q:0; tap.position.y=k<=1?up:k===2?up*(1-q):k===3?up*1.2*q:0;
