@@ -182,6 +182,7 @@
       <h2>Sección</h2>
       <div class="seg seg4" role="radiogroup" aria-label="Sección">
         <label><input type="radio" name="mode" id="modeSkin" value="skin" checked><span>Cemento y silicona</span></label>
+        <label><input type="radio" name="mode" id="modeSil" value="sil"><span>Silicona y resina</span></label>
         <label><input type="radio" name="mode" id="modeClay" value="clay"><span>Arcilla</span></label>
         <label><input type="radio" name="mode" id="modeCement" value="cement"><span>Cemento</span></label>
         <label><input type="radio" name="mode" id="modePrint" value="print"><span>Impresión 3D</span></label>
@@ -434,17 +435,33 @@
       <figure id="skAnim"><canvas id="skAnimCv" aria-label="Animación: para qué sirve cada pieza del contramolde"></canvas>
         <figcaption class="ca-bar"><button class="btn ghost" id="skPrev" type="button" aria-label="Paso anterior">◀</button><button class="btn ghost" id="skPlay" type="button" aria-label="Pausa">⏸</button><button class="btn ghost" id="skNext" type="button" aria-label="Paso siguiente">▶</button><button class="btn ghost" id="skBig" type="button" aria-label="Ver en grande">⛶</button><span id="skTxt"></span></figcaption></figure>
     </details>
+    <details class="gloss" id="resinBox" open hidden style="border:1px solid var(--line);border-radius:8px;padding:8px 10px">
+      <summary>Molde de silicona para resina</summary>
+      <p class="mold-lead"><b>Dos copas de silicona, como los moldes comerciales:</b> la <b>copa exterior</b> copia la maceta por fuera (patas y logotipo incluidos) con pared pareja, y la <b>copa interior</b> es hueca, con <b>nervios en cruz</b> por dentro que la mantienen rígida; su ala calza en el borde de la exterior y fija el grosor de la pared. Imprimes UNA vez las matrices (madre, carcasa con fondo plano, caja interior y tapón interior) y con ellas cuelas los juegos de silicona que quieras. Para resina usa silicona de <b>platino</b>: la suelta sin desmoldante.</p>
+      <div class="grid2">
+        <label class="f"><span>Copa exterior <b>mm</b></span><select id="silOutT"><option value="6">6 · macetas chicas</option><option value="8" selected>8 · como el molde comercial</option><option value="10">10</option><option value="12">12 · macetas grandes</option></select></label>
+        <label class="f"><span>Copa interior <b>mm</b></span><select id="silInT"><option value="5">5</option><option value="6" selected>6 · como el molde comercial</option><option value="8">8</option></select></label>
+        <label class="f"><span>Pared de la maceta <b>mm</b></span><input id="resT" type="number" step="0.5" min="3" max="15" value="5"><small class="hint">resina: 4–6 mm como una maceta de cerámica</small></label>
+        <label class="f"><span>Fondo de la maceta <b>mm</b></span><input id="resB" type="number" step="0.5" min="3" max="20" value="6"></label>
+        <label class="check" style="grid-column:1/-1"><input type="checkbox" id="silRib" checked><span>Nervios en cruz dentro de la copa interior: la mantienen rígida y dejan poner peso en cada cuarto (la resina la empuja hacia arriba)</span></label>
+      </div>
+    </details>
     <details class="gloss" id="silBox" open hidden style="border:1px solid var(--line);border-radius:8px;padding:8px 10px">
       <summary>Producción: materiales y costo por maceta</summary>
-      <p class="mold-lead">Lo que gastas una sola vez (el guante de silicona y las piezas impresas) y lo que gasta cada maceta (mortero). Los precios son de referencia: pon los de tu proveedor.</p>
+      <p class="mold-lead" id="silLead">Lo que gastas una sola vez (el guante de silicona y las piezas impresas) y lo que gasta cada maceta (mortero). Los precios son de referencia: pon los de tu proveedor.</p>
       <div class="grid2">
         <label class="f"><span>Silicona</span><select id="silType"><option value="estano" selected>Condensación (estaño) · 1,2 g/ml</option><option value="platino">Platino (adición) · 1,1 g/ml</option></select></label>
         <label class="f"><span>Silicona <b>USD/kg</b></span><input id="silPrice" type="number" step="0.5" min="0" value="28"></label>
-        <label class="f"><span>Coladas por guante</span><input id="silLife" type="number" step="5" min="5" max="300" value="40"><small class="hint">estaño 30–50 · platino 60–100 (el cemento es alcalino y gasta la silicona)</small></label>
+        <label class="f"><span id="silLifeL">Coladas por guante</span><input id="silLife" type="number" step="5" min="5" max="300" value="40"><small class="hint" id="silLifeH">estaño 30–50 · platino 60–100 (el cemento es alcalino y gasta la silicona)</small></label>
         <label class="f"><span>Juegos de molde</span><input id="silSets" type="number" step="1" min="1" max="20" value="1"><small class="hint">cada juego da una maceta por día</small></label>
-        <label class="f"><span>Cemento blanco <b>USD/kg</b></span><input id="cemPrice" type="number" step="0.05" min="0" value="0.65"></label>
-        <label class="f"><span>Arena sílice fina <b>USD/kg</b></span><input id="arePrice" type="number" step="0.05" min="0" value="0.2"></label>
-        <label class="f" style="grid-column:1/-1"><span>Color</span><select id="silPig"><option value="0" selected>Natural (cemento blanco)</option><option value="3">Óxido de hierro al 3 % (terracota, negro o verde suave)</option><option value="5">Óxido de hierro al 5 % (color fuerte)</option></select></label>
+        <label class="f cemF"><span>Cemento blanco <b>USD/kg</b></span><input id="cemPrice" type="number" step="0.05" min="0" value="0.65"></label>
+        <label class="f cemF"><span>Arena sílice fina <b>USD/kg</b></span><input id="arePrice" type="number" step="0.05" min="0" value="0.2"></label>
+        <label class="f resF" style="grid-column:1/-1" hidden><span>Resina</span><select id="resType"><option value="epoxiLenta" selected>Epóxica de colada, curado lento · 1,12 g/ml (la más segura en piezas gruesas)</option><option value="pu">Poliuretano de colada · 1,05 g/ml (desmolda en 1–2 h)</option><option value="poli">Poliéster con carga, «resina de piedra» · 1,2 g/ml</option><option value="epoxi">Epóxica de recubrimiento, rápida · 1,12 g/ml (solo capas delgadas)</option></select></label>
+        <label class="f resF" hidden><span>Resina <b>USD/kg</b></span><input id="resPrice" type="number" step="0.5" min="0" value="18"></label>
+        <label class="f resF" hidden><span>Carga mineral</span><select id="resFill"><option value="0" selected>Sin carga (resina pura)</option><option value="30">30 % de polvo de mármol (aspecto de piedra)</option><option value="50">50 % de polvo de mármol (más barata, menos calor)</option></select></label>
+        <label class="f resF" hidden><span>Polvo de mármol <b>USD/kg</b></span><input id="resFillPrice" type="number" step="0.1" min="0" value="0.6"></label>
+        <label class="f resF" hidden><span>Color</span><select id="resPig"><option value="0" selected>Natural</option><option value="1">Pigmento para resina al 1 %</option><option value="3">Pigmento al 3 % (opaco)</option></select></label>
+        <label class="f cemF" style="grid-column:1/-1"><span>Color</span><select id="silPig"><option value="0" selected>Natural (cemento blanco)</option><option value="3">Óxido de hierro al 3 % (terracota, negro o verde suave)</option><option value="5">Óxido de hierro al 5 % (color fuerte)</option></select></label>
       </div>
       <dl class="ficha" id="silOut"></dl>
     </details>
@@ -672,7 +689,11 @@
     if(mat==='clay'&&s.type==='round') s.flare=0;
     s.c=Math.min(25,Math.max(8,Math.min(s.L,s.W)*0.12)); // corner size
     if(s.corner==='mokko') s.c=Math.min(40,Math.max(12,Math.min(s.L,s.W)*0.18));
-    s.mode=(document.querySelector('input[name=mode]:checked')||{}).value||'clay'; s.printable=s.mode==='print'; if(s.mode==='skin'){ s.mode='mold'; s.skinMode=true; s.skin=+$('skinT').value||10; s.moldParts=2; s.moldAuto=false; const sty=$('skinType').value; s.skinCups=sty==='copas'; s.skinGlove=sty==='guante'; if(s.skinCups) s.skin=12; if(s.skinGlove||s.skinCups){ s.moldClick=false; s.sealPart=false; s.sealMode='up'; } }
+    s.mode=(document.querySelector('input[name=mode]:checked')||{}).value||'clay'; if(s.mode==='sil'){ s.mode='skin'; s.silMode=true; } s.printable=s.mode==='print'; if(s.mode==='skin'){ s.mode='mold'; s.skinMode=true; s.skin=+$('skinT').value||10; s.moldParts=2; s.moldAuto=false; const sty=$('skinType').value; s.skinCups=sty==='copas'; s.skinGlove=sty==='guante'; if(s.skinCups) s.skin=12; if(s.skinGlove||s.skinCups){ s.moldClick=false; s.sealPart=false; s.sealMode='up'; } }
+    // SILICONA Y RESINA (pedido del usuario con un molde comercial de dos copas): el sistema de las dos copas con la copa exterior
+    // fina (8 mm), la interior hueca de 6 mm con nervios en cruz y la maceta de resina de pared delgada (mm, no cm)
+    if(s.silMode){ s.skinCups=true; s.skinGlove=false; s.skin=+$('silOutT').value||8; s.silIn=+$('silInT').value||6; s.silRib=$('silRib').checked; s.resin=true;
+      s.t=Math.max(3,Math.min(15,+$('resT').value||5)); s.base=Math.max(3,Math.min(20,+$('resB').value||6)); s.moldClick=false; s.sealPart=false; s.sealMode='up'; }
     if(s.mode==='mold'&&!s.skinMode) s.sealPart=false;
     s.allFeet=(()=>{ try{ return !!(current&&current.allFeet&&current.type===s.type); }catch(e){ return false; } })();   // Molde 3D: el logotipo es parte de la placa o de la plantilla, no un inserto (pedido del usuario)
     if(s.mode==='pskin'){ s.mode='plaster'; s.pskinMode=true; }
@@ -1897,7 +1918,7 @@
     V3F.forEach(([id])=>{ const src=$(id), el=$('v3_'+id); if(!el||!src) return; const ls=src.closest('label'), le=el.closest('label'); if(ls&&le&&!le.dataset.sec) le.style.display=ls.hidden?'none':''; });   // un campo oculto en el panel lateral (p. ej. «Fondo cemento» en yeso) también se oculta aquí
     // cada sección del panel se ve solo donde aplica: Impresión 3D en su sección; el molde en Molde 3D y en Cemento
     const md=document.body.dataset.mode||'clay', sk=document.body.dataset.skin==='1'; $('v3fields').querySelectorAll('[data-sec]').forEach(el=>{ const ob=$('pObj').value, sc=el.dataset.sec, on=sc==='plaster'?md==='plaster':sc==='skin'?sk&&ob!=='mesa':sc==='print'?md==='print'&&ob!=='mesa':sc==='mold'?(md==='mold'&&ob!=='mesa')||md==='cement':sc==='obj'?md==='print'||md==='mold':sc==='marca'?md==='print'||md==='plaster'||md==='mold'&&ob==='mesa':sc==='mesa'?(md==='print'||md==='mold')&&ob==='mesa':true; el.style.display=on?'':'none'; });
-    { const e=$('v3_t'); if(e) e.closest('label').style.display=md==='print'||md==='plaster'?'none':''; }   // en Impresión 3D manda «Pared impresa»; en yeso la pared la da la barbotina
+    { const e=$('v3_t'); if(e) e.closest('label').style.display=md==='print'||md==='plaster'||document.body.dataset.sil==='1'?'none':''; }   // en «Silicona y resina» la pared la da «Pared de la maceta» (mm)   // en Impresión 3D manda «Pared impresa»; en yeso la pared la da la barbotina
     { const e=$('v3_moldParts'); if(e) e.closest('label').style.display=sk||!((md==='mold'&&$('pObj').value!=='mesa')||md==='cement')?'none':''; }   // contramolde: siempre 2 piezas; fuera de Molde 3D y Cemento no se ve
     $('v3finish').value=$('finish').value;
   }
@@ -2448,7 +2469,7 @@
     // DOS COPAS (s.skinCups, por defecto; el usuario: el guante necesitaba sus piezas impresas en cada colada y no se podía
     // multiplicar): la carcasa del guante baja hasta un FONDO PLANO SK mm bajo las patas (fG = −SK) y la madre se hunde
     // desde arriba en la silicona ya vertida; la caja interior y el tapón interior hacen la copa interior. Ver el bloque CUP.
-    const CUP=!!(SK&&s.skinCups), GL=!!(SK&&(s.skinGlove||CUP)), FTF=4, fG=CUP?-SK:GL?ft-SK:ft, TIc=8; let cupIn=0;
+    const CUP=!!(SK&&s.skinCups), GL=!!(SK&&(s.skinGlove||CUP)), FTF=4, fG=CUP?-SK:GL?ft-SK:ft, TIc=s.silMode?(s.silIn||6):8; let cupIn=0;
     const RC=new Map(), ringC=(x,dil)=>{ const k=x.toFixed(3)+(dil?'s':''); if(!RC.has(k)){ const dl=R-x; RC.set(k,ringPts(dil?sS:s,Math.max(4,s.L-2*dl),Math.max(4,s.W-2*dl),n)); } return RC.get(k); };
     // --- primitivas: triángulos sueltos, polígonos planos con huecos, prismas y círculos
     const adder=()=>{ const T=[]; const tri=(a,b2,c)=>T.push(a[0],a[1],a[2],b2[0],b2[1],b2[2],c[0],c[1],c[2]); return {T,tri,quad:(a,b2,c,d)=>{ tri(a,b2,c); tri(a,c,d); }}; };
@@ -2968,16 +2989,33 @@
         const xAt=yy=>{ for(let i=0;i<int.length-1;i++){ const [x1,y1]=int[i],[x2,y2]=int[i+1]; if(yy>=y1-1e-9&&yy<=y2+1e-9){ const u=(yy-y1)/((y2-y1)||1); return x1+(x2-x1)*u; } } return int[int.length-1][0]; };
         const yb=Math.max(2,Hc-TIc), plR=[{loop:ringC(int[0][0]-TIc),Y:Ytp},...int.filter(([x,y])=>y<yb-0.1).map(([x,y])=>({loop:ringC(x-TIc),Y:H-y})),{loop:ringC(xAt(yb)-TIc),Y:H-yb}];
         const vMid=ringC((int[0][0]-TIc+xr)/2), vh2=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>{ const r=radii(vMid,[d])[0]; return circle([d[0]*r,d[1]*r],2.5,20); });
-        const Tp=adder(); bandA(Tp,plR); fill2D(Tp,plR[plR.length-1].loop,[],(u,v)=>[u,plR[plR.length-1].Y,v]); fill2D(Tp,Ob,[plR[0].loop,...vh2],(u,v)=>[u,Ytp,v]);
+        // NERVIOS EN CRUZ (molde comercial): el fondo del tapón va partido en cuatro cuartos separados RW mm, de hr mm de alto; la
+        // silicona llena esas ranuras y la copa interior sale con una cruz por dentro que la mantiene rígida (y deja poner peso en
+        // cada cuarto). Cada cuarto se arma por rayos desde su esquina interior; se solapan 0,2 mm con el resto del tapón.
+        const RW=6, hr=s.silMode&&s.silRib?Math.min(15,yb*0.45):0; let plU=plR, ribQ=[], ribVol=0, ribBox=null;
+        if(hr>=4){ const yr=yb-hr, ringD=d=>ringC(xAt(d)-TIc), ax=[[1,0],[-1,0],[0,1],[0,-1]];
+          if(Math.min(...radii(ringD(yb),ax))>RW*1.6){
+            const hit=(L,o,d)=>{ let best=Infinity; for(let i=0,m=L.length;i<m;i++){ const a=L[i], c=L[(i+1)%m], ex=c[0]-a[0], ez=c[1]-a[1], den=d[0]*ez-d[1]*ex; if(Math.abs(den)<1e-12) continue; const tt=((a[0]-o[0])*ez-(a[1]-o[1])*ex)/den, u=((a[0]-o[0])*d[1]-(a[1]-o[1])*d[0])/den; if(tt>1e-6&&u>=-1e-9&&u<=1+1e-9&&tt<best) best=tt; } return best; };
+            const ds=[yr,...int.map(q=>q[1]).filter(y=>y>yr+0.1&&y<yb-0.1),yb], NQ=20;
+            [[1,1],[-1,1],[-1,-1],[1,-1]].forEach(([sx,sz])=>{ const o=[sx*RW/2,sz*RW/2], rings=ds.map(d=>{ const L=ringD(d), Q=[o]; for(let k=0;k<NQ;k++){ const f=k/(NQ-1)*Math.PI/2, dir=[sx*Math.cos(f),sz*Math.sin(f)], tt=hit(L,o,dir); Q.push([o[0]+dir[0]*tt,o[1]+dir[1]*tt]); } return {loop:Q,Y:H-d}; });
+              if(rings.every(r=>r.loop.every(q=>isFinite(q[0])&&isFinite(q[1])))) ribQ.push(rings); });
+            if(ribQ.length===4){ plU=[...plR.filter((r,i)=>i<plR.length-1&&r.Y>H-yr+0.1),{loop:ringD(yr+0.2),Y:H-yr-0.2}];
+              const rr=radii(ringD((yr+yb)/2),ax); ribVol=RW*hr*(rr[0]+rr[1]+rr[2]+rr[3]-RW); ribBox={yr,yb,rr}; }
+            else ribQ=[]; } }
+        const Tp=adder(); bandA(Tp,plU); fill2D(Tp,plU[plU.length-1].loop,[],(u,v)=>[u,plU[plU.length-1].Y,v]); fill2D(Tp,Ob,[plR[0].loop,...vh2],(u,v)=>[u,Ytp,v]);
+        ribQ.forEach(Rq=>{ bandA(Tp,Rq); fill2D(Tp,Rq[0].loop,[],(u,v)=>[u,Rq[0].Y,v]); fill2D(Tp,Rq[Rq.length-1].loop,[],(u,v)=>[u,Rq[Rq.length-1].Y,v]); });
         bandA(Tp,[{loop:Ob,Y:Ytp},{loop:Ob,Y:Ytp+4}]); fill2D(Tp,Ob,vh2,(u,v)=>[u,Ytp+4,v]); tubes(Tp,vh2,Ytp,Ytp+4,null);
         parts.push({key:'tapIn',name:'Tapón interior (matriz de la copa interior; placa en la cama)',file:'copas-tapon-interior',T:Tp.T,print:'base',color:0xc8a86e,explode:[0,0,0]});
         const S2=adder(); well(S2); fill2D(S2,Fo,[plR[0].loop],(u,v)=>[u,Ytp,v]); bandA(S2,plR); fill2D(S2,plR[plR.length-1].loop,[],(u,v)=>[u,plR[plR.length-1].Y,v]);
-        cupIn=Math.abs(stlOrient(S2.T).volume);
+        cupIn=Math.abs(stlOrient(S2.T).volume)+ribVol;
+        if(ribBox){ const {yr,yb:y2,rr}=ribBox; [[[-rr[1],-RW/2],[rr[0],-RW/2],[rr[0],RW/2],[-rr[1],RW/2]],[[-RW/2,-rr[3]],[RW/2,-rr[3]],[RW/2,rr[2]],[-RW/2,rr[2]]]].forEach(Lr=>{ bandA(S2,[{loop:Lr,Y:H-y2-0.2},{loop:Lr,Y:H-yr}]); fill2D(S2,Lr,[],(u,v)=>[u,H-yr,v]); fill2D(S2,Lr,[],(u,v)=>[u,H-y2-0.2,v]); }); }
         parts.push({key:'skinIn',name:'Copa interior de silicona (se cuela, no se imprime)',file:'copa-interior',T:S2.T,print:'flat',color:0xcfe3ea,explode:[0,0,0],noPrint:true,noMold:true});
         const f0=x=>String(Math.round(x/1000*1.1));
-        notes.push(`Dos copas de silicona: copa exterior de ${SK} mm (≈ ${f0(skinVol)} ml) y copa interior de ${TIc} mm con reborde, labio y ${pins.length} espiga${pins.length>1?'s':''} de drenaje y alambre (≈ ${f0(cupIn)} ml); el juego completo ≈ ${f0(skinVol+cupIn)} ml de silicona (con 10 % de más). Las matrices se imprimen una sola vez y sirven para todos los juegos que quieras.`);
+        notes.push(`Dos copas de silicona: copa exterior de ${SK} mm (≈ ${f0(skinVol)} ml) y copa interior de ${TIc} mm${ribQ.length?` con nervios en cruz de ${RW} × ${Math.round(hr)} mm`:''} con reborde, labio y ${pins.length} espiga${pins.length>1?'s':''} de drenaje y alambre (≈ ${f0(cupIn)} ml); el juego completo ≈ ${f0(skinVol+cupIn)} ml de silicona (con 10 % de más). Las matrices se imprimen una sola vez y sirven para todos los juegos que quieras.`);
         notes.push(`Copa exterior: arma la carcasa sobre el fondo plano, vierte ≈ ${f0(skinVol)} ml y hunde la madre despacio, patas primero, hasta que su reborde apoye en el canto; lo que sobra sale por los 4 respiraderos de la placa. Copa interior: vierte ≈ ${f0(cupIn)} ml en la caja interior (primero en los huequitos del fondo, con un palito) y hunde el tapón interior hasta que su placa apoye.`);
-        notes.push(`Para colar: copa exterior boca arriba en la mesa, ≈ ${String(Math.round(gMort*1.05/1e5)/10).replace('.',',')} L de mortero fluido hasta unos ${String(Math.round(gLevel)/10).replace('.',',')} cm del borde, hunde la copa interior hasta que su labio calce en el borde de la exterior y llénala de arena como peso.`);
+        if(s.resin){ if(s.silRib&&!ribQ.length) notes.push('Nervios en cruz: la copa interior de esta maceta es muy baja o angosta para llevarlos; sale lisa por dentro.');
+          notes.push(`Para colar: copa exterior boca arriba en una mesa nivelada, ≈ ${Math.round(gMort*1.05/1000)} ml de resina hasta unos ${String(Math.round(gLevel)/10).replace('.',',')} cm del borde, hunde la copa interior hasta que su labio calce en el borde de la exterior y pon peso en ${ribQ.length?'cada cuarto de la cruz':'la copa interior'}: la resina la empuja hacia arriba.`); }
+        else notes.push(`Para colar: copa exterior boca arriba en la mesa, ≈ ${String(Math.round(gMort*1.05/1e5)/10).replace('.',',')} L de mortero fluido hasta unos ${String(Math.round(gLevel)/10).replace('.',',')} cm del borde, hunde la copa interior hasta que su labio calce en el borde de la exterior y llénala de arena como peso.`);
         if(s.H-s.feet>110) notes.push('Maceta alta: la copa exterior de 12 mm puede abombarse con el peso del mortero; rodéala con una banda o una caja de cartón ajustada al colar.');
         if(seal) notes.push('El logotipo va en relieve en la madre: la copa exterior lo copia y la maceta sale con el logotipo en relieve.');
       }
@@ -5166,6 +5204,15 @@
       '  7. Curado húmedo 7 días; después 3 días en agua para lavar la alcalinidad. El guante aguanta decenas de coladas: guárdalo dentro de la carcasa para que no se deforme.'];
   }
   // LEEME de las dos copas: matrices una vez, cada juego de copas y cada colada
+  // RESINAS para la sección «Silicona y resina»: densidad, desmolde, grosor máximo por colada sin recalentarse (exotermia) y
+  // macetas por juego y día. La carga mineral (polvo de mármol, 2,7 g/ml) abarata, da aspecto de piedra y baja el calor.
+  const RESINS={epoxiLenta:{n:'epóxica de colada (curado lento)',d:1.12,dm:'48–72 h',max:50,day:0.4,pot:'40–60 min'},
+    pu:{n:'poliuretano de colada',d:1.05,dm:'1–2 h',max:25,day:4,pot:'3–8 min: mezcla y vierte rápido'},
+    poli:{n:'poliéster con carga (resina de piedra)',d:1.2,dm:'2–4 h',max:15,day:2,pot:'10–15 min; huele fuerte, ventila bien'},
+    epoxi:{n:'epóxica de recubrimiento (rápida)',d:1.12,dm:'24 h',max:6,day:1,pot:'20–30 min'}};
+  function resinInfo(){ const r=RESINS[($('resType')||{}).value]||RESINS.epoxiLenta, f=(+($('resFill')||{}).value||0)/100, rho=1/((1-f)/r.d+f/2.7);
+    return Object.assign({},r,{f,rho,max:r.max*(f>=0.5?1.6:f>0?1.3:1),pig:+($('resPig')||{}).value||0}); }
+  function resinQty(S){ const R2=resinInfo(), ml=S.mortar/1000*1.05, g=ml*R2.rho, gF=g*R2.f, gR=g-gF; return {R:R2,ml,g,gF,gR}; }
   function cupsSteps(MD,s,hw){
     const S=MD.skin, ml=x=>Math.round(x/1000*1.1), L1=v=>String(Math.round(v/1e5)/10).replace('.',','), lv=String(Math.round(S.level)/10).replace('.',','), clip=MD.parts.some(p=>p.key==='cierre');
     return ['A. COPA EXTERIOR (cada juego)',
@@ -5179,12 +5226,24 @@
       '  6. Desmoldante en la CAJA INTERIOR y en el TAPÓN INTERIOR. Caja en la mesa.',
       `  7. Mezcla ${ml(S.inn)} ml de silicona. Llena primero los huequitos del fondo con un palito (forman las espigas de drenaje) y vierte el resto.`,
       '  8. Hunde el TAPÓN INTERIOR hasta que su placa apoye en la caja; lo que sobra sale por sus respiraderos. Cura 12–24 h y saca la COPA INTERIOR estirándola: tiene reborde, labio y espigas.','',
-      'C. COLAR LA MACETA (cada vez, con cada juego)',
+      ...(s.resin?resinSteps(MD,s):[]),
+      ...(s.resin?[]:['C. COLAR LA MACETA (cada vez, con cada juego)',
       '  9. COPA EXTERIOR boca arriba en una mesa nivelada. La silicona no necesita desmoldante (un poco de agua jabonosa ayuda).',
       `  10. Mezcla ≈ ${L1(S.mortar*1.05)} L de mortero FLUIDO (1 cemento blanco : 1 arena sílice fina en peso, agua 0,35 del cemento, superplastificante al 1 % y microfibra) y viértelo hasta unos ${lv} cm del borde. Golpea los costados para sacar el aire de las patas.`,
       '  11. Hunde la COPA INTERIOR despacio hasta que su labio calce por fuera del borde de la exterior: sus espigas tocan el fondo y forman los drenajes. Llénala de arena como peso y golpea los costados 1 minuto.',
       '  12. Cubre con plástico. A las 24 h saca la arena y la copa interior, y pela la copa exterior despacio.',
-      '  13. Curado húmedo 7 días; después 3 días en agua para lavar la alcalinidad. Lava las copas y guárdalas encajadas para que no se deformen. Con varios juegos de copas haces varias macetas al día con las mismas matrices.'];
+      '  13. Curado húmedo 7 días; después 3 días en agua para lavar la alcalinidad. Lava las copas y guárdalas encajadas para que no se deformen. Con varios juegos de copas haces varias macetas al día con las mismas matrices.'])];
+  }
+  // parte C del LEEME con resina (sección «Silicona y resina»)
+  function resinSteps(MD,s){ const S=MD.skin, Q=resinQty(S), R2=Q.R, lv=String(Math.round(S.level)/10).replace('.',','), g0=x=>String(Math.round(x)), sec=Math.max(s.t,s.base);
+    return ['C. COLAR LA MACETA DE RESINA (cada vez, con cada juego)',
+      '  9. Trabaja a 20–25 °C con guantes de nitrilo, gafas y buena ventilación. Las copas limpias y secas: la silicona de PLATINO suelta la resina sin desmoldante (la de estaño también, pero dura menos).',
+      `  10. Resina ${R2.n}: ≈ ${g0(Q.ml)} ml por maceta (con 5 % de más) = ${g0(Q.gR)} g de resina con su endurecedor${Q.gF?` + ${g0(Q.gF)} g de polvo de mármol seco (${Math.round(R2.f*100)} % del peso)`:''}${R2.pig?` y pigmento al ${R2.pig} %`:''}. Pesa resina y endurecedor como dice el fabricante y mezcla 3 min raspando el fondo y las paredes del vaso, despacio para no meter aire${Q.gF?'; añade el polvo al final y mezcla 1 min más':''}. Tiempo de trabajo: ${R2.pot}.`,
+      `  11. COPA EXTERIOR boca arriba en una mesa nivelada. Llena primero las patas con un palito y vierte el resto en un hilo fino por un costado, hasta unos ${lv} cm del borde.`,
+      `  12. Hunde la COPA INTERIOR despacio y un poco inclinada (el aire sale por el lado alto) hasta que su labio calce en el borde de la exterior: la resina sube por la pared de ${String(s.t).replace('.',',')} mm y las espigas tocan el fondo y forman los drenajes. Pon peso en ${S.cups&&s.silRib?'cada cuarto de la cruz':'la copa interior'} (bolsas de arena o perdigones): la resina la empuja hacia arriba.`,
+      '  13. Burbujas: pasa una pistola de calor o un soplete pequeño a 10–15 cm por la resina que asoma arriba, 1–2 minutos, sin detenerte en un punto.',
+      `  14. Desmolda a las ${R2.dm} (a 20–25 °C): saca el peso y la copa interior estirándola, y pela la copa exterior despacio.${sec>R2.max?` OJO: la pieza más gruesa mide ${g0(sec)} mm y esta resina aguanta unos ${g0(R2.max)} mm por colada sin recalentarse; usa la epóxica de colada lenta o añade carga mineral.`:''}`,
+      '  15. Deja curar 7 días antes de plantar. Lija el borde con lija al agua 400 → 1000. Si va al sol, dale una mano de barniz con filtro UV: la epóxica se pone amarilla con el sol. Lava las copas con agua y jabón y guárdalas encajadas.'];
   }
   // LEEME del molde de cáscara: materiales y pasos (colado boca arriba, de una vez)
   function shellKit(MD,s){ const S=MD.shell, Lt=x=>String(Math.round(x/1e5)/10).replace('.',','), c1=x=>String(Math.round(x)/10).replace('.',',');
@@ -5287,8 +5346,8 @@
       if(document.activeElement!==$('cemT')) $('cemT').value=$('t').value; if(document.activeElement!==$('cemB')) $('cemB').value=$('base').value;
       $('cemTNote').innerHTML=`El grosor de la maceta lo da la <b>distancia entre los dos perfiles</b> (el de cemento menos el de arena), no el grosor del plástico. Ahora: pared de ${cm(s.t)} cm y fondo de ${cm(s.base)} cm; cámbialos aquí y los dos perfiles se recalculan. Con mortero con fibra, 0,8–1 cm sirve hasta unos 25 cm de largo.`;
       if(mano) handAnim(s,b); }
-    if($('cemAnim').classList.contains('big')&&!(s.mode==='cement'&&$('cemSys').value==='mano')) $('caBig').click(); $('baseF').hidden=clay||!!s.plasterMode; $('boardF').hidden=clay; syncStlUI(clay); $('moldBox').hidden=s.mode!=='mold'||s.obj==='mesa';
-    { const cas=s.moldSys==='cascara'&&!s.skinMode; $('moldSysF').hidden=!!s.skinMode; $('shAnim').hidden=!cas||s.obj==='mesa'; ['moldParts','moldWall','moldCore','moldJoin','moldClick','moldClip','moldBase','moldPlate'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=cas; }); } $('skinBox').hidden=!s.skinMode||s.obj==='mesa'; $('silBox').hidden=!s.skinMode||s.obj==='mesa'; if(!$('silBox').hidden) silPanel(s,b); $('v2DrainF').hidden=!s.v2Mode; $('skLeadC').hidden=!s.skinCups; $('skLeadG').hidden=!s.skinGlove; $('skLeadM').hidden=!!(s.skinGlove||s.skinCups); $('skinTF').hidden=!!s.skinCups; ['sealMode','moldClick','moldPlate','sealPart'].forEach(id=>{ const el=$(id); if(el){ el.disabled=!!(s.skinMode&&(s.skinGlove||s.skinCups)); el.title=el.disabled?'No aplica al guante: sin placa de patas; el logotipo sale en relieve desde la silicona':''; } }); if(s.mode==='mold'&&!s.skinMode&&s.moldSys==='cascara'&&s.obj!=='mesa') prepareSeal(s).then(()=>shellAnim(s,b)).catch(()=>{}); else if($('shAnim').classList.contains('big')) $('shBig').click();
+    if($('cemAnim').classList.contains('big')&&!(s.mode==='cement'&&$('cemSys').value==='mano')) $('caBig').click(); $('baseF').hidden=clay||!!s.plasterMode||!!s.silMode; $('boardF').hidden=clay; syncStlUI(clay); $('moldBox').hidden=s.mode!=='mold'||s.obj==='mesa';
+    { const cas=s.moldSys==='cascara'&&!s.skinMode; $('moldSysF').hidden=!!s.skinMode; $('shAnim').hidden=!cas||s.obj==='mesa'; ['moldParts','moldWall','moldCore','moldJoin','moldClick','moldClip','moldBase','moldPlate'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=cas; }); } $('skinBox').hidden=!s.skinMode||s.obj==='mesa'; $('silBox').hidden=!s.skinMode||s.obj==='mesa'; $('resinBox').hidden=!s.silMode; $('silLifeL').textContent=s.silMode?'Coladas por juego':'Coladas por guante'; $('silLifeH').textContent=s.silMode?'platino con resina: 50–100 (el calor del curado la gasta)':'estaño 30–50 · platino 60–100 (el cemento es alcalino y gasta la silicona)'; $('silLead').textContent=s.silMode?'Lo que gastas una sola vez (las copas de silicona y las matrices impresas) y lo que gasta cada maceta (resina). Los precios son de referencia: pon los de tu proveedor.':'Lo que gastas una sola vez (el guante de silicona y las piezas impresas) y lo que gasta cada maceta (mortero). Los precios son de referencia: pon los de tu proveedor.'; $('skinType').closest('label').hidden=!!s.silMode; document.querySelectorAll('#silBox .resF').forEach(el=>el.hidden=!s.silMode); document.querySelectorAll('#silBox .cemF').forEach(el=>el.hidden=!!s.silMode); if(!$('silBox').hidden) silPanel(s,b); $('v2DrainF').hidden=!s.v2Mode; $('skLeadC').hidden=!s.skinCups||!!s.silMode; $('skLeadG').hidden=!s.skinGlove; $('skLeadM').hidden=!!(s.skinGlove||s.skinCups); $('skinTF').hidden=!!s.skinCups; ['sealMode','moldClick','moldPlate','sealPart'].forEach(id=>{ const el=$(id); if(el){ el.disabled=!!(s.skinMode&&(s.skinGlove||s.skinCups)); el.title=el.disabled?'No aplica al guante: sin placa de patas; el logotipo sale en relieve desde la silicona':''; } }); if(s.mode==='mold'&&!s.skinMode&&s.moldSys==='cascara'&&s.obj!=='mesa') prepareSeal(s).then(()=>shellAnim(s,b)).catch(()=>{}); else if($('shAnim').classList.contains('big')) $('shBig').click();
     if(s.skinMode&&s.obj!=='mesa') prepareSeal(s).then(()=>skinAnim(s,b)).catch(()=>{}); else if($('skAnim').classList.contains('big')) $('skBig').click(); $('moldParts').closest('label').hidden=!!s.skinMode||s.moldSys==='cascara'; $('plasterBox').hidden=s.mode!=='plaster'; { const pk=!!s.pskinMode, v2=!!s.v2Mode; ['pSplit','pModel','pFloor','pWalls','pEscOwn','pNumD','pNum','pDeco','pCollar','pLipP'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.hidden=pk||v2&&!['pNumD','pNum','pDeco'].includes(id); }); ['sprigBox','btnEscKit','btnNumKit','btnWallKit'].forEach(id=>{ if($(id)) $(id).hidden=pk||v2&&(id==='btnEscKit'||id==='btnWallKit'); }); $('pskinLead').hidden=!pk; $('v2Lead').hidden=!v2; $('v2Foto').hidden=!v2||!(v2Photo.st&&v2Photo.st.r); $('plasterLead').hidden=pk||v2; $('plasterSum').textContent=pk?'Contramolde de yeso':v2?'Molde de yeso v2: tapón y dos mitades':'Molde de yeso para barbotina'; } $('sprigBox').hidden=s.mode!=='plaster'; $('pObj').closest('label').hidden=s.mode==='plaster'; $('printBox').hidden=s.mode!=='print'||s.obj==='mesa'; $('tableBox').hidden=!((s.mode==='print'||s.mode==='mold')&&s.obj==='mesa'); $('btnTableStl').hidden=s.mode!=='print'; $('btnTableMold').hidden=s.mode!=='mold'; $('pInF').hidden=!(s.mode==='print'&&s.obj!=='mesa'); $('pSealF').hidden=!(s.mode==='print'||s.mode==='plaster'||s.mode==='mold'&&s.obj==='mesa'); $('printerBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; $('sealPartF').hidden=s.mode==='print'||(s.mode==='mold'&&!s.skinMode); $('calcBox').hidden=s.mode!=='print'&&s.mode!=='mold'&&s.mode!=='plaster'; if(s.mode==='print'||s.mode==='plaster'){ $('clayOpts').hidden=s.mode!=='plaster'; $('shrinkF').hidden=true; }
     if((s.mode==='mold'||s.mode==='print')&&s.obj!=='mesa') $('clayOpts').hidden=false;   // panel decorativo también en Molde 3D y en Cemento y silicona
     $('moldPartsHint').textContent=s.moldAuto?(s.autoBeds?`elegido: ${autoTxt(s)} · ${s.autoInfo.n} cama${s.autoInfo.n>1?'s':''} de la ${s.bedName} (${s.autoBeds[2]} con 2 mitades, ${s.autoBeds[4]} con 4 cuartos)`:'se decide al ver el molde en 3D o al descargarlo'):'';
@@ -5310,7 +5369,7 @@
       if(rc>MACH.RMAX) warns.push(`El plato-guía llega a ${cm(rc)} cm del eje y el brazo de la máquina alcanza ${cm(MACH.RMAX)} cm (plato de 32 × 24). Reduce el largo o construye la máquina con plato de 40 × 28 y rieles de 45 cm.`);
       if(s.H>MACH.HMAX) warns.push(`Maceta de ${cm(s.H)} cm de alto: el portaperfil admite láminas hasta ${cm(MACH.HMAX)} cm sobre el plato-guía. Sube el par de rieles o baja el alto.`);
     }
-    const guard=propGuard(s.printable?Object.assign({},s,{t:s.tClay}):s,clay,s.printable||!!s.plasterMode); guard.msgs.forEach(m=>warns.push(m)); lastFix=guard.fix;
+    const guard=propGuard(s.printable?Object.assign({},s,{t:s.tClay}):s,clay,s.printable||!!s.plasterMode||!!s.silMode); guard.msgs.forEach(m=>warns.push(m)); lastFix=guard.fix;
     const placed=[];
     // Lámina única: todas las piezas enteras sobre una sola hoja del tamaño que haga falta, con la ficha y la regla dentro.
     if(single){
@@ -5428,7 +5487,7 @@
       // el molde de yeso de mitades solo admite panel en relieve en las paredes largas; en el resto de secciones (y en el
       // contramolde) los selectores quedan libres: antes se quedaban bloqueados al salir de yeso
       $('panelMode').disabled=$('panelWhere').disabled=!!s.plasterMode&&!s.pskinMode;
-      $('t').closest('label').hidden=!!s.plasterMode; $('shrinkF').hidden=!clay||!!s.plasterMode; { const noClay=!!s.plasterMode||s.mode==='mold'||s.mode==='print'; $('clayBuild').hidden=noClay; $('plantBox').hidden=noClay; $('nest').closest('label').hidden=noClay; $('clayOpts').querySelector('h2').hidden=noClay; }
+      $('t').closest('label').hidden=!!s.plasterMode||!!s.silMode; $('shrinkF').hidden=!clay||!!s.plasterMode; { const noClay=!!s.plasterMode||s.mode==='mold'||s.mode==='print'; $('clayBuild').hidden=noClay; $('plantBox').hidden=noClay; $('nest').closest('label').hidden=noClay; $('clayOpts').querySelector('h2').hidden=noClay; }
       $('clayOpts').querySelector('h2').textContent=s.plasterMode?'Panel decorativo (en relieve, paredes largas)':'Construcción en placas';
       renderFicha(s,b); renderReco(s,b,guard);
       if(s.plasterMode) $('h_pThick').textContent=$('pThick').value==='auto'?`${s.pThick} mm para esta maceta`:`recomendado ${recPlaster(s)} mm para esta maceta`;
@@ -5508,12 +5567,13 @@
       R.push(['Boca exterior',dimTxt(s.L,s.W)+' cm'],['Alto total',cm(s.H)+' cm, con patas de '+cm(s.feet)+' cm']); go(); R.push(['Pared',mm(s.t)],['Fondo',mm(s.pBase)]);
       util(s.t,s.pBase,s.flare); holesRow(s.t); tree(); return R; }
     if(s.mat==='cement'){ const calc=cementBase(s.H/10,s.feet/10,s.L/10,s.W/10,s.t/10)*10, dC=Math.max(s.flare,b.core*Math.tan(MOLD.DRAFT*Math.PI/180));
-      sec('La maceta de cemento (lo que escribes)');
+      sec(s.resin?'La maceta de resina (lo que escribes)':'La maceta de cemento (lo que escribes)');
       R.push(['Boca exterior',dimTxt(s.L,s.W)+' cm'],['Alto total',cm(s.H)+' cm, con patas de '+cm(s.feet)+' cm']); go();
-      R.push(['Pared',cm(s.t)+' cm'],['Fondo',cm(s.base)+' cm'+(Math.abs(s.base-calc)<0.6?' (calculado por resistencia)':' · por resistencia: '+cm(calc)+' cm')]);
+      R.push(['Pared',cm(s.t)+' cm'],['Fondo',cm(s.base)+' cm'+(s.resin?'':Math.abs(s.base-calc)<0.6?' (calculado por resistencia)':' · por resistencia: '+cm(calc)+' cm')]);
       const u=util(s.t,s.base,dC); holesRow(s.t);
       const lt=mortarLitres(s,b)*1.15; R.push(['Mortero','≈ '+pct(lt)+' L ('+pct(lt*2.1)+' kg) · la maceta pesa ≈ '+pct(lt/1.15*2.2)+' kg']);
-      sec('El molde'); R.push(['Hueco del molde','igual a la maceta por fuera: el cemento no encoge'],['Núcleo','forma el espacio útil: '+dimTxt(u.Li,u.Wi)+' cm y '+cm(u.hu)+' cm de alto'],['Placa de patas','forma el fondo y las patas']);
+      if(s.resin){ sec('El molde de silicona'); R.push(['Copa exterior','copia la maceta por fuera, patas y logotipo: la resina casi no encoge (menos de 1 %)'],['Copa interior','forma el espacio útil: '+dimTxt(u.Li,u.Wi)+' cm y '+cm(u.hu)+' cm de alto'],['Espigas','forman los agujeros de drenaje y alambre']); }
+      else { sec('El molde'); R.push(['Hueco del molde','igual a la maceta por fuera: el cemento no encoge'],['Núcleo','forma el espacio útil: '+dimTxt(u.Li,u.Wi)+' cm y '+cm(u.hu)+' cm de alto'],['Placa de patas','forma el fondo y las patas']); }
       tree(); return R; }
     { const kf=1-s.shrink/100; sec('La maceta cocida (lo que escribes)');
       R.push(['Boca exterior',dimTxt(s.L,s.W)+' cm'],['Alto total',cm(s.H)+' cm, con patas de '+cm(s.feet)+' cm']); go(); R.push(['Pared y fondo','placa cruda '+cm(s.t)+' cm · cocida ≈ '+cm(s.t*kf)+' cm']);
@@ -5541,10 +5601,15 @@
       info('Imprimir','PLA, capa 0,2 mm, 3 perímetros y 15 % de relleno; espigas al 100 %');
     } else if(s.mat==='cement'){
       const calc=cementBase(s.H/10,s.feet/10,s.L/10,s.W/10,s.t/10)*10, ht=gh('t');
-      if(ht) row('Pared de cemento',ht.txt.replace('recomendado ','')+' cm',!ht.bad,'Pared cemento',cmT(s.t));
-      row('Fondo',cmT(calc)+' (por resistencia)',Math.abs(s.base-calc)<0.6,'Fondo cemento',cmT(s.base));
+      if(ht&&!s.resin) row('Pared de cemento',ht.txt.replace('recomendado ','')+' cm',!ht.bad,'Pared cemento',cmT(s.t));
+      if(!s.resin) row('Fondo',cmT(calc)+' (por resistencia)',Math.abs(s.base-calc)<0.6,'Fondo cemento',cmT(s.base));
       const hf=gh('feet'); if(hf) row('Patas',hf.txt.replace('recomendado ','')+' cm de alto',!hf.bad,'Altura patas',cmT(s.feet));
-      if(s.skinMode&&s.skinCups){
+      if(s.resin){
+        info('Copas',`exterior de ${s.skin} mm de pared pareja e interior hueca de ${s.silIn} mm${s.silRib?' con nervios en cruz':''}, como el molde comercial`);
+        info('Silicona','de platino, 20–30 Shore A: suelta la resina sin desmoldante y aguanta el calor del curado');
+        info('Resina',`${resinInfo().n}; pared de ${String(s.t).replace('.',',')} mm y fondo de ${String(s.base).replace('.',',')} mm (como una maceta de cerámica)`);
+        info('Imprimir','las matrices UNA vez en PETG: madre, caja interior y tapón interior con 3 perímetros y cúbico adaptativo al 10 %; carcasa con 2 perímetros y 15 %; fondo plano con lightning al 5 %. Lija la madre y la caja interior: la silicona copia las líneas de capa y la resina también');
+      } else if(s.skinMode&&s.skinCups){
         info('Copas','exterior de 12 mm (se para sola) e interior de 8 mm con reborde, labio y espigas de drenaje');
         row('Unión de la carcasa','pernos con tuerca mariposa',!!s.moldBolt,'Unión de los gajos','pasadores impresos');
         info('Logotipo','en relieve: la copa exterior lo copia y de la silicona sale sin partirse');
@@ -5564,7 +5629,7 @@
         row('Logotipo','rehundido (no se parte)',s.sealMode==='down','Relieve del sello','en relieve');
         info('Imprimir','base, placa y caja con 2 perímetros y lightning al 5 %; gajos con 3 perímetros y 15 %; espigas al 100 %');
       }
-      info('Mortero',s.skinMode?'fluido para paredes delgadas: 1 cemento blanco : 1 arena sílice fina en peso, agua 0,35, superplastificante 1 % y microfibra (cantidades en «Producción»); desmolda a las 24 h y cura 7 días húmedo':'1 cemento : 2 arena fina tamizada, con fibra, agua 0,45; desmolda a las 24–48 h y cura 7 días húmedo');
+      if(!s.resin) info('Mortero',s.skinMode?'fluido para paredes delgadas: 1 cemento blanco : 1 arena sílice fina en peso, agua 0,35, superplastificante 1 % y microfibra (cantidades en «Producción»); desmolda a las 24 h y cura 7 días húmedo':'1 cemento : 2 arena fina tamizada, con fibra, agua 0,45; desmolda a las 24–48 h y cura 7 días húmedo');
     } else {
       const ht=gh('t'), hl=gh('lip'), hf=gh('feet');
       if(ht) row('Grosor de placa',ht.txt.replace('recomendado ','')+' cm',!ht.bad,'Grosor de la placa de arcilla',cmT(s.t));
@@ -5688,16 +5753,17 @@
   // página (el diálogo #dlg3d abierto sin ventana, clase .inline, colocado junto a las hojas) para ajustar el diseño
   // con los campos del panel lateral antes de exportar. Cada sección fija el material (Impresión 3D usa las paredes
   // delgadas de la arcilla; Molde 3D, el cemento).
-  const MODE_HINT={sello:'Sello de mano para marcar la arcilla con el logotipo de Legado Bonsái: variantes de grabado (logotipo, emblema, texto, sello circular y firma), impresas en 3D sin soportes.',yeso2:'Molde de yeso de tres piezas para barbotina: dos mitades que abrazan un tapón de borde inclinado, con cuello de llenado. Cajas con filos para pinzas de resorte.',pskin:'Molde de yeso de una sola colada: la madre con su placa y una carcasa de piezas curvas con prensas; llenas, enrasas, abres la carcasa y la madre sale con aire comprimido. Queda el molde entero en un bloque.',caja:'Solo el piso y las paredes de las cajas donde se cuela el yeso: se imprimen una vez para la medida que pongas y se arman con ganchos de presión.',clay:'Plantillas a escala 1:1 para macetas de arcilla por placas.',cement:'Plato-guía y perfiles de la máquina de barrido para colar en cemento.',print:'La maceta en plástico para tu impresora 3D: ajusta labio y patas mirándola en 3D y descárgala.',mold:'Molde de vaciado para cemento, impreso en 3D: ajústalo mirándolo en 3D y descarga el kit.',skin:'Macetas de cemento con moldes de silicona: imprimes UNA vez las matrices (madre, carcasa con fondo plano, caja y tapón interior) y con ellas haces juegos de dos copas de silicona que se paran solas. Cada maceta es mortero entre las dos copas, sin piezas impresas. Abajo: materiales, receta y costo por maceta.',plaster:'Molde de yeso para colar barbotina: se imprimen cajas con el modelo dentro y en cada una se cuela una pieza del molde (cuerpo y fondo).'};
+  const MODE_HINT={sil:'Molde de dos copas de silicona para colar macetas de resina, como los comerciales: copa exterior de pared pareja y copa interior hueca con nervios en cruz. Imprimes una vez las matrices y cuelas los juegos de silicona que quieras.',sello:'Sello de mano para marcar la arcilla con el logotipo de Legado Bonsái: variantes de grabado (logotipo, emblema, texto, sello circular y firma), impresas en 3D sin soportes.',yeso2:'Molde de yeso de tres piezas para barbotina: dos mitades que abrazan un tapón de borde inclinado, con cuello de llenado. Cajas con filos para pinzas de resorte.',pskin:'Molde de yeso de una sola colada: la madre con su placa y una carcasa de piezas curvas con prensas; llenas, enrasas, abres la carcasa y la madre sale con aire comprimido. Queda el molde entero en un bloque.',caja:'Solo el piso y las paredes de las cajas donde se cuela el yeso: se imprimen una vez para la medida que pongas y se arman con ganchos de presión.',clay:'Plantillas a escala 1:1 para macetas de arcilla por placas.',cement:'Plato-guía y perfiles de la máquina de barrido para colar en cemento.',print:'La maceta en plástico para tu impresora 3D: ajusta labio y patas mirándola en 3D y descárgala.',mold:'Molde de vaciado para cemento, impreso en 3D: ajústalo mirándolo en 3D y descarga el kit.',skin:'Macetas de cemento con moldes de silicona: imprimes UNA vez las matrices (madre, carcasa con fondo plano, caja y tapón interior) y con ellas haces juegos de dos copas de silicona que se paran solas. Cada maceta es mortero entre las dos copas, sin piezas impresas. Abajo: materiales, receta y costo por maceta.',plaster:'Molde de yeso para colar barbotina: se imprimen cajas con el modelo dentro y en cada una se cuela una pieza del molde (cuerpo y fondo).'};
   let MODE='clay';
   function setMode(m){
-    MODE=m; try{ localStorage.setItem('legadoSeccion',m); }catch(e){} const r=$('mode'+{clay:'Clay',cement:'Cement',print:'Print',mold:'Mold',skin:'Skin',plaster:'Plaster',caja:'Caja',pskin:'Pskin',yeso2:'Yeso2',sello:'Sello'}[m]); if(r) r.checked=true;
-    document.body.dataset.mode=m==='skin'?'mold':m==='caja'||m==='pskin'||m==='yeso2'||m==='sello'?'plaster':m; document.body.dataset.sello=m==='sello'?'1':''; document.body.dataset.pskin=m==='pskin'?'1':''; document.body.dataset.v2=m==='yeso2'?'1':''; document.body.dataset.skin=m==='skin'?'1':''; document.body.dataset.caja=m==='caja'?'1':''; $('modeHint').textContent=MODE_HINT[m];
+    if(m==='sil'&&MODE!=='sil'){ $('silType').value='platino'; if(+$('silPrice').value===28) $('silPrice').value=38; if(+$('silLife').value===40) $('silLife').value=60; }   // resina: silicona de platino (precio de referencia)
+    MODE=m; try{ localStorage.setItem('legadoSeccion',m); }catch(e){} const r=$('mode'+{clay:'Clay',cement:'Cement',print:'Print',mold:'Mold',skin:'Skin',sil:'Sil',plaster:'Plaster',caja:'Caja',pskin:'Pskin',yeso2:'Yeso2',sello:'Sello'}[m]); if(r) r.checked=true;
+    document.body.dataset.mode=m==='skin'||m==='sil'?'mold':m==='caja'||m==='pskin'||m==='yeso2'||m==='sello'?'plaster':m; document.body.dataset.sello=m==='sello'?'1':''; document.body.dataset.pskin=m==='pskin'?'1':''; document.body.dataset.v2=m==='yeso2'?'1':''; document.body.dataset.skin=m==='skin'||m==='sil'?'1':''; document.body.dataset.sil=m==='sil'?'1':''; document.body.dataset.caja=m==='caja'?'1':''; $('modeHint').textContent=MODE_HINT[m];
     const wantClay=m==='clay'||m==='print'||m==='plaster'||m==='caja'||m==='pskin'||m==='yeso2'||m==='sello';
     if(m==='print') $('stlWhat').value='imprimir'; else if($('stlWhat').value==='imprimir') $('stlWhat').value='maceta';
     if($('matClay').checked!==wantClay){ $('matClay').checked=wantClay; $('matCement').checked=!wantClay; switchMaterial(); }
-    $('v3mold').checked=m==='mold'||m==='skin';
-    const inline=m==='print'||m==='mold'||m==='skin'||m==='plaster'||m==='caja'||m==='pskin'||m==='yeso2'||m==='sello', dlg=$('dlg3d');
+    $('v3mold').checked=m==='mold'||m==='skin'||m==='sil';
+    const inline=m==='print'||m==='mold'||m==='skin'||m==='sil'||m==='plaster'||m==='caja'||m==='pskin'||m==='yeso2'||m==='sello', dlg=$('dlg3d');
     $('sheets').hidden=inline; $('tabs').hidden=inline;
     if(inline){ if(V3) V3.moldFramed=false; if(dlg.open&&!dlg.dataset.inline) dlg.close(); dlg.classList.add('inline'); if(!dlg.open){ dlg.show(); dlg.dataset.inline='1'; } $('v3spin').checked=false; $('v3exp').value=1; render(); open3D(); }
     else { dlg.classList.remove('inline'); if(dlg.open&&dlg.dataset.inline) dlg.close(); delete dlg.dataset.inline; render(); }
@@ -5791,6 +5857,27 @@
   function silPanel(s,b){ clearTimeout(silT); silT=setTimeout(async()=>{ const el=$('silOut'); if(!el) return; let THREE; try{ THREE=await import('three'); }catch(e){ el.innerHTML='<dt>Sin conexión</dt><dd>hace falta internet la primera vez</dd>'; return; }
     await prepareSeal(s); let MD; try{ MD=buildMold(THREE,s,b); }catch(e){ return; } if(!MD.skin) return;
     const v=id=>Math.max(0,+$(id).value||0), dens=$('silType').value==='platino'?1.1:1.2, life=Math.max(1,v('silLife')), sets=Math.max(1,Math.round(v('silSets'))||1), pig=+$('silPig').value||0;
+    if(s.resin){ const ml=MD.skin.vol/1000*1.1, kgS=ml*dens/1000, cS=kgS*v('silPrice'), Q=resinQty(MD.skin), R2=Q.R, k2=x=>String(Math.round(x*100)/100).replace('.',','), g0=x=>String(Math.round(x)), row=(k,v2)=>`<dt>${esc(k)}</dt><dd>${esc(v2)}</dd>`, sec=x=>`<dt class="sec">${esc(x)}</dt>`;
+      const okit=calcOpts(), kk=JSON.stringify([s,okit]); if(kk!==silKitKey){ silKitKey=kk; silKit=null; printPieces(s,b).then(P=>{ if(silKitKey!==kk) return; silKit=totals(P,s,okit); silPanel(s,b); }).catch(()=>{}); }
+      const kit=silKit, cR=Q.gR/1000*v('resPrice')+Q.gF/1000*v('resFillPrice')+(R2.pig?Q.g*R2.pig/100/1000*40:0), share=cS/life+(kit?kit.total:0)/(life*sets), thick=Math.max(s.t,s.base), day=R2.day*sets;
+      el.innerHTML=[sec(`Cada juego de copas de silicona (dura unas ${life} coladas)`),
+        row('Silicona',`${g0(ml)} ml ≈ ${k2(kgS)} kg (copa exterior ${g0(MD.skin.out/1000*1.1)} ml + copa interior ${g0(MD.skin.inn/1000*1.1)} ml, con 10 % de más) · ${usd(cS)}`),
+        ...(sets>1?[row(`${sets} juegos`,`${usd(cS*sets)} de silicona`)]:[]),
+        row('Tipo','silicona de PLATINO (adición), dureza 20–30 Shore A: suelta la resina sin desmoldante y aguanta el calor del curado'),
+        sec('Matrices impresas (una sola vez para todos los juegos)'),
+        row('Kit de PETG',kit?`≈ ${g0(kit.g)} g · ${hm(kit.h)} en ${kit.beds} cama${kit.beds>1?'s':''} · ${usd(kit.total)} con luz`:'calculando…'),
+        sec('Cada maceta'),
+        row('Resina',`${g0(Q.ml)} ml ≈ ${g0(Q.g)} g (con 5 % de más) · ${R2.n}`),
+        ...(Q.gF?[row('Carga mineral',`${g0(Q.gF)} g de polvo de mármol + ${g0(Q.gR)} g de resina y endurecedor (${Math.round(R2.f*100)} % de carga)`)]:[]),
+        ...(R2.pig?[row('Pigmento',`${g0(Q.g*R2.pig/100)} g (${R2.pig} %)`)]:[]),
+        row('Grosor',thick>R2.max?`⚠ la pieza más gruesa mide ${g0(thick)} mm y esta resina aguanta unos ${g0(R2.max)} mm por colada: se recalienta, se agrieta o amarillea. Usa la epóxica de colada lenta o más carga mineral.`:`pared ${String(s.t).replace('.',',')} mm y fondo ${String(s.base).replace('.',',')} mm: dentro de lo que aguanta (${g0(R2.max)} mm)`),
+        row('Materiales',usd(cR)),row('Silicona y matrices repartidas',`${usd(share)} por maceta`),row('Costo por maceta',usd(cR+share)),
+        sec('Ritmo de producción'),
+        row('Desmolde',`a las ${R2.dm} (a 20–25 °C)`),row('Por día',day>=1?`${Math.round(day)} maceta${Math.round(day)>1?'s':''} con ${sets} juego${sets>1?'s':''}`:`una maceta cada ${Math.round(1/day)} días por juego`),
+        sec('Colado y acabado'),
+        row('Mezcla',`pesa resina y endurecedor; mezcla 3 min despacio raspando el vaso${Q.gF?'; el polvo de mármol seco al final':''}. Tiempo de trabajo: ${R2.pot}.`),
+        row('Colado','copa exterior en una mesa nivelada; patas primero con un palito; hunde la copa interior inclinada y pon peso en la cruz; burbujas con pistola de calor.'),
+        row('Acabado','lija al agua 400 → 1000 el borde; barniz con filtro UV si va al sol. Espera 7 días antes de plantar.')].join(''); return; }
     const ml=MD.skin.vol/1000*1.1, kgS=ml*dens/1000, cS=kgS*v('silPrice'), L=MD.skin.mortar/1e6*1.1, ce=0.88*L, ar=0.88*L, ag=0.31*L, sp=ce*10, fi=1.5*L, pg=ce*pig*10;
     const cM=ce*v('cemPrice')+ar*v('arePrice')+sp/1000*4+fi/1000*9+pg/1000*8, k2=x=>String(Math.round(x*100)/100).replace('.',','), g0=x=>String(Math.round(x));
     const okit=calcOpts(), kk=JSON.stringify([s,okit]); if(kk!==silKitKey){ silKitKey=kk; silKit=null; printPieces(s,b).then(P=>{ if(silKitKey!==kk) return; silKit=totals(P,s,okit); silPanel(s,b); }).catch(()=>{}); }
@@ -6257,7 +6344,7 @@
     const bA=lift(gA,[tapa,...exts]), bB=lift(gB,[caja]), bC=lift(gC,[cupO]); const yA0=bA.min.y+gA.position.y, yA1=bA.max.y+gA.position.y, yB0=bB.min.y+gB.position.y, yB1=bB.max.y+gB.position.y;
     const lC=gC.position.y, yC0=lC, yLev=H-MD.skin.level+lC, yRim=H+lC, pb=new THREE.Box3().setFromObject(mort), Hp=pb.max.y-pb.min.y, potX=bA.max.x+Math.max(s.L,s.W)/2+40;
     const e=x=>x<=0?0:x>=1?1:x*x*(3-2*x), N=CU_STEPS.length, up=Math.max(60,H*1.3), m1=x=>Math.round(x/1000*1.1);
-    const txt=CU_STEPS.map(x=>x.replace('{A}',m1(MD.skin.out)).replace('{B}',m1(MD.skin.inn)).replace('{T}',MD.skin.t).replace('{L}',String(Math.round(MD.skin.level)/10).replace('.',',')));
+    const txt=CU_STEPS.map(x=>s.resin?x.replace('el mortero fluido','la resina').replace('Llénala de arena como peso.','Pon peso en cada cuarto de la cruz.').replace('Al día siguiente','Cuando cure').replace('saca la arena','saca el peso').replace('su reborde con el labio',s.silRib?'su reborde, el labio, la cruz de nervios':'su reborde con el labio'):x).map(x=>x.replace('{A}',m1(MD.skin.out)).replace('{B}',m1(MD.skin.inn)).replace('{T}',MD.skin.t).replace('{L}',String(Math.round(MD.skin.level)/10).replace('.',',')));
     const set=U=>{ const k=Math.floor(U)%N, pr=U-Math.floor(U), q=e(pr/0.8);
       gA.visible=k<=3; gB.visible=k>=4&&k<=6; gC.visible=k>=7;
       exts.forEach(G=>{ G.position.copy(G.userData.v).multiplyScalar(k===0?1-q:k===3?q:0); }); clips.visible=k===1;
@@ -6312,7 +6399,7 @@
     // la vista general encuadra solo el molde (la maceta terminada tiene su propia vista en el último paso)
     set(0); const box=new THREE.Box3(); [madre,base,...exts].forEach(o=>box.expandByObject(o)); box.expandByPoint(new THREE.Vector3(0,yTop+up*0.4,0));
     return {grp,set,N,box,focus:{c:new THREE.Vector3(potX,Hp/2,0),r:new THREE.Box3().setFromObject(pot).getSize(new THREE.Vector3()).length()/2+12}}; }
-  async function skinAnim(s,b){ const cv=$('skAnimCv'); if(!cv) return; const st=skinAnim.st||(skinAnim.st={U:0,play:true});
+  async function skinAnim(s,b){ const cv=$('skAnimCv'); if(!cv) return; const st=skinAnim.st||(skinAnim.st={U:0,play:true}); st.want=[s,b];   // la última llamada manda (antes, si llegaba mientras cargaba three.js, se perdía y quedaba la sección anterior)
     let THREE; try{ THREE=await import('three'); }catch(e){ $('skTxt').textContent='La animación necesita conexión a internet la primera vez.'; return; }
     if(!st.r){ if(st.loading) return; st.loading=true; let OC; try{ ({OrbitControls:OC}=await import('three/addons/controls/OrbitControls.js')); }catch(e){ st.loading=false; return; }
       const r=new THREE.WebGLRenderer({canvas:cv,antialias:true}); r.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); r.localClippingEnabled=true;
@@ -6327,6 +6414,7 @@
           if(st.fly>0&&st.home){ const W=k===st.N-1?st.focusView:(st.views&&st.views[k])||st.home; ctl.target.lerp(W.t,0.09); cam.position.lerp(W.p,0.09); st.fly-=dt; } }
         ctl.update(); r.render(sc,cam); };
       requestAnimationFrame(loop); }
+    [s,b]=st.want;
     const key=JSON.stringify([s,PAN]); if(st.key===key) return; st.key=key;
     if(st.scene){ st.sc.remove(st.scene.grp); st.scene.grp.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); }
     let S; try{ S=skinScene(THREE,s,b); }catch(e){ $('skTxt').textContent='No se pudo armar la animación para este diseño.'; return; }
@@ -6638,9 +6726,9 @@
     if(ud.playSelf){ $('v3exp').value=0; ud.setExplode(0); const st=()=>{ const u=Math.min(1,(performance.now()-t0)/(ud.dur||6500)); $('v3proc').value=u; ud.setProc(u); if(u<1) requestAnimationFrame(st); }; st(); return; }
     $('v3exp').value=1; ud.setExplode(1);
     const step=()=>{ const dt=(performance.now()-t0)/1000; if(dt<3){ const u=dt/3; $('v3proc').value=u; ud.setProc(u); } else if(dt<4.5){ $('v3proc').value=1; ud.setProc(1); const t=1-(dt-3)/1.5; $('v3exp').value=t; ud.setExplode(t); } else { $('v3exp').value=0; ud.setExplode(0); return; } requestAnimationFrame(step); }; step(); });
-  $('v3mold').addEventListener('input',()=>setMode($('v3mold').checked?'mold':(MODE==='mold'||MODE==='skin'?'cement':MODE)));
-  ['silType','silPrice','silLife','silSets','cemPrice','arePrice','silPig'].forEach(id=>$(id).addEventListener('input',()=>{ if(last3) silPanel(last3.s,last3.b); }));
-  ['moldSys','moldParts','sealKind','sealMode','moldWall','moldCore','moldJoin','moldPlate','moldBase','moldClick','moldClip','printer','bedXY','skinT','skinType','pShrink','pThick','pSplit','pCast','pDeco','pModel','pLipP','pFloor','pWalls','pEscOwn','pNumD','pNum','pCollar','v2Drain','cjL','cjW','cjH','cjMod','cjFloor','cjHaveW','cjHaveF','spW','spD','spFrame','spCurve','spInv','spSoft'].forEach(id=>$(id).addEventListener('input',()=>{ $('moldOut').textContent=''; render(); }));
+  $('v3mold').addEventListener('input',()=>setMode($('v3mold').checked?'mold':(MODE==='mold'||MODE==='skin'||MODE==='sil'?'cement':MODE)));
+  ['silType','silPrice','silLife','silSets','cemPrice','arePrice','silPig','resType','resPrice','resFill','resFillPrice','resPig'].forEach(id=>$(id).addEventListener('input',()=>{ if(last3) silPanel(last3.s,last3.b); }));
+  ['moldSys','moldParts','sealKind','sealMode','moldWall','moldCore','moldJoin','moldPlate','moldBase','moldClick','moldClip','printer','bedXY','skinT','skinType','pShrink','pThick','pSplit','pCast','pDeco','pModel','pLipP','pFloor','pWalls','pEscOwn','pNumD','pNum','pCollar','v2Drain','cjL','cjW','cjH','cjMod','cjFloor','cjHaveW','cjHaveF','spW','spD','spFrame','spCurve','spInv','spSoft','silOutT','silInT','resT','resB','silRib'].forEach(id=>$(id).addEventListener('input',()=>{ $('moldOut').textContent=''; render(); }));
   $('stlWhat').addEventListener('change',()=>syncStlUI($('matClay').checked));  $('btnFit').addEventListener('click',fitToTree);
   ['treeH','treeW','trunk'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') fitToTree(); }));
   $('v3close').addEventListener('click',()=>$('dlg3d').close());
