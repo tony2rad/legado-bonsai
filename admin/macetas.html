@@ -239,13 +239,13 @@
         <label class="f"><span>Cuerpo</span>
           <select id="body"><option value="liso">Liso</option><option value="cinturon">Con cinturón</option><option value="panza">Panza convexa</option></select></label>
         <label class="f" id="beltF"><span>Cinturón</span><select id="beltPos"><option value="0.5">A media altura</option><option value="0.75">Bajo, cerca de las patas</option></select></label>
-        <label class="f" id="rivetsF"><span>Remaches</span><select id="rivets"><option value="none">Sin remaches</option><option value="rivets">Sobre el cinturón</option></select></label>
+        <label class="f" id="rivetsF"><span>Tachones y remaches</span><select id="rivets"><option value="none">Sin tachones</option><option value="studs2r">Tachones · dos filas alternadas alrededor</option><option value="studs1r">Tachones · una fila alrededor</option><option value="rivets">Remaches sobre el cinturón (arcilla)</option></select></label>
         <label class="f"><span>Esquinas</span>
           <select id="corner"><option value="recta">Rectas</option><option value="sumikiri">Sumikiri · corte</option><option value="nadekaku">Nadekaku · redondeada</option><option value="sumiiri">Sumiiri · entrante</option><option value="mokko">Mokko · entrante en arco</option></select></label>
         <label class="f"><span>Lóbulos (ovalada / redonda)</span><select id="lobes"><option value="0">Sin lóbulos</option><option value="6">6 · rinka</option><option value="8">8 · rinka</option><option value="10">10 · rinka</option><option value="12">12 · rinka</option></select></label>
         <label class="f" id="lunaCF"><span>Borde al centro <b>% del alto</b></span><input id="lunaC" type="number" min="25" max="80" step="1" value="42"></label>
         <label class="f" id="lunaRF"><span>Cuerno bajo <b>% del alto</b></span><input id="lunaR" type="number" min="0" max="100" step="5" value="50"></label>
-        <label class="f"><span>Patas</span><select id="foot"><option value="nube">Nube (kumo-ashi) · curva clásica</option><option value="voluta">Voluta · curva doble</option><option value="escalon">Escalonada (dan-ashi) · formal</option><option value="cuna">Cuña (kiri-ashi) · corte recto</option><option value="puente">Puente bajo · arco largo</option><option value="bloque">Bloques cuadrados</option></select></label>
+        <label class="f"><span>Patas</span><select id="foot"><option value="nube">Nube (kumo-ashi) · curva clásica</option><option value="voluta">Voluta · curva doble</option><option value="escalon">Escalonada (dan-ashi) · formal</option><option value="cuna">Cuña (kiri-ashi) · corte recto</option><option value="puente">Puente bajo · arco largo</option><option value="arcos">Aro calado con arcos (redondas y ovaladas)</option><option value="bloque">Bloques cuadrados</option></select></label>
       </div>
       <div id="clayOpts" style="margin-top:12px">
         <h2>Construcción en placas</h2>
@@ -292,7 +292,7 @@
         <select id="finish">
           <optgroup label="Arcilla"><option value="shudei">Shudei · rojizo sin esmalte</option><option value="azul">Esmalte azul namako</option><option value="oribe">Esmalte verde oribe</option><option value="crema">Esmalte crema</option><option value="seiji">Esmalte celadón (seiji)</option><option value="gres">Gres sin esmalte, arena</option><option value="zisha">Zisha · barro púrpura de Yixing</option></optgroup>
           <optgroup label="Roca (media luna)"><option value="roca">Piedra gris oscura</option><option value="arenisca">Arenisca clara</option></optgroup>
-          <optgroup label="Cemento"><option value="gris">Gris natural</option><option value="oxido">Óxido de hierro</option><option value="negro">Óxido negro</option></optgroup>
+          <optgroup label="Cemento"><option value="gris">Gris natural</option><option value="arena">Arena (tono piedra)</option><option value="oxido">Óxido de hierro</option><option value="negro">Óxido negro</option></optgroup>
         </select>
       </label>
     </div>
@@ -572,6 +572,7 @@
     {id:'cuadpanel',  name:'Cuadrada profunda con panel',  style:'Han-kengai · Kengai (cuadrada con panel)',   note:'Cuadrada honda de esquinas suaves, labio externo y un panel en cada cara.',                                 type:'rect', L:14, W:14, H:9.5, t:0.8, flare:0.6, feet:1.2, paper:'A4', rim:'sotoen',  body:'liso',     corner:'nadekaku', panel:true, panelStyle:'doble', finish:'gres'},
     {id:'loto',       name:'Semicascada loto',              style:'Han-kengai (hexagonal con paneles, loto)',   note:'Hexagonal honda de paredes inclinadas, labio ancho, un panel rehundido en cada cara y una pata de bloque en cada esquina (réplica de una maceta de referencia de terracota).', type:'hex', L:20, W:20, H:11, t:0.8, flare:1.6, flareC:1.4, feet:1.0, paper:'A3', rim:'sotoen', body:'liso', corner:'recta', panel:true, panelStyle:'recto', panelMode:'rehundido', allFeet:true, finish:'shudei'},
     {id:'chinaremaches',name:'Rectangular china con remaches', style:'Moyogi · Shakan (estilo chino de Yixing)',       note:'Barro púrpura sin esmalte: esquinas entrantes en arco, paredes que se abren hacia un labio vuelto, cinturón bajo con una fila de remaches y patas de voluta.', type:'rect', L:28, W:20, H:9.5, t:0.8, flare:0.8, feet:1.4, paper:'A3', rim:'sotoen', body:'cinturon', corner:'mokko', finish:'zisha', belt:0.75, studs:'rivets'},
+    {id:'tambortachones',name:'Tambor con tachones',          style:'Moyogi · Bunjin (tambor de tachones, estilo chino)', note:'Redonda ancha y baja de paredes rectas, sin labio, con dos filas alternadas de tachones alrededor, un cinturón bajo y un aro de patas calado con arcos. Tono arena (réplica de una maceta de referencia).', type:'round', L:24, W:24, H:7.5, t:0.7, flare:0, flareC:0, feet:1.2, paper:'A3', rim:'kittate', body:'cinturon', corner:'recta', finish:'arena', belt:0.75, studs:'studs2r'},
     {id:'lunaroca',   name:'Media luna de roca',           style:'Bunjin · Shakan (media luna, cuerno alto)',     note:'Losa de roca curvada como una luna creciente: cuerno alto a la izquierda, borde irregular y textura de piedra. Se hace en Impresión 3D.', type:'luna', L:30, W:17, H:17, t:0.7, flare:0, feet:0, paper:'A3', rim:'kittate', body:'liso', corner:'recta', finish:'roca', lunaC:0.38, lunaR:0.5},
     {id:'lunaconcha', name:'Media luna baja (concha)',     style:'Moyogi · Shakan (concha de roca, baja)',        note:'Concha de arenisca baja y abierta, con un cuerno que se levanta a la izquierda y el borde ondulado. Se hace en Impresión 3D.', type:'luna', L:30, W:20, H:12, t:0.7, flare:0, feet:0, paper:'A3', rim:'kittate', body:'liso', corner:'recta', finish:'arenisca', lunaC:0.36, lunaR:0.55}
   ];
@@ -587,7 +588,8 @@
     arenisca:{name:'Arenisca clara',body:'#B39C7E',dark:'#8E785C',light:'#CDB99C',rim:'#6E5B44'},
     gris:{name:'Cemento gris natural',body:'#8E9091',dark:'#6C6E70',light:'#B5B7B8',rim:'#55575A'},
     oxido:{name:'Cemento con óxido de hierro',body:'#A0654A',dark:'#7B4B36',light:'#BE8A70',rim:'#5F3A28'},
-    negro:{name:'Cemento con óxido negro',body:'#4A4B4C',dark:'#2F3031',light:'#6E7071',rim:'#1F2021'}
+    negro:{name:'Cemento con óxido negro',body:'#4A4B4C',dark:'#2F3031',light:'#6E7071',rim:'#1F2021'},
+    arena:{name:'Cemento arena (blanco con arena y una pizca de ocre)',body:'#B3A38B',dark:'#8E7F68',light:'#CFC2AC',rim:'#6E6250'}
   };
   const RIM_NAME={sotoen:'sotoen (labio externo)',kittate:'kittate (sin labio)',uchien:'uchien (labio interno)'};
   const BODY_NAME={liso:'cuerpo liso',cinturon:'con cinturón',panza:'panza convexa'};
@@ -727,6 +729,7 @@
         if(s.body!=='liso'){ s.plasterNotes.push(`Cuerpo recto: ${s.body==='panza'?'la panza':'el cinturón'} no sale de un cuerpo de yeso de una pieza, así que el contramolde hace las paredes rectas (la maceta terminada del visor ya se ve así). Para conservar ${s.body==='panza'?'la panza':'el cinturón'}, usa «Molde de yeso», que parte el cuerpo en dos mitades.`); s.body='liso'; } }
       s.sprig={motif:$('spMotif').value,w:Math.max(20,Math.min(200,+$('spW').value||60)),d:Math.max(0.5,Math.min(6,+$('spD').value||2)),frame:$('spFrame').value,curve:$('spCurve').value==='pot',inv:$('spInv').checked,soft:({fino:0.4,medio:0.6,suave:1.6})[$('spSoft').value]||0.8,text:$('spText').value.trim()}; if(s.pskinMode) s.sprig={motif:'none'}; }
     if(!s.plasterMode&&!s.printable&&s.mat==='clay'&&s.body==='cinturon'&&$('rivets').value==='rivets') s.studs='rivets';   // en arcilla se pegan a mano
+    if(!s.plasterMode&&['studs1r','studs2r'].includes($('rivets').value)) s.studs=$('rivets').value;   // tachones alrededor: visor, Impresión 3D y madres de silicona
     s.pLip=$('pLip').value; s.pFeet=$('pFeet').value; s.pFit=$('pFit').value; s.pIn=$('pIn').value; s.inSeal=$('pSeal').value==='none'?'C':$('pSeal').value; s.tClay=s.t;
     { const pw=$('pWall').value; s.pT=pw==='auto'?printWall(s):pw==='plantilla'?s.t:(+pw||2.5); s.pBase=Math.max(3,Math.round(s.pT*13)/10,s.feet>0&&s.pFeet!=='pegadas'?PIN.hp+1.2:0); }
     if(s.printable) s.t=s.pT;   // Impresión 3D: pared de plástico, no la placa de arcilla
@@ -914,10 +917,18 @@
   // Estilos de pata. Cada estilo define UN contorno plano en mm: «ala» (pieza de esquina; u=0 es el extremo que va en
   // la esquina, v=0 el canto que se pega al fondo) y «arco» (pieza suelta para ovaladas y redondas). La plantilla los
   // dibuja 1:1 y el visor 3D extruye estos mismos puntos, así que siempre coinciden.
-  const FOOT_NAME={nube:'nube (kumo-ashi)',voluta:'voluta',escalon:'escalonada (dan-ashi)',cuna:'cuña (kiri-ashi)',puente:'puente bajo',bloque:'bloques'};
+  const FOOT_NAME={nube:'nube (kumo-ashi)',voluta:'voluta',escalon:'escalonada (dan-ashi)',cuna:'cuña (kiri-ashi)',puente:'puente bajo',arcos:'aro calado con arcos',bloque:'bloques'};
+  // Aro calado con arcos (réplica del tambor con tachones): en las ovaladas y redondas la pata es un aro que sigue TODO el
+  // contorno del fondo, calado con N arcos de medio óvalo que llegan hasta el fondo; cada tramo entre dos arcos es una pieza
+  // que termina 2,5 mm antes del centro del arco: dos tramos no comparten cara y caben las copas de pata del molde de cáscara
+  // (pared de 1,6 mm + 0,2 a cada lado; a 1 mm se montaban y la base salía con la malla abierta). Unos 15,7 cm por arco.
+  const arcN=per=>Math.max(4,Math.min(14,Math.round(per/157)));
+  // patas de las ovaladas y redondas: k piezas de largo len, la i-ésima centrada en la distancia at(i, sOf) del contorno
+  function roundFeet(s,per,leg,lb,wb){ if(s.foot==='arcos'){ const N=arcN(per); return {k:N,len:per/N-5,cont:h=>archPts(per/N-5,h,'arcos'),at:(i,sOf)=>sOf(lb,0)+(i+0.5)*per/N}; }
+    const k=s.type==='round'?3:4; return {k,len:2*leg,cont:h=>archPts(2*leg,h,s.foot),at:(i,sOf)=>{ const a=(k===3?Math.PI/2:Math.PI/4)+i*2*Math.PI/k; return sOf(lb*Math.cos(a),wb*Math.sin(a)); }}; }
   const qbez=(p0,c,p1,n=8)=>Array.from({length:n},(_,i)=>{ const u=(i+1)/n; return [(1-u)*(1-u)*p0[0]+2*(1-u)*u*c[0]+u*u*p1[0],(1-u)*(1-u)*p0[1]+2*(1-u)*u*c[1]+u*u*p1[1]]; });
   function alaPts(leg,h,st){
-    const L=leg;
+    const L=leg; if(st==='arcos') st='puente';   // en esquinas el aro calado no aplica: puente bajo
     if(st==='escalon') return [[0,0],[L,0],[L,h*0.4],[L*0.62,h*0.4],[L*0.62,h*0.7],[L*0.42,h*0.7],[L*0.42,h],[0,h]];
     if(st==='cuna')    return [[0,0],[L,0],[L,h*0.28],[L*0.38,h],[0,h]];
     if(st==='puente')  return [[0,0],[L,0],[L,h],[L*0.84,h]].concat(qbez([L*0.84,h],[L*0.58,h*0.12],[L*0.34,h]),[[0,h]]);
@@ -930,6 +941,8 @@
   function wingPts(len,h,st){ const L=len/2, A=alaPts(L,h,st), body=A.slice(2,A.length-1); return [[0,0],[len,0]].concat(body.map(([u,v])=>[L+u,v]),body.slice().reverse().map(([u,v])=>[L-u,v])); }
   function archPts(len,h,st){
     const L=len;
+    if(st==='arcos'){ const g=2.5, a=Math.min(h*0.85,(L+2*g)*0.3), v=u=>{ const d=Math.min(a,u+g); return h-h*Math.sqrt(Math.max(0,1-(d/a)**2)); }, R2=[], L2=[];
+      for(let j=0;j<=10;j++){ const u=(a-g)*j/10; R2.push([L-u,v(u)]); L2.push([u,v(u)]); } return [[0,0],[L,0],...R2,...L2.reverse()]; }
     if(st==='escalon') return [[0,0],[L,0],[L,h],[L*0.8,h],[L*0.8,h*0.68],[L*0.68,h*0.68],[L*0.68,h*0.4],[L*0.32,h*0.4],[L*0.32,h*0.68],[L*0.2,h*0.68],[L*0.2,h],[0,h]];
     if(st==='cuna')    return [[0,0],[L,0],[L,h],[L*0.8,h],[L*0.62,h*0.3],[L*0.38,h*0.3],[L*0.2,h],[0,h]];
     if(st==='puente')  return [[0,0],[L,0],[L,h],[L*0.9,h]].concat(qbez([L*0.9,h],[L*0.5,h*0.05],[L*0.1,h],10),[[0,h]]);
@@ -955,7 +968,7 @@
   }
   function cloudFoot(s,b,corners,foldDeg,o={}){
     const N=SHP(s), leg=footLeg(b,N), h=Math.max(b.feet,5), corner=!!foldDeg, bev=corner?(180-foldDeg)/2:0, miter=s.joint!=='tope'||!!N;
-    const qty=corner?corners*2:corners, len=corner?leg:(o.len||2*leg), pts=corner?alaPts(leg,h,s.foot):o.len?wingPts(len,h,s.foot):archPts(len,h,s.foot), ox=30;
+    const qty=corner?corners*2:corners, len=corner?leg:(o.arc||o.len||2*leg), pts=corner?alaPts(leg,h,s.foot):o.arc?archPts(len,h,'arcos'):o.len?wingPts(len,h,s.foot):archPts(len,h,s.foot), ox=30;
     const draw=(x0,L2,label)=>{ const P=corner?alaPts(L2,h,s.foot):pts; let q=`<g transform="translate(${x0} 9)"><polygon points="${pts2s(P)}" fill="${FILL}"/><rect x="0" y="0" width="${r1(L2)}" height="${r1(Math.min(3,h*0.3))}" fill="url(#hz)"/>`; if(corner&&miter) q+=`<rect x="0" y="0" width="${r1(Math.min(b.t,L2*0.3))}" height="${r1(h)}" fill="${BEV}"/>`; q+=`<polygon points="${pts2s(P)}" ${CUT}/>`+txt(L2/2,-2,label,{a:'middle',s:2.2,w:600}); if(corner) q+=txt(0,h+3.4,'◄ este extremo va en la esquina',{s:1.9,c:'#222'}); if(o.len) q+=`<line x1="${r1(L2/2)}" y1="-1.5" x2="${r1(L2/2)}" y2="${r1(h+1.5)}" ${SEAM}/>`+txt(L2/2,h+4.2,'▲ el centro, alto y macizo, va en la esquina · se adelgaza hacia los lados',{a:'middle',s:1.9,c:'#222'}); return q+'</g>'; };
     let g=`<defs>${HATCH}</defs>`, tw;
     if(corner&&!miter){ g+=draw(ox,leg,`Ala larga ×${corners}`)+draw(ox+leg+10,leg-b.t,`Ala corta ×${corners}`); tw=ox+2*leg+10; }
@@ -995,7 +1008,8 @@
     if(b.feet>0&&s.foot==='bloque'){ (round?[0,1,2].map(i=>{ const an=Math.PI/2+i*2*Math.PI/3; return [Math.cos(an)*1.2,Math.sin(an)*1.2]; }):[[-1,-1],[1,-1],[-1,1],[1,1]]).forEach(([sx,sy])=>{ const x=cx+sx*(rx-t)*0.62-f/2, y=cy+sy*(ry-t)*0.62-f/2; g+=`<rect x="${x}" y="${y}" width="${f}" height="${f}" ${REF}/>`;}); }
     const aw=(rx-t)*1.4, ah=(ry-t)*1.4, area={x:cx-aw/2,y:cy-ah/2,w:aw,h:ah-12};
     const hp=holes(cx,cy,rx-t,ry-t,b.k,round,false,s.nest); g+=hp.g;
-    if(b.feet>0&&s.foot!=='bloque'){ const k3=round?3:4, dirs=[]; for(let i=0;i<k3;i++){ const a=(round?Math.PI/2:Math.PI/4)+i*2*Math.PI/k3; dirs.push([rx*Math.cos(a),ry*Math.sin(a)]); } g+=outlineMarks(ovalPath(cx,cy,rx-2,ry-2,s.lobes),cx,cy,dirs,2*footLeg(b,0)); }
+    if(b.feet>0&&s.foot==='arcos'){ const pb=ellipsePerim(rx-2,ry-2), na=arcN(pb), dirs=[]; for(let i=0;i<na;i++){ const a=(i+0.5)*2*Math.PI/na; dirs.push([rx*Math.cos(a),ry*Math.sin(a)]); } g+=outlineMarks(ovalPath(cx,cy,rx-2,ry-2,s.lobes),cx,cy,dirs,pb/na-5); }
+    else if(b.feet>0&&s.foot!=='bloque'){ const k3=round?3:4, dirs=[]; for(let i=0;i<k3;i++){ const a=(round?Math.PI/2:Math.PI/4)+i*2*Math.PI/k3; dirs.push([rx*Math.cos(a),ry*Math.sin(a)]); } g+=outlineMarks(ovalPath(cx,cy,rx-2,ry-2,s.lobes),cx,cy,dirs,2*footLeg(b,0)); }
     g+=`<path d="${ovalPath(cx,cy,rx,ry,s.lobes)}" ${CUT}/>`;
     g+=baseLabel(s,hp,cx,Math.max(t+10,hp.ty),round?`Ø ${cm(L)} cm · placa ${cm(t)} cm`:`${cm(L)} × ${cm(W)} cm · placa ${cm(t)} cm`,L*0.5,area);
     return {name:'Fondo',qty:1,w:L,h:W,inner:g,area,holesG:hp.circles};
@@ -1065,7 +1079,7 @@
       const lp=s.lobes?lobePerim(a,cc,s.lobes):null;
       p.push(strip((lp?lp.per:per)+15,b.wall,b.t,lp?lp.per:per,lp?{creases:lp.cre,note:`líneas de trazos = ${s.lobes} pliegues entrantes: marcar por dentro con una regla y hundir 2 a 3 mm`}:{}));
       if(s.rim!=='kittate'&&s.rimMode!=='marco') p.push(coilPiece(s,b,per+20));
-      if(b.feet>0) p.push(s.foot!=='bloque'?cloudFoot(s,b,s.type==='round'?3:4,0):feetPiece(b,footSize(b.L,b.W),s.type==='round'?3:4));
+      if(b.feet>0){ const pb=ellipsePerim(b.L/2,b.W/2), na=arcN(pb); p.push(s.foot==='arcos'?cloudFoot(s,b,na,0,{arc:pb/na-5,bend:'siguiendo el borde del fondo: juntas forman el aro, con un arco entre cada dos'}):s.foot!=='bloque'?cloudFoot(s,b,s.type==='round'?3:4,0):feetPiece(b,footSize(b.L,b.W),s.type==='round'?3:4)); }
     }
     // Plantilla para calcar (s.nest): las piezas se dibujan dentro del fondo y el fondo dentro del marco, como en las
     // plantillas de referencia. Se calca cada contorno sobre la placa; no hace falta recortar el papel.
@@ -1251,6 +1265,7 @@
       it.push(['Ranuras','Los dos óvalos de cada lámina: por ahí pasan los pernos de mariposa del portaperfil. Están en el mismo sitio en todos los modelos.']);
       it.push(['Sección','Corte de la maceta terminada a tamaño real, solo para comprobar grosores. No se corta.']);
     }
+    if(clay&&!s.plasterMode&&(s.studs==='studs1r'||s.studs==='studs2r')){ const SP=studPoints(s); if(SP.length) it.push(['Tachones',`${SP.length} bolitas de arcilla de Ø ${cm(2*SP[0].r)} cm alrededor de la maceta (${s.studs==='studs2r'?'dos filas alternadas':'una fila'}, como en el visor). Marca su sitio con una tira de papel doblada en partes iguales y pégalas con barbotina en cuero, apretando un poco para que queden como media esfera.`]); }
     if(clay&&!s.plasterMode&&s.studs==='rivets'){ const SP=studPoints(s); if(SP.length) it.push(['Remaches',`${SP.length} bolitas de arcilla de Ø ${cm(2*SP[0].r)} cm sobre el cinturón (${SP.length/2} en cada pared larga, como en el visor). Se pegan con barbotina cuando la maceta está en cuero, apretando un poco para que queden como media esfera.`]); }
     return it;
   }
@@ -1449,7 +1464,7 @@
     for(let i=0;i<n;i++){ const a=baseO[i], c=baseO[(i+1)%n]; cum.push(cum[i]+Math.hypot(c[0]-a[0],c[1]-a[1])); }
     const per=cum[n], at=d=>{ d=((d%per)+per)%per; let i=0; while(i<n-1&&cum[i+1]<d) i++; const a=baseO[i], c=baseO[(i+1)%n], f=(d-cum[i])/((cum[i+1]-cum[i])||1); return [a[0]+(c[0]-a[0])*f,a[1]+(c[1]-a[1])*f]; };
     const sOf=(dx,dz)=>{ let best=0,bv=-2; const dlen=Math.hypot(dx,dz); baseO.forEach((p,i)=>{ const v=(p[0]*dx+p[1]*dz)/((Math.hypot(p[0],p[1])||1)*dlen); if(v>bv+1e-9){ bv=v; best=i; } }); return cum[best]; };
-    const strip=(sc,len,cont,tw)=>{ const m2=44, ins=2, r={o:[],i:[],dep:[]}, base=[];
+    const strip=(sc,len,cont,tw)=>{ const m2=s.foot==='arcos'?Math.max(44,Math.ceil(len)):44, ins=2, r={o:[],i:[],dep:[]}, base=[];
       for(let i=0;i<=m2;i++){ const u=len*i/m2, d=sc-len/2+u, p=at(d), q=at(d+0.6), tx=q[0]-p[0], tz=q[1]-p[1], tl=Math.hypot(tx,tz)||1; let nx=-tz/tl, nz=tx/tl; if(nx*-p[0]+nz*-p[1]<0){ nx=-nx; nz=-nz; }
         base.push(p);         r.o.push([p[0]+nx*ins,p[1]+nz*ins]); r.i.push([p[0]+nx*(ins+tw),p[1]+nz*(ins+tw)]); r.dep.push(dep(cont,u,len)); }
       // en una esquina viva (sumikiri, mokko) el borde interior desplazado se cruza consigo mismo («cola de golondrina»):
@@ -1466,7 +1481,7 @@
       [r.o,r.i].forEach(L=>{ for(let k=0;k<L.length-1;k++){ const a=base[k], b=base[k+1]; if((L[k+1][0]-L[k][0])*(b[0]-a[0])+(L[k+1][1]-L[k][1])*(b[1]-a[1])<0) L[k+1]=L[k].slice(); } });
       out.push(r); };
     if(s.type==='rect'){ const lenB=2*leg+s.c*0.6; [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sz])=>strip(sOf(sx*lb,sz*wb),lenB,wingPts(lenB,ft,s.foot),Math.min(th,Math.max(6,s.c*0.4)))); return out; }
-    const k=s.type==='round'?3:4; for(let i=0;i<k;i++){ const a=(k===3?Math.PI/2:Math.PI/4)+i*2*Math.PI/k; strip(sOf(lb*Math.cos(a),wb*Math.sin(a)),2*leg,archPts(2*leg,ft,s.foot),th); }
+    const RF=roundFeet(s,per,leg,lb,wb); for(let i=0;i<RF.k;i++) strip(RF.at(i,sOf),RF.len,RF.cont(ft),th);
     return out;
   }
   // Sólido cerrado de una cinta: entre las alturas lo[k] y hi[k] en cada muestra (triángulos sueltos, x/y/z en mm).
@@ -1764,7 +1779,7 @@
       const per=cum[n], at=d=>{ d=((d%per)+per)%per; let i=0; while(i<n-1&&cum[i+1]<d) i++; const a=baseO[i], c2=baseO[(i+1)%n], f=(d-cum[i])/((cum[i+1]-cum[i])||1); return [a[0]+(c2[0]-a[0])*f,a[1]+(c2[1]-a[1])*f]; };
       const sOf=(dx,dz)=>{ let best=0,bv=-2; const dl=Math.hypot(dx,dz); baseO.forEach((p,i)=>{ const v=(p[0]*dx+p[1]*dz)/((Math.hypot(p[0],p[1])||1)*dl); if(v>bv+1e-9){ bv=v; best=i; } }); return cum[best]; };
       const lower=(pts,u)=>{ let m2=0; for(let i=0;i<pts.length;i++){ const a=pts[i], c2=pts[(i+1)%pts.length]; if((a[0]-u)*(c2[0]-u)<=0&&a[0]!==c2[0]) m2=Math.max(m2,a[1]+(c2[1]-a[1])*(u-a[0])/(c2[0]-a[0])); } return m2; };
-      const ribbon=(sc,len,cont)=>{ const m2=44, ins=2, P=[], quad=(a,b2,c3,d)=>P.push(...a,...b2,...c3,...a,...c3,...d); let prev=null;
+      const ribbon=(sc,len,cont)=>{ const m2=s.foot==='arcos'?Math.max(44,Math.ceil(len)):44, ins=2, P=[], quad=(a,b2,c3,d)=>P.push(...a,...b2,...c3,...a,...c3,...d); let prev=null;
         for(let i=0;i<=m2;i++){ const u=len*i/m2, d=sc-len/2+u, p=at(d), q=at(d+0.6), tx=q[0]-p[0], tz=q[1]-p[1], tl=Math.hypot(tx,tz)||1; let nx=-tz/tl, nz=tx/tl; if(nx*-p[0]+nz*-p[1]<0){ nx=-nx; nz=-nz; }
           const yb=ft-Math.max(0.8,lower(cont,Math.min(len-0.01,Math.max(0.01,u)))), o=[p[0]+nx*ins,p[1]+nz*ins], ii=[p[0]+nx*(ins+th),p[1]+nz*(ins+th)];
           const cur={ot:[o[0],ft,o[1]],ob:[o[0],yb,o[1]],it:[ii[0],ft,ii[1]],ib:[ii[0],yb,ii[1]]};
@@ -1793,7 +1808,7 @@
           else if(!inset){ flat(alaPts(leg,ft,s.foot),[sx*lb,sz*wb],[-sx,0]); flat(alaPts(leg,ft,s.foot),[sx*lb,sz*wb],[0,-sz]); }
           else box(f,ft,f,BF[ci][0],ft/2,BF[ci][1]);
         });
-      } else { const k=s.type==='round'?3:4; for(let i=0;i<k;i++){ const a=(k===3?Math.PI/2:Math.PI/4)+i*2*Math.PI/k; ribbon(sOf(lb*Math.cos(a),wb*Math.sin(a)),2*leg,archPts(2*leg,ft,s.foot)); } }
+      } else { const RF=roundFeet(s,per,leg,lb,wb); for(let i=0;i<RF.k;i++) ribbon(RF.at(i,sOf),RF.len,RF.cont(ft)); }
       // espigas a presión: en el visor, metidas en su pata (al desarmar quedan con las patas, asomando 3 mm)
       if(PP){ const rib=PIN.rib[s.pFit]||PIN.rib.medio, pm=new THREE.MeshStandardMaterial({color:0xe9dcc0,roughness:0.6,side:THREE.DoubleSide});
         PP.pins.forEach((p,j)=>{ const T=pinTris(p.c,ft-p.hf+PIN.gap,ft+PIN.hp-PIN.gap,rib*p.d/4,p.d), gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.Float32BufferAttribute(T,3)); gg.computeVertexNormals(); const m=new THREE.Mesh(gg,pm); m.userData.foot=true; m.userData.pin=true; m.userData.fid='e'+j; G.add(m); }); }
@@ -1815,7 +1830,8 @@
       });
     }
     // tachones y remaches (molde de yeso de dos mitades): medias esferas sobre las paredes largas
-    studPoints(s).forEach(p=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(p.r,14,10),mat); m.position.set(p.x,p.y,p.z); G.add(m); });
+    studPoints(s).forEach(p=>{ if(s.printable||opt.stl){ const T=studTris(THREE,p,-1,s.t), gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.Float32BufferAttribute(T,3)); gg.computeVertexNormals(); G.add(new THREE.Mesh(gg,mat)); }   // para imprimir: sin voladizo
+      else { const m=new THREE.Mesh(new THREE.SphereGeometry(p.r,14,10),mat); m.position.set(p.x,p.y,p.z); G.add(m); } });
     // sello de la marca en la cara inferior (cemento): en relieve sobresale sealDepth (2 mm); rehundido se pinta como grabado
     // (en el STL solo va el relieve: restar el grabado de la malla no es posible aquí)
     const sl=computeSeal(s);
@@ -2537,7 +2553,8 @@
     // perfil de cierre en cola de milano (s.moldClip): cuña de DV.t en los últimos DV.l mm de cada pestaña; el perfil en C
     // tiene DV.c de holgura, paredes de DV.w y lomo de DV.b
     const DV={l:6,t:2,c:0.15,w:3,b:3}, clipAt=[];
-    const parts=[], notes=[]; let pinHoles=0; let coreBridge=0; const pinAt=[]; let skinVol=0, gMort=0, gLevel=0, gFun=null; let plateKind='maciza'; const dowR0=[], pegsOut=[];
+    const parts=[], notes=[]; let pinHoles=0;
+    if(['studs1r','studs2r'].includes(s.studs)&&!SK) notes.push('Tachones: este molde es rígido y no los forma (quedarían trabados al desmoldar). Pégalos después con un poco de mortero, o usa «Cemento y silicona» o «Silicona y resina»: la silicona sí los copia.'); let coreBridge=0; const pinAt=[]; let skinVol=0, gMort=0, gLevel=0, gFun=null; let plateKind='maciza'; const dowR0=[], pegsOut=[];
     const HR=s.moldBolt?(s.moldBolt+0.6)/2:MOLD.HOLE;   // radio del agujero en gota: perno + 0,6 mm de holgura, o el pasador impreso
     // --- helpers 2D de la placa calada: desplazar un contorno (d > 0 hacia afuera), punto dentro, rayo hasta el contorno, barra y rectángulo redondeado
     const offLoop=(P,d)=>{ const n=P.length; let ar=0; for(let i=0;i<n;i++){ const a=P[i],c=P[(i+1)%n]; ar+=a[0]*c[1]-c[0]*a[1]; } const sg=ar>0?1:-1, out=[];
@@ -2589,6 +2606,7 @@
       const Vbody=Math.max(0,vol(MS.T)-0.2*(area(E[E.length-1].loop)-pinL.reduce((a,L)=>a+area(L),0)));
       const MA=adder(), Lpl=loopR(RI[0].map(r=>r+CT+5.3)); prism(MA,Lpl,[],Yb-PT,Yb,XZ); ring2(MA,loopR(RI[0].map(r=>r+CT+0.3)),loopR(RI[0].map(r=>r+CT+3.3)),Yb-0.2,Yb+4);
       for(let q=0;q<MS.T.length;q++) MA.T.push(MS.T[q]);
+      studPoints(s).forEach(p=>{ const Tt=studTris(THREE,p,-1,s.t); for(let q=0;q<Tt.length;q++) MA.T.push(Tt[q]); });   // tachones: la silicona los copia
       // --- tapón del núcleo (con la cruz de nervios en su punta)
       const xAt=yy=>{ for(let i=0;i<int.length-1;i++){ const [x1,y1]=int[i],[x2,y2]=int[i+1]; if(yy>=y1-1e-9&&yy<=y2+1e-9){ const u=(yy-y1)/((y2-y1)||1); return x1+(x2-x1)*u; } } return int[int.length-1][0]; };
       const yb=Math.max(2,Hc-Tc), plR=[{loop:ringC(int[0][0]-Tc),Y:Ytp},...int.filter(([x,y])=>y<yb-0.1).map(([x,y])=>({loop:ringC(x-Tc),Y:H-y})),{loop:ringC(xAt(yb)-Tc),Y:H-yb}];
@@ -2855,6 +2873,7 @@
       fill2D(A,plateM[0].loop,[body[0].loop,...MV],(u,v)=>[u,H,v]);
       MV.forEach(L=>{ for(let j=0,m=L.length;j<m;j++){ const k=(j+1)%m; A.quad([L[j][0],H,L[j][1]],[L[k][0],H,L[k][1]],[L[k][0],YB,L[k][1]],[L[j][0],YB,L[j][1]]); } });
       bandA(A,body); fill2D(A,body[body.length-1].loop,[],(u,v)=>[u,body[body.length-1].Y,v]);
+      studPoints(s).forEach(p=>{ const Tt=studTris(THREE,p,1,8); for(let q=0;q<Tt.length;q++) A.T.push(Tt[q]); });   // tachones (la madre se imprime colgando de su placa)
       if(PF.length) notes.push(PAN.mode==='inciso'?'Panel inciso: la madre no lo lleva (es solo una línea); márcalo a mano en el cemento fresco.':`Panel decorativo ${PAN.mode==='relieve'?'en relieve':'rehundido'} en ${PF.length} pared${PF.length>1?'es':''} de la madre: la silicona lo copia y la maceta sale con el panel.`);
       parts.push({key:'madre',name:CUP?'Madre: la maceta completa con su placa (se hunde en la silicona)':GL?'Madre: la maceta completa sobre su placa':'Madre con placa de vertido',file:'contramolde-madre',T:A.T,print:'base',color:0xb98c5a,explode:[0,0,0],noMold:true});
       // --- piel de silicona (no se imprime: se cuela): entre la maceta y la carcasa, del borde a la cara inferior
@@ -3634,6 +3653,17 @@
   // repartidos simétricos sobre el tramo central del anillo del lado +z y espejados en −z.
   function studPoints(s){
     if(!s.studs||s.studs==='none'||s.studs==='panel') return []; const Hb=s.H-s.feet, rv=s.studs==='rivets', r=rv?Math.min(4.5,Math.max(2.5,s.L*0.012)):Math.min(6,Math.max(3,s.L*0.018)), pitch=rv?Math.max(4*r,s.L*0.17):Math.max(2.8*r,12), out=[];   // remaches: unos 5 por pared larga, como en las macetas chinas
+    if(s.studs==='studs1r'||s.studs==='studs2r'){
+      // tachones alrededor de TODO el contorno (tambor con tachones): una fila, o dos alternadas (la de arriba corrida medio
+      // paso); radio 2,5–5 mm y unos 15 radios entre tachones. Sobre la superficie real de la pared (perfil de halfExt).
+      const rr=Math.min(5,Math.max(2.5,s.L*0.011)), ext=halfExt(s,s.W/2,s.H,s.feet,s.flare), y0b=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0;
+      const xAt=y=>{ let m=-1; for(let i=0;i<ext.length-1;i++){ const [x1,y1]=ext[i],[x2,y2]=ext[i+1]; if((y-y1)*(y-y2)<=0&&y1!==y2) m=Math.max(m,x1+(x2-x1)*(y-y1)/(y2-y1)); } return m>0?m:s.W/2-s.flare*(y/Hb); };
+      (s.studs==='studs2r'?[0.52,0.86]:[0.62]).forEach((f0,ri)=>{ const f=Math.min(f0,1-(y0b+2.4*rr)/Hb); if(f<=0.1) return; const yv=Hb*(1-f), dl=s.W/2-xAt(yv);
+        const loop=ringPts(s,Math.max(4,s.L-2*dl),Math.max(4,s.W-2*dl),360), m=loop.length, cum=[0]; for(let i=0;i<m;i++){ const a=loop[i], c=loop[(i+1)%m]; cum.push(cum[i]+Math.hypot(c[0]-a[0],c[1]-a[1])); }
+        const per=cum[m], N=Math.max(8,Math.round(per/(15*rr)));
+        for(let q=0;q<N;q++){ const sd=(q+0.5*ri)*per/N; let i=0; while(i<m-1&&cum[i+1]<sd) i++; const a=loop[i], c=loop[(i+1)%m], t2=(sd-cum[i])/((cum[i+1]-cum[i])||1), tx=c[0]-a[0], tz=c[1]-a[1], tl=Math.hypot(tx,tz)||1, px=a[0]+tx*t2, pz=a[1]+tz*t2; let nx=tz/tl, nz=-tx/tl; if(nx*px+nz*pz<0){ nx=-nx; nz=-nz; }
+          out.push({x:px,y:s.feet+Hb*f,z:pz,r:rr,nx,nz}); } });
+      return out; }
     const onBelt=s.studs==='rivets'&&s.body==='cinturon', y0b=s.rim==='sotoen'?lipH(s)+s.lip*(s.printable&&s.pLip==='bisel'?2.3:0.6):0, bhb=Math.min(4,(Hb-y0b)/6), bwb=Math.min(3,Math.max(1.5,s.t*0.3));
     const rows=s.studs==='studs2'?[0.35,0.62]:[onBelt?((s.belt||0.5)>0.5?(Hb-beltY(s,y0b,Hb,bhb,bwb))/Hb:0.5):0.45];
     rows.forEach(f=>{ const yv=Hb*(1-f), bw=s.studs==='rivets'&&s.body==='cinturon'?Math.min(3,Math.max(1.5,s.t*0.3)):0, x=s.W/2-s.flare*(yv/Hb)+bw, dl=s.W/2-x;
@@ -3642,9 +3672,20 @@
       const cum=[0]; for(let i=1;i<band.length;i++) cum.push(cum[i-1]+Math.hypot(band[i][0]-band[i-1][0],band[i][1]-band[i-1][1]));
       const Lb=cum[cum.length-1]-2*(r+4); if(Lb<r) return; const n=Math.max(1,Math.floor(Lb/pitch)+1), s0=(cum[cum.length-1]-(n-1)*pitch)/2;
       for(let q=0;q<n;q++){ const sd=s0+q*pitch; let i=1; while(i<cum.length-1&&cum[i]<sd) i++; const t=(sd-cum[i-1])/((cum[i]-cum[i-1])||1), p=[band[i-1][0]+(band[i][0]-band[i-1][0])*t,band[i-1][1]+(band[i][1]-band[i-1][1])*t];
-        out.push({x:p[0],y:s.feet+Hb*f,z:p[1],r}); out.push({x:p[0],y:s.feet+Hb*f,z:-p[1],r}); } });
+        const tx=band[i][0]-band[i-1][0], tz=band[i][1]-band[i-1][1], tl=Math.hypot(tx,tz)||1; let nx=-tz/tl, nz=tx/tl; if(nz<0){ nx=-nx; nz=-nz; }
+        out.push({x:p[0],y:s.feet+Hb*f,z:p[1],r,nx,nz}); out.push({x:p[0],y:s.feet+Hb*f,z:-p[1],r,nx,nz:-nz}); } });
     return out;
   }
+  // Tachón como sólido para imprimir o para la madre de los moldes de silicona: media esfera hacia afuera con la parte de
+  // abajo en cono a 50° (sin soportes: ninguna cara mira hacia abajo a menos de 50° de la horizontal) y la de atrás aplanada
+  // a e mm dentro de la pared (no asoma por dentro). dn = −1 si al imprimir «abajo» es −Y (maceta o madre de pie), +1 si es
+  // +Y (madre que cuelga de su placa y se imprime con la placa en la cama).
+  function studTris(THREE,p,dn,e){ const r=p.r, g=new THREE.SphereGeometry(r,20,14).toNonIndexed(), P=g.attributes.position.array, out=[], cut=40*Math.PI/180, sc=Math.sin(cut), cc=Math.cos(cut), t50=Math.tan(50*Math.PI/180), ya=-r*(sc+cc*t50), E=Math.min(r*0.5,Math.max(0.3,e)), hl=Math.hypot(p.x,p.z)||1, nx=p.nx??p.x/hl, nz=p.nz??p.z/hl;
+    for(let i=0;i<P.length;i+=3){ let x=P[i], ly=-dn*P[i+1], z=P[i+2];
+      if(ly<-r*sc-1e-9){ const ph=Math.asin(Math.max(-1,Math.min(1,ly/r))), t=(ph+Math.PI/2)/(Math.PI/2-cut), r0=Math.hypot(x,z), rho=t*r*cc; if(r0>1e-9){ x*=rho/r0; z*=rho/r0; } else { x=0; z=0; } ly=ya+rho*t50; }
+      const d=x*nx+z*nz; if(d<-E){ x-=(d+E)*nx; z-=(d+E)*nz; }
+      out.push(p.x+x,p.y-dn*ly,p.z+z); }
+    g.dispose(); return out; }
   // Panel con marco en bisel (como el de Impresión 3D) en triángulos, coordenadas de la maceta derecha, solo paredes que
   // miran a ±z (salen al abrir las mitades); lo usa el positivo de la caja A/B del molde de yeso
   // marcos de los paneles decorativos: una entrada por cara (normal en planta, distancia al centro, altura, inclinación de la
@@ -5476,7 +5517,7 @@
   }
   function render(){
     const s=readState(), b=build(s), clay=s.mat==='clay', single=s.paper==='single'; let paper=PAPER[s.paper]||PAPER.A3;
-    { const ty=$('type').value, lu=ty==='luna'; $('beltF').hidden=$('body').value!=='cinturon'||lu; $('rivetsF').hidden=$('body').value!=='cinturon'||lu||s.mat!=='clay'||!!s.plasterMode||s.printable; $('lunaCF').hidden=$('lunaRF').hidden=!lu; ['rim','lip','body','corner','foot','feet','flare'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.classList.toggle('dim',lu&&s.printable); }); }
+    { const ty=$('type').value, lu=ty==='luna'; $('beltF').hidden=$('body').value!=='cinturon'||lu; $('rivetsF').hidden=lu||!!s.plasterMode; { const o=$('rivets').querySelector('option[value=rivets]'); o.disabled=$('body').value!=='cinturon'||s.mat!=='clay'||s.printable; if(o.disabled&&$('rivets').value==='rivets') $('rivets').value='none'; } $('lunaCF').hidden=$('lunaRF').hidden=!lu; ['rim','lip','body','corner','foot','feet','flare'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.classList.toggle('dim',lu&&s.printable); }); }
     $('W').disabled=s.type==='round'||!!SHP(s); $('foot').disabled=s.type==='rect'&&s.corner==='sumiiri'; $('bedXY').disabled=s.printer!=='otra'; $('clayOpts').hidden=!clay&&!s.plasterMode; $('joint').disabled=s.type==='oval'||s.type==='round'||!!SHP(s); $('panel').disabled=s.type==='oval'||s.type==='round'; ['panelStyle','panelMode','panelW','panelH'].forEach(id=>$(id).disabled=!s.panel); $('panelWhere').disabled=!s.panel||s.type!=='rect'; $('flare').disabled=s.type==='oval'||(clay&&s.type==='round'); $('corner').disabled=s.type!=='rect'; $('lobes').disabled=!(s.type==='oval'||s.type==='round'); $('lip').disabled=s.rim==='kittate';
     $('shrinkF').hidden=!clay; $('cemPrintBox').hidden=s.mode!=='cement'; if(s.mode==='cement'){ const mano=$('cemSys').value==='mano'; $('cemLeadMano').hidden=!mano; $('cemLeadMaq').hidden=mano; $('cemManoOpts').hidden=!mano; $('cemPrev').innerHTML=mano?cemHandPreview(s,b):'';
       if(document.activeElement!==$('cemT')) $('cemT').value=$('t').value; if(document.activeElement!==$('cemB')) $('cemB').value=$('base').value;
@@ -5782,12 +5823,12 @@
   function baseHint(){ const h=$('baseHint'); if(!h) return; const v=cementBase(+$('H').value,+$('feet').value,+$('L').value,+$('W').value,+$('t').value); h.textContent=`calculado por resistencia: ${String(v).replace('.',',')} cm (losa apoyada en las paredes, carga ×2 al apoyar, mortero fino con fibra a 2,5 MPa; nunca más delgado que la pared)`; }
   // estilo de pata que acompaña a cada modelo: formales → escalonada; informales → nube; inclinados y pequeños → cuña;
   // cascadas y raíces expuestas → voluta; bandejas, literati y ovaladas bajas → puente
-  const FOOT_BY={loto:'bloque',chokkan:'escalon',moyogi:'nube',shakan:'cuna',kengai:'voluta',hankengai:'voluta',bunjin:'puente',mame:'cuna',shohin:'cuna',fukinagashi:'cuna',yose:'puente',ishitsuki:'puente',sokan:'nube',neagari:'voluta',kusamono:'puente',rokkaku:'nube',hakkaku:'voluta',rinka:'nube',panelbaja:'nube',panelcamp:'escalon',ovallabio:'puente',cuadpanel:'escalon',chinaremaches:'voluta'};
+  const FOOT_BY={loto:'bloque',chokkan:'escalon',moyogi:'nube',shakan:'cuna',kengai:'voluta',hankengai:'voluta',bunjin:'puente',mame:'cuna',shohin:'cuna',fukinagashi:'cuna',yose:'puente',ishitsuki:'puente',sokan:'nube',neagari:'voluta',kusamono:'puente',rokkaku:'nube',hakkaku:'voluta',rinka:'nube',panelbaja:'nube',panelcamp:'escalon',ovallabio:'puente',cuadpanel:'escalon',chinaremaches:'voluta',tambortachones:'arcos'};
   function applyPreset(id){
     const p=PRESETS.find(x=>x.id===id); if(!p){ current=null; render(); return; }
     current=p; const clay=$('matClay').checked;
     $('type').value=p.type; $('L').value=p.L; $('W').value=p.W; $('H').value=p.H; $('feet').value=p.feet; if($('paper').value!=='single') $('paper').value=p.paper;
-    $('rim').value=p.rim; $('body').value=p.body; $('corner').value=p.corner; $('foot').value=FOOT_BY[p.id]||'nube'; $('panel').checked=!!p.panel; $('panelStyle').value=p.panelStyle||'ventana'; $('panelMode').value=p.panelMode||'relieve'; $('panelW').value=60; $('panelH').value=58; $('panelWhere').value='todas'; $('lobes').value=p.lobes||0; if(p.finish&&(clay||p.type==='luna')) $('finish').value=p.finish; $('beltPos').value=p.belt>0.5?'0.75':'0.5'; $('rivets').value=p.studs==='rivets'?'rivets':'none'; $('pDeco').value=p.studs||'none'; if(p.type==='luna'){ $('lunaC').value=Math.round(p.lunaC*100); $('lunaR').value=Math.round(p.lunaR*100); } $('lip').value=p.L<=12?0.4:0.6;
+    $('rim').value=p.rim; $('body').value=p.body; $('corner').value=p.corner; $('foot').value=FOOT_BY[p.id]||'nube'; $('panel').checked=!!p.panel; $('panelStyle').value=p.panelStyle||'ventana'; $('panelMode').value=p.panelMode||'relieve'; $('panelW').value=60; $('panelH').value=58; $('panelWhere').value='todas'; $('lobes').value=p.lobes||0; if(p.finish&&(clay||p.type==='luna'||['gris','oxido','negro','arena'].includes(p.finish))) $('finish').value=p.finish; $('beltPos').value=p.belt>0.5?'0.75':'0.5'; $('rivets').value=['rivets','studs1r','studs2r'].includes(p.studs)?p.studs:'none'; $('pDeco').value=p.studs||'none'; if(p.type==='luna'){ $('lunaC').value=Math.round(p.lunaC*100); $('lunaR').value=Math.round(p.lunaR*100); } $('lip').value=p.L<=12?0.4:0.6;
     if(clay){ $('t').value=p.t; $('flare').value=p.flare; }
     else {
       $('t').value=cementWall(p); $('flare').value=p.type==='oval'?0:(p.flareC??0.5); $('base').value=cementBase(p.H,p.feet,p.L,p.W||p.L,cementWall(p)); baseHint();
@@ -5853,7 +5894,7 @@
     const clay=$('matClay').checked, prev=+$('t').value;
     // el campo #t es compartido: al cambiar, lo que tenía es el grosor del material anterior (placa de arcilla o pared de cemento)
     if(prev>0){ if(clay) wallMem=prev; else clayMem=prev; }
-    const f=$('finish'); if(clay&&['gris','oxido','negro'].includes(f.value)) f.value='shudei'; if(!clay&&!['gris','oxido','negro'].includes(f.value)) f.value='gris';
+    const f=$('finish'); if(clay&&['gris','oxido','negro','arena'].includes(f.value)) f.value='shudei'; if(!clay&&!['gris','oxido','negro','arena'].includes(f.value)) f.value='gris';
     if(current){
       const Lprev=+$('L').value; applyPreset(current.id);
       if($('prop').checked&&Math.abs(Lprev-current.L)>0.01){ $('L').value=Lprev; scaleFromL(); render(); snapBaseline(); } // conserva el tamaño escalado
