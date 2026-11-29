@@ -2602,18 +2602,40 @@
       const ring2=(A,Lo,Li,y0,y1)=>{ bandA(A,[{loop:Lo,Y:y0},{loop:Lo,Y:y1}]); bandA(A,[{loop:Li,Y:y0},{loop:Li,Y:y1}]); for(let i=0;i<Lo.length;i++){ const k=(i+1)%Lo.length; [y0,y1].forEach(y=>A.quad([Lo[i][0],y,Lo[i][1]],[Lo[k][0],y,Lo[k][1]],[Li[k][0],y,Li[k][1]],[Li[i][0],y,Li[i][1]])); } };
       // --- carcasa: el perfil exterior desplazado T, de la cara inferior (Yb) al canto (Ytp)
       const lvl=[]; offsetProf(halfExt(Object.assign({},s,{printable:true,pLip:'bisel'}),R,H,ft,s.flare),T).map(([x,y])=>({x,Y:H-y})).reverse().forEach(l=>{ if(!lvl.length||l.Y-lvl[lvl.length-1].Y>0.05) lvl.push(l); });
-      lvl[0].Y=Yb; lvl.push({x:lvl[lvl.length-1].x,Y:Ytp}); const J=lvl.length, t40=Math.tan(40*Math.PI/180), RI=lvl.map(l=>radii(ringC(l.x,SK),dirs));
-      for(let i=0;i<NM;i++){ for(let j=1;j<J;j++) RI[j][i]=Math.max(RI[j][i],RI[j-1][i]-t40*(lvl[j].Y-lvl[j-1].Y)); for(let j=J-1;j>0;j--) RI[j-1][i]=Math.max(RI[j-1][i],RI[j][i]-t40*(lvl[j].Y-lvl[j-1].Y)); }
-      const CA=adder(); for(let j=0;j<J-1;j++) for(let i=0;i<NM;i++){ const k=(i+1)%NM, y0=lvl[j].Y, y1=lvl[j+1].Y;
-        CA.quad(P3(RI[j][i],y0,i),P3(RI[j][k],y0,k),P3(RI[j+1][k],y1,k),P3(RI[j+1][i],y1,i)); CA.quad(P3(RI[j][i]+CT,y0,i),P3(RI[j+1][i]+CT,y1,i),P3(RI[j+1][k]+CT,y1,k),P3(RI[j][k]+CT,y0,k)); }
-      [0,J-1].forEach(j=>{ for(let i=0;i<NM;i++){ const k=(i+1)%NM; CA.quad(P3(RI[j][i],lvl[j].Y,i),P3(RI[j][i]+CT,lvl[j].Y,i),P3(RI[j][k]+CT,lvl[j].Y,k),P3(RI[j][k],lvl[j].Y,k)); } });
+      lvl[0].Y=Yb; lvl.push({x:lvl[lvl.length-1].x,Y:Ytp}); const J=lvl.length, t40=Math.tan(40*Math.PI/180);
+      const radDir=D=>{ const Rr=lvl.map(l=>radii(ringC(l.x,SK),D)); for(let i=0;i<D.length;i++){ for(let j=1;j<J;j++) Rr[j][i]=Math.max(Rr[j][i],Rr[j-1][i]-t40*(lvl[j].Y-lvl[j-1].Y)); for(let j=J-1;j>0;j--) Rr[j-1][i]=Math.max(Rr[j-1][i],Rr[j][i]-t40*(lvl[j].Y-lvl[j-1].Y)); } return Rr; };
+      const RI=radDir(dirs);
+      // CARCASA EN SECTORES (el usuario abrió el 3MF: de una pieza no embonaba; su boca de abajo copia el fondo de la maceta y es
+      // más chica que el borde de la madre, así que no pasaba sobre ella, y después tampoco salía de la silicona). Mitades por
+      // el centro de las paredes largas (plano x = 0) o, si no caben en la cama, cuartos (y 6 u 8 en macetas enormes); cada
+      // junta lleva a cada lado una PESTAÑA de FT mm que sale FW mm, para ganchos de presión o pinzas; arranca sobre el bordillo
+      // con una rampa a 42° (sin soportes) y termina 6 mm bajo el canto, donde calza el faldón del tapón. Al desmoldar, cada
+      // sector sale hacia afuera.
+      const FW=12, FT=4, Yfl0=Yb+4.5, Yfl1=Ytp-6;
+      const sector=(a0,a1)=>{ const m=Math.max(8,Math.ceil((a1-a0)/(Math.PI/144))), ang=Array.from({length:m+1},(_,i)=>a0+(a1-a0)*i/m), D=ang.map(a=>[Math.cos(a),Math.sin(a)]), RS=radDir(D), A=adder();
+        const Q=(r,Y,i)=>[D[i][0]*r,Y,D[i][1]*r];
+        for(let j=0;j<J-1;j++){ const y0=lvl[j].Y, y1=lvl[j+1].Y; for(let i=0;i<m;i++){ const k=i+1;
+            A.quad(Q(RS[j][i],y0,i),Q(RS[j][k],y0,k),Q(RS[j+1][k],y1,k),Q(RS[j+1][i],y1,i)); A.quad(Q(RS[j][i]+CT,y0,i),Q(RS[j+1][i]+CT,y1,i),Q(RS[j+1][k]+CT,y1,k),Q(RS[j][k]+CT,y0,k)); }
+          [0,m].forEach(i=>A.quad(Q(RS[j][i],y0,i),Q(RS[j+1][i],y1,i),Q(RS[j+1][i]+CT,y1,i),Q(RS[j][i]+CT,y0,i))); }
+        [0,J-1].forEach(j=>{ for(let i=0;i<m;i++){ const k=i+1; A.quad(Q(RS[j][i],lvl[j].Y,i),Q(RS[j][i]+CT,lvl[j].Y,i),Q(RS[j][k]+CT,lvl[j].Y,k),Q(RS[j][k],lvl[j].Y,k)); } });
+        // pestañas en las dos juntas (en el plano del corte, hacia dentro del sector)
+        [0,m].forEach(i=>{ const d=D[i], tn=i===0?[-d[1],d[0]]:[d[1],-d[0]], rAt=y=>{ for(let j=0;j<J-1;j++) if(y<=lvl[j+1].Y+1e-9){ const u=(y-lvl[j].Y)/((lvl[j+1].Y-lvl[j].Y)||1); return RS[j][i]+(RS[j+1][i]-RS[j][i])*u; } return RS[J-1][i]; };
+          const ys=[]; for(let y=Yfl0;y<Yfl1;y+=1) ys.push(y); lvl.forEach(l=>{ if(l.Y>Yfl0&&l.Y<Yfl1) ys.push(l.Y); }); ys.push(Yfl1); ys.sort((a,c)=>a-c);
+          const yy=ys.filter((y,q)=>q===0||y-ys[q-1]>0.05), r0=rAt(Yfl0)+CT-1, P=[];
+          yy.forEach(y=>P.push([rAt(y)+0.3,y])); yy.slice().reverse().forEach(y=>P.push([Math.max(rAt(y)+CT-1,Math.min(rAt(y)+CT+FW,r0+0.9*(y-Yfl0))),y]));
+          prism(A,P,[],0,FT,(u,v,w)=>[u*d[0]+w*tn[0],v,u*d[1]+w*tn[1]]); });
+        return A.T; };
+      const fitXZ=T2=>{ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; for(let i=0;i<T2.length;i+=3){ x0=Math.min(x0,T2[i]); x1=Math.max(x1,T2[i]); z0=Math.min(z0,T2[i+2]); z1=Math.max(z1,T2[i+2]); } const dx=x1-x0, dz=z1-z0, bx=s.bedX-1, by=s.bedY-1; return (dx<=bx&&dz<=by)||(dx<=by&&dz<=bx); };
+      let CS=null; for(const nS of [2,4,6,8]){ const cut=nS===4?[0,Math.PI/2,Math.PI,1.5*Math.PI]:Array.from({length:nS},(_,q)=>Math.PI/2+q*2*Math.PI/nS);
+        CS=cut.map((a,q)=>{ const a1=q+1<nS?cut[q+1]:cut[0]+2*Math.PI; return {T:sector(a,a1),mid:(a+a1)/2}; }); if(CS.every(c=>fitXZ(c.T))) break; }
+      const nCS=CS.length, clipsJ=Math.max(2,Math.ceil((Yfl1-Yfl0)/50));
       // --- madre (la maceta sin patas, hueca, con los drenajes ciegos hasta la placa) + placa con bordillo
       const extP=halfExt(Object.assign({},s,{printable:true,pLip:'bisel'}),R,H,ft,s.flare), E=extP.map(([x,y])=>({loop:ringC(x),Y:H-y})), I=int.map(([x,y])=>({loop:ringC(x),Y:H-y}));
       const pins=[...P.drains.map(c=>({c,r:P.dr})),...P.wires.map(c=>({c,r:Math.max(1.6,P.wr)}))], pinL=pins.map(q=>circle(q.c,q.r,32));
       const MS=adder(); bandA(MS,[...E,{loop:E[E.length-1].loop,Y:Yb-0.2}]); fill2D(MS,E[E.length-1].loop,pinL,(u,v)=>[u,Yb-0.2,v]); bandA(MS,I); fill2D(MS,I[I.length-1].loop,pinL,(u,v)=>[u,Yf,v]); fill2D(MS,E[0].loop,[I[0].loop],(u,v)=>[u,H,v]);
       pinL.forEach(L=>tube(MS,L,Yb-0.2,Yf));
       const Vbody=Math.max(0,vol(MS.T)-0.2*(area(E[E.length-1].loop)-pinL.reduce((a,L)=>a+area(L),0)));
-      const MA=adder(), Lpl=loopR(RI[0].map(r=>r+CT+5.3)); prism(MA,Lpl,[],Yb-PT,Yb,XZ); ring2(MA,loopR(RI[0].map(r=>r+CT+0.3)),loopR(RI[0].map(r=>r+CT+3.3)),Yb-0.2,Yb+4);
+      const MA=adder(), Lpl=loopR(RI[0].map(r=>r+CT+5.5)); prism(MA,Lpl,[],Yb-PT,Yb,XZ); ring2(MA,loopR(RI[0].map(r=>r+CT+0.5)),loopR(RI[0].map(r=>r+CT+3.5)),Yb-0.2,Yb+4);   // bordillo con 0,5 mm de juego (pata de elefante del PETG)
       for(let q=0;q<MS.T.length;q++) MA.T.push(MS.T[q]);
       studPoints(s).forEach(p=>{ const Tt=studTris(THREE,p,-1,s.t); for(let q=0;q<Tt.length;q++) MA.T.push(Tt[q]); });   // tachones: la silicona los copia
       // --- tapón del núcleo (con la cruz de nervios en su punta)
@@ -2632,8 +2654,12 @@
       const TB2=adder(); bandA(TB2,plU); fill2D(TB2,plU[plU.length-1].loop,[],(u,v)=>[u,plU[plU.length-1].Y,v]); fill2D(TB2,plU[0].loop,[],(u,v)=>[u,Ytp,v]);
       ribQ.forEach(Rq=>{ bandA(TB2,Rq); fill2D(TB2,Rq[0].loop,[],(u,v)=>[u,Rq[0].Y,v]); fill2D(TB2,Rq[Rq.length-1].loop,[],(u,v)=>[u,Rq[Rq.length-1].Y,v]); });
       const Vtap=vol(TB2.T.slice(0));
-      const TP=adder(); bandA(TP,plU); fill2D(TP,plU[plU.length-1].loop,[],(u,v)=>[u,plU[plU.length-1].Y,v]); fill2D(TP,Otop,[plR[0].loop,...vh],(u,v)=>[u,Ytp,v]);
-      bandA(TP,[{loop:Otop,Y:Ytp},{loop:Otop,Y:Ytp+4}]); fill2D(TP,Otop,vh,(u,v)=>[u,Ytp+4,v]); vh.forEach(L=>tube(TP,L,Ytp,Ytp+4));
+      // placa del tapón con FALDÓN de 2,2 mm que baja 5 mm por fuera del canto de la carcasa (0,4 mm de juego): centra el
+      // tapón, y con él el núcleo, y abraza la boca de las mitades
+      const Opl=loopR(RI[J-1].map(r=>r+CT+2.8));
+      const TP=adder(); bandA(TP,plU); fill2D(TP,plU[plU.length-1].loop,[],(u,v)=>[u,plU[plU.length-1].Y,v]); fill2D(TP,Opl,[plR[0].loop,...vh],(u,v)=>[u,Ytp,v]);
+      bandA(TP,[{loop:Opl,Y:Ytp},{loop:Opl,Y:Ytp+4}]); fill2D(TP,Opl,vh,(u,v)=>[u,Ytp+4,v]); vh.forEach(L=>tube(TP,L,Ytp,Ytp+4));
+      ring2(TP,loopR(RI[J-1].map(r=>r+CT+2.6)),loopR(RI[J-1].map(r=>r+CT+0.4)),Ytp-5,Ytp+0.2);
       ribQ.forEach(Rq=>{ bandA(TP,Rq); fill2D(TP,Rq[0].loop,[],(u,v)=>[u,Rq[0].Y,v]); fill2D(TP,Rq[Rq.length-1].loop,[],(u,v)=>[u,Rq[Rq.length-1].Y,v]); });
       // --- la silicona (no se imprime): para el visor y el volumen
       const SA=adder(); for(let j=0;j<J-1;j++) for(let i=0;i<NM;i++){ const k=(i+1)%NM; SA.quad(P3(RI[j][i],lvl[j].Y,i),P3(RI[j][k],lvl[j].Y,k),P3(RI[j+1][k],lvl[j+1].Y,k),P3(RI[j+1][i],lvl[j+1].Y,i)); }
@@ -2661,21 +2687,22 @@
         { const Bi=rect(mg), Bo=rect(mg+CT), Ti=rect(mg,dr), To=rect(mg+CT,dr); bandA(FM,[{loop:Bo,Y:-0.2},{loop:To,Y:hT}]); bandA(FM,[{loop:Bi,Y:-0.2},{loop:Ti,Y:hT}]); fill2D(FM,Bo,[Bi],(u,v)=>[u,-0.2,v]); fill2D(FM,To,[Ti],(u,v)=>[u,hT,v]); }
         VFm=area(rect(mg,dr/2))*hT-VF; feetBox={X0,X1,Z0,Z1,hT,n:nFeet,medal:!!seal}; }
       parts.push({key:'madreSil',name:'Madre sobre su placa (la maceta sin patas, hueca, con sus drenajes)',file:'silicona-madre',T:MA.T,print:'ground',color:0xb98c5a,explode:[0,0,0]});
-      parts.push({key:'carcasaSil',name:'Carcasa de una pieza (de pie)',file:'silicona-carcasa',T:CA.T,print:'ground',color:0x7fa6c8,explode:[0,H*0.9+40,0]});
+      const opn=Math.max(s.L,s.W)*0.45+30; CS.forEach((c,q)=>parts.push({key:'carcasaSil'+(q+1),name:`Carcasa, ${nCS===2?'mitad':'sector'} ${q+1} de ${nCS} (de pie, con pestañas para ganchos)`,file:'silicona-carcasa-'+(q+1),T:c.T,print:'ground',color:0x7fa6c8,explode:[Math.cos(c.mid)*opn,0,Math.sin(c.mid)*opn]}));
       parts.push({key:'tapSil',name:'Tapón del núcleo (placa en la cama; después sostiene el molde al colar)',file:'silicona-tapon',T:TP.T,print:'base',color:0xc8a86e,explode:[0,H*1.8+90,0]});
       if(FM) parts.push({key:'pataMat',name:feetBox.n?`Matriz de las ${feetBox.n} patas${feetBox.medal?' y el medallón del logotipo':''} (en positivo sobre una placa con marco)`:'Matriz del medallón del logotipo (en positivo sobre una placa con marco)',file:'silicona-matriz-patas',T:FM.T,print:'ground',color:0x9c8fbe,explode:[0,0,0],feetMat:true});
       parts.push({key:'skinOne',name:'Molde de silicona de una pieza (se cuela, no se imprime)',file:'molde-silicona',T:SA.T,print:'flat',color:0xe58fa0,explode:[0,0,0],noPrint:true,noMold:true});
       const g0=x=>Math.round(x/1000*1.1);
+      notes.push(`Carcasa en ${nCS===2?'2 mitades':nCS+' sectores'}: se arma alrededor de la madre, dentro del bordillo de su placa, y se cierra con ${nCS*clipsJ} ganchos de presión o pinzas (${clipsJ} por junta, en las pestañas); sella las juntas y el pie por fuera con plastilina. El faldón del tapón calza por fuera del canto y lo centra. Al desmoldar se quitan los ganchos y cada ${nCS===2?'mitad':'sector'} sale hacia afuera.`);
       notes.push(`Molde de silicona de UNA PIEZA (como el de la foto): pared de ${T} mm que copia la maceta por fuera, ${T} mm sobre el borde y núcleo hueco de ${Tc} mm${ribQ.length?` con nervios en cruz de ${RW} × ${Math.round(hr)} mm`:''} y ${pins.length} espiga${pins.length>1?'s':''} de drenaje y alambre: ≈ ${g0(Vsil)} ml de silicona de platino (con 10 % de más)${FM?`, y el moldecito de las ${feetBox.n} patas ≈ ${g0(VFm)} ml`:''}. Las matrices se imprimen una vez y sirven para todos los moldes que quieras.`);
       if(s.silRib&&!ribQ.length) notes.push('Nervios en cruz: el núcleo de esta maceta es muy bajo o angosto para llevarlos; va liso por dentro.');
       notes.push(`Para colar: molde boca abajo sobre el tapón (que sostiene el núcleo), ≈ ${Math.round(Vbody*1.05/1000)} ml de resina al ras del molde: forma las paredes, el borde y el fondo, que queda arriba y se nivela solo.${FM?` Patas: ≈ ${Math.round(VF*1.1/1000)} ml en el moldecito, al ras; se pegan al fondo con la misma resina.`:''}`);
       if(seal) notes.push(`Logotipo: el fondo de la maceta queda libre al colar (es la superficie que nivela la resina), así que va en un MEDALLÓN de ${String(MEDAL.t).replace('.',',')} mm con el logotipo en relieve de ${String(MEDAL.d).replace('.',',')} mm, ${cm(seal.w)} cm de ancho, que se cuela en el moldecito ${nFeet?'de las patas':'propio'} y se pega al fondo ${nFeet?'junto con ellas':''} en el sitio que muestra el visor.`);
       if(s.body!=='liso') notes.push('Con panza o cinturón la maceta sale estirando la silicona: hazla de dureza 20 Shore A o menos y despégala despacio.');
       if(s.panel) notes.push('El panel decorativo no va en la madre de este molde: pégalo o tállalo después.');
-      const dowR=[]; for(let i=0;i<parts.length;i++){ const pt=parts[i]; if(!/^(madreSil|carcasaSil|tapSil|pataMat)$/.test(pt.key)) continue; const sp=splitToFit(THREE,pt,s,null); if(!sp) continue; parts.splice(i,1,...sp.parts); i+=sp.parts.length-1; dowR.push(...sp.dowels); notes.push(sp.note); }
+      const dowR=[]; for(let i=0;i<parts.length;i++){ const pt=parts[i]; if(!/^(madreSil|carcasaSil\d*|tapSil|pataMat)$/.test(pt.key)) continue; const sp=splitToFit(THREE,pt,s,null); if(!sp) continue; parts.splice(i,1,...sp.parts); i+=sp.parts.length-1; dowR.push(...sp.dowels); notes.push(sp.note); }
       const dowK=[...dowR,...new Set(dowR)].sort((a,c)=>c-a);
       if(dowK.length){ const A=adder(), flat=(u,v,w)=>[u,v,w]; dowK.forEach((r,i)=>prism(A,circle([3+(i%8)*(DOWEL.dia+5),3+Math.floor(i/8)*(DOWEL.dia+5)],r-0.2,24),[],0,DOWEL.len,flat)); parts.push({key:'kit',name:'Espigas de unión de los trozos',file:'silicona-espigas',T:A.T,print:'flat',color:0x888888,explode:[0,0,0]}); }
-      return {parts,notes,seal:null,skin:{medal:!!seal,medalW:seal?seal.w:0,medalVol:VMd,t:T,tin:Tc,one:true,vol:Vsil+VFm,out:Vsil,inn:0,feetMold:VFm,feet:VF,body:Vbody,mortar:Vbody+VF,level:0,Ytp,Yb,feetBox,rib:!!ribQ.length,nPins:pins.length,bodyT:MS.T},plate:'una',click:false,baseSplit:1,
+      return {parts,notes,seal:null,skin:{medal:!!seal,medalW:seal?seal.w:0,medalVol:VMd,t:T,tin:Tc,one:true,vol:Vsil+VFm,out:Vsil,inn:0,feetMold:VFm,feet:VF,body:Vbody,mortar:Vbody+VF,level:0,Ytp,Yb,feetBox,nCS,clips:nCS*clipsJ,rib:!!ribQ.length,nPins:pins.length,bodyT:MS.T},plate:'una',click:false,baseSplit:1,
         hw:{pins:0,used:0,pegs:0,pegList:[],bolt:0,boltLen:0,at:[],dowels:dowK.length,dowSizes:[...new Set(dowR)].map(r=>String(Math.round((2*r-0.4)*10)/100).replace('.',','))}};
     }
     if(s.moldSys==='cascara'&&!SK){
@@ -3370,7 +3397,7 @@
     const mk=(T,color,op=1)=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(T),3)); g.computeVertexNormals(); return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:0.6,metalness:0.05,side:THREE.DoubleSide,flatShading:true,transparent:op<1,opacity:op,depthWrite:op>=1})); };
     const flip=Tr=>{ const o=new Array(Tr.length); for(let i=0;i<Tr.length;i+=3){ o[i]=Tr[i]; o[i+1]=S.Ytp-Tr[i+1]; o[i+2]=-Tr[i+2]; } return o; };
     const P=k=>MD.parts.filter(pt=>pt.key.startsWith(k)), L=[0,1,2].map(()=>new THREE.Group()), mov=[], add=(i,m,v)=>{ L[i].add(m); if(v) mov.push({m,v}); return m; };
-    P('madreSil').forEach(pt=>add(0,mk(pt.T,0xb98c5a))); P('carcasaSil').forEach(pt=>add(0,mk(pt.T,0x7fa6c8,0.45),new THREE.Vector3(0,s.H*0.9+40,0))); P('tapSil').forEach(pt=>add(0,mk(pt.T,0xc8a86e),new THREE.Vector3(0,up*1.4,0)));
+    P('madreSil').forEach(pt=>add(0,mk(pt.T,0xb98c5a))); P('carcasaSil').forEach(pt=>add(0,mk(pt.T,0x7fa6c8,0.45),new THREE.Vector3(...(pt.explode||[0,s.H*0.9+40,0])))); P('tapSil').forEach(pt=>add(0,mk(pt.T,0xc8a86e),new THREE.Vector3(0,up*1.4,0)));
     P('skinOne').forEach(pt=>add(0,mk(pt.T,0xe58fa0,0.85),new THREE.Vector3(0,up*0.7,0)));
     P('tapSil').forEach(pt=>add(1,mk(flip(pt.T),0xc8a86e))); P('skinOne').forEach(pt=>add(1,mk(flip(pt.T),0xe58fa0,0.45))); add(1,mk(flip(S.bodyT),0xece4d2),new THREE.Vector3(0,up,0));
     P('pataMat').forEach(pt=>{ const m=mk(pt.T,0x9c8fbe); m.position.z=-(S.feetBox?(S.feetBox.Z0+S.feetBox.Z1)/2:0); add(2,m); });
@@ -5402,17 +5429,17 @@
   function oneKit(MD,s){ const S=MD.skin, Q=resinQty({mortar:S.mortar}), ml=x=>Math.round(x/1000*1.1);
     return [`Silicona de PLATINO (adición), dureza 20–30 Shore A, ≈ ${ml(S.out)} ml por molde${S.feetBox?` + ${ml(S.feetMold)} ml para el moldecito de las patas`:''} (con 10 % de más). No hace falta desmoldante para la resina.`,
       `Resina ${Q.R.n}: ≈ ${Math.round(Q.ml)} ml por maceta con las patas (${Math.round(Q.g)} g)${Q.gF?`, de ellos ${Math.round(Q.gF)} g de polvo de mármol`:''}.`,
-      'Plastilina para sellar el pie de la carcasa; cera en pasta o vaselina fina para las matrices; barniz acrílico transparente o goma laca para sellar la madre.',
+      `${S.clips||4} ganchos de presión o pinzas tipo binder de 25 mm para cerrar la carcasa, y plastilina para sellar sus juntas y el pie; cera en pasta o vaselina fina para las matrices; barniz acrílico transparente o goma laca para sellar la madre.`,
       'Balanza de cocina, vasos de plástico, palitos para mezclar, guantes de nitrilo, gafas, pistola de calor, lija al agua 120–1000 y barniz con filtro UV si la maceta va al sol.',
       ...(MD.hw.dowels?[`${MD.hw.dowels} espigas de unión impresas para juntar los trozos de las piezas partidas, y cianoacrilato.`]:[])]; }
   function oneSteps(MD,s){ const S=MD.skin, Q=resinQty({mortar:S.body}), R2=Q.R, ml=x=>Math.round(x/1000*1.1), g0=x=>String(Math.round(x));
     return ['A. EL MOLDE DE SILICONA (una vez por molde; las matrices sirven para todos)',
       ...(MD.hw.dowels?['  0. Junta los trozos de las piezas partidas: espigas en sus agujeros y pegamento en la cara de corte, sobre una mesa plana. Lija la junta: la silicona la copia.']:[]),
       '  1. Lija la madre por fuera y por dentro con lija al agua 400: la silicona copia las líneas de capa y la resina también. Séllala con barniz acrílico transparente o goma laca y deja secar 24 h (algunas siliconas de platino no curan en contacto con ciertos plásticos: prueba antes con una gota).',
-      '  2. Pon la CARCASA dentro del bordillo de la placa de la madre y sella el pie por fuera con plastilina. Desmoldante suave (cera en pasta o vaselina muy fina) en la madre, la carcasa y el tapón.',
+      `  2. Junta las ${S.nCS===2||!S.nCS?'dos mitades':S.nCS+' piezas'} de la CARCASA alrededor de la madre, con su pie dentro del bordillo de la placa, y ciérralas con ${S.clips||4} ganchos de presión o pinzas en las pestañas de las juntas (de abajo hacia arriba). Sella por fuera las juntas y el pie con un cordón de plastilina: la silicona es muy líquida y sale por cualquier rendija. Desmoldante suave (cera en pasta o vaselina muy fina) en la madre, la carcasa y el tapón.`,
       `  3. Mezcla ≈ ${ml(S.out)} ml de silicona de platino con su catalizador, pesando, sin batir aire. Viértela en un hilo fino por un costado: llena por fuera y por dentro de la madre hasta 1 cm bajo el canto de la carcasa.`,
-      `  4. Baja el TAPÓN despacio y un poco inclinado hasta que su placa apoye en el canto de la carcasa: forma el núcleo hueco de ${S.tin} mm${S.rib?' con la cruz de nervios':''}. Lo que sobra sale por sus 8 respiraderos. Pon un peso encima.`,
-      '  5. Cura 24 h a 20 °C. Saca el tapón, levanta la carcasa y despega el molde de la madre doblándolo hacia abajo. Lávalo con agua y jabón.','',
+      `  4. Baja el TAPÓN despacio y un poco inclinado hasta que su FALDÓN calce por fuera del canto de la carcasa (así queda centrado): forma el núcleo hueco de ${S.tin} mm${S.rib?' con la cruz de nervios':''}. Lo que sobra sale por sus 8 respiraderos. Pon un peso encima.`,
+      '  5. Cura 24 h a 20 °C. Saca el tapón, quita los ganchos, abre la carcasa hacia los lados y despega el molde de la madre doblándolo hacia abajo. Lávalo con agua y jabón.','',
       ...(S.feetBox?[S.feetBox.n?`B. EL MOLDECITO DE LAS PATAS${S.medal?' Y DEL MEDALLÓN':''} (una vez)`:'B. EL MOLDECITO DEL MEDALLÓN (una vez)',
         `  6. Desmoldante en la MATRIZ y vierte ≈ ${ml(S.feetMold)} ml de silicona hasta el borde del marco. Cura 24 h y sácala doblándola: quedan ${S.feetBox.n?`${S.feetBox.n} huecos con la forma de cada pata${S.medal?' y el del medallón, con el logotipo rehundido':''}`:'el hueco del medallón, con el logotipo rehundido'}.`,'']:[]),
       'C. COLAR LA MACETA DE RESINA (cada vez)',
@@ -6516,10 +6543,10 @@
     set(3.5); grp.updateMatrixWorld(true); const cb=new THREE.Box3(); [madre,tapaA,...extA].forEach(o=>cb.expandByObject(o)); set(0);
     return {grp,set,N,box,focus:{c:new THREE.Vector3(potX,Hp/2,0),r:pb.getSize(new THREE.Vector3()).length()/2+12},views:{3:{c:cb.getCenter(new THREE.Vector3()),r:cb.getSize(new THREE.Vector3()).length()/2,dir:new THREE.Vector3(0.18,0.32,-1).normalize()}}}; }
   const CU_STEPS=['Copa exterior · 1. Arma la CARCASA (2 mitades con pernos y perfiles de cierre) sobre el FONDO PLANO. Pasa desmoldante por dentro y por la MADRE.','2. Vierte la silicona medida (≈ {A} ml) dentro de la caja: queda en el fondo.','3. Hunde la MADRE despacio, patas primero (aquí en corte): la silicona sube por la franja de {T} mm hasta que el reborde de la madre apoya en el canto. Lo que sobra sale por los respiraderos de la placa.','4. Cura 12–24 h. Saca la madre y abre la carcasa: sale la COPA EXTERIOR, que se para sola.','Copa interior · 5. CAJA INTERIOR en la mesa: vierte la silicona (≈ {B} ml), primero en los huequitos del fondo con un palito.','6. Hunde el TAPÓN INTERIOR hasta que su placa apoye en la caja (aquí en corte): la silicona forma la copa, su reborde con el labio y las espigas de drenaje.','7. Cura y saca la COPA INTERIOR estirándola. Las matrices ya no se usan: guárdalas para hacer más juegos.','Colar · 8. COPA EXTERIOR boca arriba en la mesa: vierte el mortero fluido hasta unos {L} cm del borde.','9. Hunde la COPA INTERIOR hasta que su labio calce en el borde de la exterior: las espigas tocan el fondo y forman los drenajes. Llénala de arena como peso.','10. Al día siguiente saca la arena y la copa interior, y pela la copa exterior.','11. La maceta terminada. Con más juegos de copas haces más macetas por día, sin piezas impresas.'];
-  const ONE_STEPS=['Matrices · 1. La MADRE viene pegada a su placa. Pon la CARCASA dentro del bordillo y sella el pie con plastilina. Desmoldante suave en la madre, la carcasa y el tapón.',
+  const ONE_STEPS=['Matrices · 1. La MADRE viene pegada a su placa. Junta las mitades de la CARCASA alrededor de ella, dentro del bordillo, y ciérralas con ganchos en sus pestañas; sella juntas y pie con plastilina. Desmoldante suave en la madre, la carcasa y el tapón.',
     '2. Vierte la silicona de platino (≈ {A} ml) en un hilo fino: llena por fuera y por dentro de la madre.',
-    '3. Baja el TAPÓN despacio hasta que su placa apoye en el canto de la carcasa: forma el núcleo hueco{X}. Lo que sobra sale por los respiraderos.',
-    '4. Cura 12–24 h. Saca el tapón, levanta la carcasa y despega el molde de la madre.',
+    '3. Baja el TAPÓN despacio hasta que su faldón calce por fuera del canto de la carcasa: queda centrado y forma el núcleo hueco{X}. Lo que sobra sale por los respiraderos.',
+    '4. Cura 12–24 h. Saca el tapón, quita los ganchos, abre la carcasa hacia los lados y despega el molde de la madre.',
     'Colar · 5. Voltea el molde: queda boca abajo, con la boca (del tamaño del fondo) hacia arriba. Asiéntalo sobre el TAPÓN, que sostiene el núcleo por dentro.',
     '6. Vierte la resina (≈ {R} ml) despacio por un costado: baja por las paredes, forma el borde y sube hasta el ras. Las espigas forman los drenajes.',
     '7. Burbujas con la pistola de calor, y a curar. El fondo de la maceta queda arriba y se nivela solo.',
@@ -6533,7 +6560,8 @@
     const one=(par,list,color,o)=>{ const G2=new THREE.Group(); list.forEach(T=>G2.add(new THREE.Mesh(geo(T),mat(color,o)))); par.add(G2); return G2; };
     const flip=Tr=>{ const o=new Array(Tr.length); for(let i=0;i<Tr.length;i+=3){ o[i]=Tr[i]; o[i+1]=S.Ytp-Tr[i+1]; o[i+2]=-Tr[i+2]; } return o; };
     const P=k=>MD.parts.filter(pt=>pt.key.startsWith(k)).map(pt=>pt.T), fA=new THREE.Plane(new THREE.Vector3(0,-1,0),1e6), fC=new THREE.Plane(new THREE.Vector3(0,-1,0),1e6);
-    const madre=one(gA,P('madreSil'),0xb98c5a), carc=one(gA,P('carcasaSil'),0x7fa6c8,{transparent:true,opacity:0.45,depthWrite:false}), tap=one(gA,P('tapSil'),0xc8a86e), silA=one(gA,P('skinOne'),0xe58fa0,{transparent:true,opacity:0.8,clippingPlanes:[fA]});
+    const carcs=MD.parts.filter(pt=>pt.key.startsWith('carcasaSil')).map(pt=>{ const G2=one(gA,[pt.T],0x7fa6c8,{transparent:true,opacity:0.45,depthWrite:false}); G2.userData.v=new THREE.Vector3(...(pt.explode||[0,0,0])); return G2; });
+    const madre=one(gA,P('madreSil'),0xb98c5a), carc=carcs[0], tap=one(gA,P('tapSil'),0xc8a86e), silA=one(gA,P('skinOne'),0xe58fa0,{transparent:true,opacity:0.8,clippingPlanes:[fA]});
     const tapC=one(gC,P('tapSil').map(flip),0xc8a86e), silC=one(gC,P('skinOne').map(flip),0xe58fa0,{transparent:true,opacity:0.45,depthWrite:false}), res=one(gC,[flip(S.bodyT)],0xece4d2,{clippingPlanes:[fC]});
     const fm=one(gF,P('pataMat'),0x9c8fbe); if(S.feetBox) fm.position.set(-(S.feetBox.X0+S.feetBox.X1)/2,0,-(S.feetBox.Z0+S.feetBox.Z1)/2);
     const fin=potGroup(THREE,s,b,{tree:true,cut:false}); gF.add(fin);
@@ -6542,13 +6570,13 @@
     const txt=ONE_STEPS.map(x=>x.replace('{A}',ml(S.out)).replace('{R}',Math.round(S.body*1.05/1000)).replace('{X}',S.rib?' con la cruz de nervios':'').replace('{F}',S.feetBox?`${S.feetBox.n?'Patas':'Logotipo'} · 9. Vierte la resina al ras en el moldecito ${S.feetBox.n?`de las patas${S.medal?' y del medallón del logotipo':''}`:'del medallón del logotipo'} (≈ ${ml(S.feet)} ml); cuando curen, ${S.feetBox.n?'pégalas':'pégalo'} al fondo con un poco de la misma resina.`:'Patas · 9. Esta maceta no lleva patas: el fondo es la base.'));
     const set=U=>{ const k=Math.floor(U)%N, pr=U-Math.floor(U), q=e(pr/0.8);
       gA.visible=k<=3; gC.visible=k>=4&&k<=7; gF.visible=k>=8;
-      carc.position.y=k===0?up*(1-q):k===3?up*q:0; tap.position.y=k<=1?up:k===2?up*(1-q):k===3?up*1.2*q:0;
+      carcs.forEach(G2=>G2.position.copy(G2.userData.v).multiplyScalar(k===0?1-q:k===3?q:0)); tap.position.y=k<=1?up:k===2?up*(1-q):k===3?up*1.2*q:0;
       silA.visible=k>=1; fA.constant=1e6; if(k===1) fA.constant=yA+S.Yb+(S.Ytp-S.Yb)*0.8*q; if(k===2) fA.constant=yA+S.Yb+(S.Ytp-S.Yb)*(0.8+0.25*q); silA.position.y=k===3?up*0.45*e((pr-0.35)/0.6):0;
       silC.position.y=k===4?up*(1-q):0; res.visible=k>=5; fC.constant=1e6; if(k===5) fC.constant=4+(S.Ytp-S.Yb)*q; res.position.y=k===7?up*0.8*q:0;
       silC.traverse(o=>{ if(o.material) o.material.opacity=k===7?0.45*(1-q):0.45; });
       fin.visible=k===9||!S.feetBox; fm.visible=!!S.feetBox&&k===8;
       $('skTxt').textContent=txt[k]; };
-    set(1.9); grp.updateMatrixWorld(true); const box=new THREE.Box3(); [madre,carc].forEach(o=>box.expandByObject(o)); box.expandByPoint(new THREE.Vector3(0,yA+S.Ytp+up*0.6,0)); set(0);
+    set(1.9); grp.updateMatrixWorld(true); const box=new THREE.Box3(); [madre,...carcs].forEach(o=>box.expandByObject(o)); box.expandByPoint(new THREE.Vector3(0,yA+S.Ytp+up*0.6,0)); set(0);
     const fb=new THREE.Box3().setFromObject(fin);
     return {grp,set,N,box,focus:{c:fb.getCenter(new THREE.Vector3()).add(new THREE.Vector3(0,gF.position.y,0)),r:fb.getSize(new THREE.Vector3()).length()/2+12},views:{}}; }
   function cupsScene(THREE,s,b,MD){
