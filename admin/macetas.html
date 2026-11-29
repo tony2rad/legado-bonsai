@@ -2650,15 +2650,31 @@
             if(rings.every(r=>r.loop.every(q=>isFinite(q[0])&&isFinite(q[1])))) ribQ.push(rings); });
           if(ribQ.length===4){ plU=[...plR.filter((r,i)=>i<plR.length-1&&r.Y>H-yr+0.1),{loop:ringD(yr+0.2),Y:H-yr-0.2}]; const rr=radii(ringD((yr+yb)/2),ax); ribVol=RW*hr*(rr[0]+rr[1]+rr[2]+rr[3]-RW); }
           else ribQ=[]; } }
-      const Ltop=loopR(RI[J-1]), Otop=loopR(RI[J-1].map(r=>r+CT)), vh=Array.from({length:8},(_,i)=>{ const a=i/8*2*Math.PI, d=[Math.cos(a),Math.sin(a)], r=(radii(plR[0].loop,[d])[0]+radii(Ltop,[d])[0])/2; return circle([d[0]*r,d[1]*r],2.5,20); });
+      const Ltop=loopR(RI[J-1]), Otop=loopR(RI[J-1].map(r=>r+CT));
+      // TAPÓN CALADO (el usuario preguntó si era viable hundir el tapón en la silicona: desplazaba más silicona de la que lleva
+      // el molde, flotaba y la cantidad se medía por nivel): la placa es una REJILLA con ventanas sobre la franja entre el tapón
+      // y la carcasa. Se arma todo antes de verter, con un peso encima; la silicona se vierte por una ventana, sube sola y se
+      // para cuando toca la rejilla y asoma 1–2 mm por las ventanas: el aire sale por arriba y no hay nada que aplastar ni que
+      // desborde. Ventanas de igual largo por el contorno de la carcasa (unas cada 40 mm), barras radiales de 6 mm abajo y 10 arriba
+      // (las ventanas se abren hacia la silicona: el aire resbala y, impreso con la rejilla en la cama, sin voladizo). Al colar la
+      // resina, los taquitos de silicona que asomaron entran en las ventanas y el molde apoya en toda la rejilla.
+      const win=[]; { const pl0=plR[0].loop, NA=720, aD=Array.from({length:NA},(_,i)=>{ const a=i/NA*2*Math.PI; return [Math.cos(a),Math.sin(a)]; }), rO=radii(Ltop,aD);
+        const cum=[0]; for(let i=1;i<=NA;i++){ const a=aD[i-1], c=aD[i%NA]; cum.push(cum[i-1]+Math.hypot(a[0]*rO[i-1]-c[0]*rO[i%NA],a[1]*rO[i-1]-c[1]*rO[i%NA])); }
+        const per=cum[NA], NW=Math.max(8,Math.round(per/40)), bAng=k=>{ const L=per*k/NW; let i=0; while(i<NA&&cum[i+1]<L) i++; return (i+(L-cum[i])/((cum[i+1]-cum[i])||1))/NA*2*Math.PI; };
+        const B=Array.from({length:NW+1},(_,k)=>bAng(k)); B[NW]=B[0]+2*Math.PI; const m=8;
+        for(let k=0;k<NW;k++){ const ri=radii(pl0,[[Math.cos(B[k]),Math.sin(B[k])]])[0], ri2=radii(pl0,[[Math.cos(B[k+1]),Math.sin(B[k+1])]])[0];
+          const lp=(g,di,dO)=>{ const a0=B[k]+g/ri, a1=B[k+1]-g/ri2; if(a1-a0<0.02) return null; const A=Array.from({length:m+1},(_,i)=>a0+(a1-a0)*i/m), D=A.map(a=>[Math.cos(a),Math.sin(a)]), I=radii(pl0,D), O=radii(Ltop,D);
+            if(D.some((d,i)=>O[i]-dO-(I[i]+di)<2)) return null; return [...D.map((d,i)=>[d[0]*(I[i]+di),d[1]*(I[i]+di)]),...D.map((d,i)=>[d[0]*(O[i]-dO),d[1]*(O[i]-dO)]).reverse()]; };
+          const wb=lp(3,3,1), wt=lp(5,5,3); if(wb&&wt) win.push({b:wb,t:wt}); } }
       const TB2=adder(); bandA(TB2,plU); fill2D(TB2,plU[plU.length-1].loop,[],(u,v)=>[u,plU[plU.length-1].Y,v]); fill2D(TB2,plU[0].loop,[],(u,v)=>[u,Ytp,v]);
       ribQ.forEach(Rq=>{ bandA(TB2,Rq); fill2D(TB2,Rq[0].loop,[],(u,v)=>[u,Rq[0].Y,v]); fill2D(TB2,Rq[Rq.length-1].loop,[],(u,v)=>[u,Rq[Rq.length-1].Y,v]); });
       const Vtap=vol(TB2.T.slice(0));
       // placa del tapón con FALDÓN de 2,2 mm que baja 5 mm por fuera del canto de la carcasa (0,4 mm de juego): centra el
       // tapón, y con él el núcleo, y abraza la boca de las mitades
       const Opl=loopR(RI[J-1].map(r=>r+CT+2.8));
-      const TP=adder(); bandA(TP,plU); fill2D(TP,plU[plU.length-1].loop,[],(u,v)=>[u,plU[plU.length-1].Y,v]); fill2D(TP,Opl,[plR[0].loop,...vh],(u,v)=>[u,Ytp,v]);
-      bandA(TP,[{loop:Opl,Y:Ytp},{loop:Opl,Y:Ytp+4}]); fill2D(TP,Opl,vh,(u,v)=>[u,Ytp+4,v]); vh.forEach(L=>tube(TP,L,Ytp,Ytp+4));
+      const TP=adder(); bandA(TP,plU); fill2D(TP,plU[plU.length-1].loop,[],(u,v)=>[u,plU[plU.length-1].Y,v]); fill2D(TP,Opl,[plR[0].loop,...win.map(w=>w.b)],(u,v)=>[u,Ytp,v]);
+      bandA(TP,[{loop:Opl,Y:Ytp},{loop:Opl,Y:Ytp+4}]); fill2D(TP,Opl,win.map(w=>w.t),(u,v)=>[u,Ytp+4,v]); win.forEach(w=>bandA(TP,[{loop:w.b,Y:Ytp},{loop:w.t,Y:Ytp+4}]));
+      const plugKg=Vtap*1.1/1e6, wKg=Math.max(1,Math.ceil(plugKg*1.5*2)/2);
       ring2(TP,loopR(RI[J-1].map(r=>r+CT+2.6)),loopR(RI[J-1].map(r=>r+CT+0.4)),Ytp-5,Ytp+0.2);
       ribQ.forEach(Rq=>{ bandA(TP,Rq); fill2D(TP,Rq[0].loop,[],(u,v)=>[u,Rq[0].Y,v]); fill2D(TP,Rq[Rq.length-1].loop,[],(u,v)=>[u,Rq[Rq.length-1].Y,v]); });
       // --- la silicona (no se imprime): para el visor y el volumen
@@ -2692,6 +2708,7 @@
       if(FM) parts.push({key:'pataMat',name:feetBox.n?`Matriz de las ${feetBox.n} patas${feetBox.medal?' y el medallón del logotipo':''} (en positivo sobre una placa con marco)`:'Matriz del medallón del logotipo (en positivo sobre una placa con marco)',file:'silicona-matriz-patas',T:FM.T,print:'ground',color:0x9c8fbe,explode:[0,0,0],feetMat:true});
       parts.push({key:'skinOne',name:'Molde de silicona de una pieza (se cuela, no se imprime)',file:'molde-silicona',T:SA.T,print:'flat',color:0xe58fa0,explode:[0,0,0],noPrint:true,noMold:true});
       const g0=x=>Math.round(x/1000*1.1);
+      notes.push(`Tapón calado: se pone ANTES de verter, con un peso de ${String(wKg).replace('.',',')} kg encima (la silicona lo empuja hacia arriba con unos ${String(Math.round(plugKg*10)/10).replace('.',',')} kg). Mezcla ≈ ${Math.round(Vsil*1.1*1.1/1000)} g de silicona de platino (lleva 10 % de margen), viértela por una de las ${win.length} ventanas de la rejilla y para cuando toque la rejilla y asome 1–2 mm por las ventanas: no hay que hundir nada ni se desborda.`);
       notes.push(`Carcasa en ${nCS===2?'2 mitades':nCS+' sectores'}: se arma alrededor de la madre, dentro del bordillo de su placa, y se cierra con ${nCS*clipsJ} ganchos de presión o pinzas (${clipsJ} por junta, en las pestañas); sella las juntas y el pie por fuera con plastilina. El faldón del tapón calza por fuera del canto y lo centra. Al desmoldar se quitan los ganchos y cada ${nCS===2?'mitad':'sector'} sale hacia afuera.`);
       notes.push(`Molde de silicona de UNA PIEZA (como el de la foto): pared de ${T} mm que copia la maceta por fuera, ${T} mm sobre el borde y núcleo hueco de ${Tc} mm${ribQ.length?` con nervios en cruz de ${RW} × ${Math.round(hr)} mm`:''} y ${pins.length} espiga${pins.length>1?'s':''} de drenaje y alambre: ≈ ${g0(Vsil)} ml de silicona de platino (con 10 % de más)${FM?`, y el moldecito de las ${feetBox.n} patas ≈ ${g0(VFm)} ml`:''}. Las matrices se imprimen una vez y sirven para todos los moldes que quieras.`);
       if(s.silRib&&!ribQ.length) notes.push('Nervios en cruz: el núcleo de esta maceta es muy bajo o angosto para llevarlos; va liso por dentro.');
@@ -2702,7 +2719,7 @@
       const dowR=[]; for(let i=0;i<parts.length;i++){ const pt=parts[i]; if(!/^(madreSil|carcasaSil\d*|tapSil|pataMat)$/.test(pt.key)) continue; const sp=splitToFit(THREE,pt,s,null); if(!sp) continue; parts.splice(i,1,...sp.parts); i+=sp.parts.length-1; dowR.push(...sp.dowels); notes.push(sp.note); }
       const dowK=[...dowR,...new Set(dowR)].sort((a,c)=>c-a);
       if(dowK.length){ const A=adder(), flat=(u,v,w)=>[u,v,w]; dowK.forEach((r,i)=>prism(A,circle([3+(i%8)*(DOWEL.dia+5),3+Math.floor(i/8)*(DOWEL.dia+5)],r-0.2,24),[],0,DOWEL.len,flat)); parts.push({key:'kit',name:'Espigas de unión de los trozos',file:'silicona-espigas',T:A.T,print:'flat',color:0x888888,explode:[0,0,0]}); }
-      return {parts,notes,seal:null,skin:{medal:!!seal,medalW:seal?seal.w:0,medalVol:VMd,t:T,tin:Tc,one:true,vol:Vsil+VFm,out:Vsil,inn:0,feetMold:VFm,feet:VF,body:Vbody,mortar:Vbody+VF,level:0,Ytp,Yb,feetBox,nCS,clips:nCS*clipsJ,rib:!!ribQ.length,nPins:pins.length,bodyT:MS.T},plate:'una',click:false,baseSplit:1,
+      return {parts,notes,seal:null,skin:{medal:!!seal,medalW:seal?seal.w:0,medalVol:VMd,t:T,tin:Tc,one:true,vol:Vsil+VFm,out:Vsil,inn:0,feetMold:VFm,feet:VF,body:Vbody,mortar:Vbody+VF,level:0,Ytp,Yb,feetBox,nCS,clips:nCS*clipsJ,wKg,plugKg,nWin:win.length,gSil:Math.round(Vsil*1.1*1.1/1000),rib:!!ribQ.length,nPins:pins.length,bodyT:MS.T},plate:'una',click:false,baseSplit:1,
         hw:{pins:0,used:0,pegs:0,pegList:[],bolt:0,boltLen:0,at:[],dowels:dowK.length,dowSizes:[...new Set(dowR)].map(r=>String(Math.round((2*r-0.4)*10)/100).replace('.',','))}};
     }
     if(s.moldSys==='cascara'&&!SK){
@@ -5429,7 +5446,7 @@
   function oneKit(MD,s){ const S=MD.skin, Q=resinQty({mortar:S.mortar}), ml=x=>Math.round(x/1000*1.1);
     return [`Silicona de PLATINO (adición), dureza 20–30 Shore A, ≈ ${ml(S.out)} ml por molde${S.feetBox?` + ${ml(S.feetMold)} ml para el moldecito de las patas`:''} (con 10 % de más). No hace falta desmoldante para la resina.`,
       `Resina ${Q.R.n}: ≈ ${Math.round(Q.ml)} ml por maceta con las patas (${Math.round(Q.g)} g)${Q.gF?`, de ellos ${Math.round(Q.gF)} g de polvo de mármol`:''}.`,
-      `${S.clips||4} ganchos de presión o pinzas tipo binder de 25 mm para cerrar la carcasa, y plastilina para sellar sus juntas y el pie; cera en pasta o vaselina fina para las matrices; barniz acrílico transparente o goma laca para sellar la madre.`,
+      `${S.clips||4} ganchos de presión o pinzas tipo binder de 25 mm para cerrar la carcasa; un peso de ${String(S.wKg||2).replace('.',',')} kg para el tapón (bolsas de arena); plastilina para sellar sus juntas y el pie; cera en pasta o vaselina fina para las matrices; barniz acrílico transparente o goma laca para sellar la madre.`,
       'Balanza de cocina, vasos de plástico, palitos para mezclar, guantes de nitrilo, gafas, pistola de calor, lija al agua 120–1000 y barniz con filtro UV si la maceta va al sol.',
       ...(MD.hw.dowels?[`${MD.hw.dowels} espigas de unión impresas para juntar los trozos de las piezas partidas, y cianoacrilato.`]:[])]; }
   function oneSteps(MD,s){ const S=MD.skin, Q=resinQty({mortar:S.body}), R2=Q.R, ml=x=>Math.round(x/1000*1.1), g0=x=>String(Math.round(x));
@@ -5437,14 +5454,14 @@
       ...(MD.hw.dowels?['  0. Junta los trozos de las piezas partidas: espigas en sus agujeros y pegamento en la cara de corte, sobre una mesa plana. Lija la junta: la silicona la copia.']:[]),
       '  1. Lija la madre por fuera y por dentro con lija al agua 400: la silicona copia las líneas de capa y la resina también. Séllala con barniz acrílico transparente o goma laca y deja secar 24 h (algunas siliconas de platino no curan en contacto con ciertos plásticos: prueba antes con una gota).',
       `  2. Junta las ${S.nCS===2||!S.nCS?'dos mitades':S.nCS+' piezas'} de la CARCASA alrededor de la madre, con su pie dentro del bordillo de la placa, y ciérralas con ${S.clips||4} ganchos de presión o pinzas en las pestañas de las juntas (de abajo hacia arriba). Sella por fuera las juntas y el pie con un cordón de plastilina: la silicona es muy líquida y sale por cualquier rendija. Desmoldante suave (cera en pasta o vaselina muy fina) en la madre, la carcasa y el tapón.`,
-      `  3. Mezcla ≈ ${ml(S.out)} ml de silicona de platino con su catalizador, pesando, sin batir aire. Viértela en un hilo fino por un costado: llena por fuera y por dentro de la madre hasta 1 cm bajo el canto de la carcasa.`,
-      `  4. Baja el TAPÓN despacio y un poco inclinado hasta que su FALDÓN calce por fuera del canto de la carcasa (así queda centrado): forma el núcleo hueco de ${S.tin} mm${S.rib?' con la cruz de nervios':''}. Lo que sobra sale por sus 8 respiraderos. Pon un peso encima.`,
-      '  5. Cura 24 h a 20 °C. Saca el tapón, quita los ganchos, abre la carcasa hacia los lados y despega el molde de la madre doblándolo hacia abajo. Lávalo con agua y jabón.','',
+      `  3. Pon el TAPÓN calado con la rejilla arriba: su FALDÓN calza por fuera del canto de la carcasa y lo deja centrado (forma el núcleo hueco de ${S.tin} mm${S.rib?' con la cruz de nervios':''}). Ponle encima un peso de ${String(S.wKg||2).replace('.',',')} kg, repartido (bolsas de arena o libros envueltos en plástico) sin tapar las ventanas: la silicona lo empuja hacia arriba con unos ${String(Math.round((S.plugKg||1)*10)/10).replace('.',',')} kg.`,
+      `  4. Pesa ≈ ${S.gSil||ml(S.out)} g de silicona de platino (lleva un 10 % de margen; lo que sobre queda en el vaso) y mézclala con su catalizador según el fabricante, despacio, sin batir aire. Viértela en un hilo fino por UNA sola ventana de la rejilla, siempre en el mismo punto: baja por fuera y por dentro de la madre y sube sola desde abajo, y el aire sale por las otras ventanas. Para cuando la silicona toque la rejilla y asome 1–2 mm por las ventanas.`,
+      '  5. Cura 24 h a 20 °C. Quita el peso y saca el tapón, quita los ganchos, abre la carcasa hacia los lados y despega el molde de la madre doblándolo hacia abajo. Lávalo con agua y jabón. Los taquitos que asomaron por las ventanas se quedan: sirven para encajar el molde en el tapón al colar.','',
       ...(S.feetBox?[S.feetBox.n?`B. EL MOLDECITO DE LAS PATAS${S.medal?' Y DEL MEDALLÓN':''} (una vez)`:'B. EL MOLDECITO DEL MEDALLÓN (una vez)',
         `  6. Desmoldante en la MATRIZ y vierte ≈ ${ml(S.feetMold)} ml de silicona hasta el borde del marco. Cura 24 h y sácala doblándola: quedan ${S.feetBox.n?`${S.feetBox.n} huecos con la forma de cada pata${S.medal?' y el del medallón, con el logotipo rehundido':''}`:'el hueco del medallón, con el logotipo rehundido'}.`,'']:[]),
       'C. COLAR LA MACETA DE RESINA (cada vez)',
       '  7. Trabaja a 20–25 °C con guantes de nitrilo, gafas y buena ventilación. La silicona de platino suelta la resina sin desmoldante.',
-      '  8. El TAPÓN en una mesa nivelada, con su placa abajo: es el apoyo. Voltea el molde (boca abajo) y asiéntalo sobre el tapón: entra en el núcleo hueco y lo sostiene para que la resina no lo deforme.',
+      '  8. El TAPÓN en una mesa nivelada, con la rejilla abajo: es el apoyo. Voltea el molde (boca abajo) y asiéntalo sobre el tapón: entra en el núcleo hueco y lo sostiene para que la resina no lo deforme, y los taquitos de silicona entran en las ventanas de la rejilla.',
       `  9. Resina ${R2.n}: ≈ ${g0(Q.ml)} ml por maceta (con 5 % de más) = ${g0(Q.gR)} g de resina con su endurecedor${Q.gF?` + ${g0(Q.gF)} g de polvo de mármol seco`:''}${R2.pig?` y pigmento al ${R2.pig} %`:''}. Pesa resina y endurecedor como dice el fabricante y mezcla 3 min raspando el vaso, despacio. Tiempo de trabajo: ${R2.pot}.`,
       '  10. Vierte despacio en un hilo fino por UN solo costado: la resina baja por las paredes, forma el borde abajo y sube; el aire sale por el otro lado. Llena hasta el ras del molde: las puntas de las espigas quedan al ras y forman los drenajes.',
       '  11. Burbujas: pistola de calor o soplete pequeño a 10–15 cm sobre la superficie, 1–2 min. El fondo de la maceta es esa superficie: se nivela sola.',
@@ -6544,10 +6561,10 @@
     return {grp,set,N,box,focus:{c:new THREE.Vector3(potX,Hp/2,0),r:pb.getSize(new THREE.Vector3()).length()/2+12},views:{3:{c:cb.getCenter(new THREE.Vector3()),r:cb.getSize(new THREE.Vector3()).length()/2,dir:new THREE.Vector3(0.18,0.32,-1).normalize()}}}; }
   const CU_STEPS=['Copa exterior · 1. Arma la CARCASA (2 mitades con pernos y perfiles de cierre) sobre el FONDO PLANO. Pasa desmoldante por dentro y por la MADRE.','2. Vierte la silicona medida (≈ {A} ml) dentro de la caja: queda en el fondo.','3. Hunde la MADRE despacio, patas primero (aquí en corte): la silicona sube por la franja de {T} mm hasta que el reborde de la madre apoya en el canto. Lo que sobra sale por los respiraderos de la placa.','4. Cura 12–24 h. Saca la madre y abre la carcasa: sale la COPA EXTERIOR, que se para sola.','Copa interior · 5. CAJA INTERIOR en la mesa: vierte la silicona (≈ {B} ml), primero en los huequitos del fondo con un palito.','6. Hunde el TAPÓN INTERIOR hasta que su placa apoye en la caja (aquí en corte): la silicona forma la copa, su reborde con el labio y las espigas de drenaje.','7. Cura y saca la COPA INTERIOR estirándola. Las matrices ya no se usan: guárdalas para hacer más juegos.','Colar · 8. COPA EXTERIOR boca arriba en la mesa: vierte el mortero fluido hasta unos {L} cm del borde.','9. Hunde la COPA INTERIOR hasta que su labio calce en el borde de la exterior: las espigas tocan el fondo y forman los drenajes. Llénala de arena como peso.','10. Al día siguiente saca la arena y la copa interior, y pela la copa exterior.','11. La maceta terminada. Con más juegos de copas haces más macetas por día, sin piezas impresas.'];
   const ONE_STEPS=['Matrices · 1. La MADRE viene pegada a su placa. Junta las mitades de la CARCASA alrededor de ella, dentro del bordillo, y ciérralas con ganchos en sus pestañas; sella juntas y pie con plastilina. Desmoldante suave en la madre, la carcasa y el tapón.',
-    '2. Vierte la silicona de platino (≈ {A} ml) en un hilo fino: llena por fuera y por dentro de la madre.',
-    '3. Baja el TAPÓN despacio hasta que su faldón calce por fuera del canto de la carcasa: queda centrado y forma el núcleo hueco{X}. Lo que sobra sale por los respiraderos.',
-    '4. Cura 12–24 h. Saca el tapón, quita los ganchos, abre la carcasa hacia los lados y despega el molde de la madre.',
-    'Colar · 5. Voltea el molde: queda boca abajo, con la boca (del tamaño del fondo) hacia arriba. Asiéntalo sobre el TAPÓN, que sostiene el núcleo por dentro.',
+    '2. Pon el TAPÓN calado: su faldón calza por fuera del canto de la carcasa y lo centra; forma el núcleo hueco{X}. Ponle encima un peso de {W} kg: la silicona lo empuja hacia arriba.',
+    '3. Pesa ≈ {G} g de silicona de platino y viértela en un hilo fino por UNA ventana de la rejilla: sube sola por fuera y por dentro de la madre. Para cuando toque la rejilla y asome 1–2 mm por las ventanas.',
+    '4. Cura 12–24 h. Quita el peso, saca el tapón, quita los ganchos, abre la carcasa hacia los lados y despega el molde de la madre.',
+    'Colar · 5. Voltea el molde: queda boca abajo, con la boca (del tamaño del fondo) hacia arriba. Asiéntalo sobre el TAPÓN (rejilla en la mesa), que sostiene el núcleo por dentro.',
     '6. Vierte la resina (≈ {R} ml) despacio por un costado: baja por las paredes, forma el borde y sube hasta el ras. Las espigas forman los drenajes.',
     '7. Burbujas con la pistola de calor, y a curar. El fondo de la maceta queda arriba y se nivela solo.',
     '8. Desmolda: pela la silicona hacia abajo y saca la maceta hacia arriba.',
@@ -6561,17 +6578,18 @@
     const flip=Tr=>{ const o=new Array(Tr.length); for(let i=0;i<Tr.length;i+=3){ o[i]=Tr[i]; o[i+1]=S.Ytp-Tr[i+1]; o[i+2]=-Tr[i+2]; } return o; };
     const P=k=>MD.parts.filter(pt=>pt.key.startsWith(k)).map(pt=>pt.T), fA=new THREE.Plane(new THREE.Vector3(0,-1,0),1e6), fC=new THREE.Plane(new THREE.Vector3(0,-1,0),1e6);
     const carcs=MD.parts.filter(pt=>pt.key.startsWith('carcasaSil')).map(pt=>{ const G2=one(gA,[pt.T],0x7fa6c8,{transparent:true,opacity:0.45,depthWrite:false}); G2.userData.v=new THREE.Vector3(...(pt.explode||[0,0,0])); return G2; });
-    const madre=one(gA,P('madreSil'),0xb98c5a), carc=carcs[0], tap=one(gA,P('tapSil'),0xc8a86e), silA=one(gA,P('skinOne'),0xe58fa0,{transparent:true,opacity:0.8,clippingPlanes:[fA]});
+    const madre=one(gA,P('madreSil'),0xb98c5a), carc=carcs[0], tap=one(gA,P('tapSil'),0xc8a86e,{transparent:true,opacity:1}), silA=one(gA,P('skinOne'),0xe58fa0,{transparent:true,opacity:0.8,clippingPlanes:[fA]});
     const tapC=one(gC,P('tapSil').map(flip),0xc8a86e), silC=one(gC,P('skinOne').map(flip),0xe58fa0,{transparent:true,opacity:0.45,depthWrite:false}), res=one(gC,[flip(S.bodyT)],0xece4d2,{clippingPlanes:[fC]});
     const fm=one(gF,P('pataMat'),0x9c8fbe); if(S.feetBox) fm.position.set(-(S.feetBox.X0+S.feetBox.X1)/2,0,-(S.feetBox.Z0+S.feetBox.Z1)/2);
     const fin=potGroup(THREE,s,b,{tree:true,cut:false}); gF.add(fin);
     const yA=-(S.Yb-5); gA.position.y=yA; gC.position.y=4; gF.position.y=5; const potX=Math.max(s.L,s.W)*1.1+40; fin.position.x=S.feetBox?potX:0; fm.visible=!!S.feetBox;
     const e=x=>x<=0?0:x>=1?1:x*x*(3-2*x), N=ONE_STEPS.length, up=Math.max(60,H*1.3), ml=x=>Math.round(x/1000*1.1);
-    const txt=ONE_STEPS.map(x=>x.replace('{A}',ml(S.out)).replace('{R}',Math.round(S.body*1.05/1000)).replace('{X}',S.rib?' con la cruz de nervios':'').replace('{F}',S.feetBox?`${S.feetBox.n?'Patas':'Logotipo'} · 9. Vierte la resina al ras en el moldecito ${S.feetBox.n?`de las patas${S.medal?' y del medallón del logotipo':''}`:'del medallón del logotipo'} (≈ ${ml(S.feet)} ml); cuando curen, ${S.feetBox.n?'pégalas':'pégalo'} al fondo con un poco de la misma resina.`:'Patas · 9. Esta maceta no lleva patas: el fondo es la base.'));
+    const txt=ONE_STEPS.map(x=>x.replace('{A}',ml(S.out)).replace('{G}',S.gSil||ml(S.out)).replace('{W}',String(S.wKg||2).replace('.',',')).replace('{R}',Math.round(S.body*1.05/1000)).replace('{X}',S.rib?' con la cruz de nervios':'').replace('{F}',S.feetBox?`${S.feetBox.n?'Patas':'Logotipo'} · 9. Vierte la resina al ras en el moldecito ${S.feetBox.n?`de las patas${S.medal?' y del medallón del logotipo':''}`:'del medallón del logotipo'} (≈ ${ml(S.feet)} ml); cuando curen, ${S.feetBox.n?'pégalas':'pégalo'} al fondo con un poco de la misma resina.`:'Patas · 9. Esta maceta no lleva patas: el fondo es la base.'));
     const set=U=>{ const k=Math.floor(U)%N, pr=U-Math.floor(U), q=e(pr/0.8);
       gA.visible=k<=3; gC.visible=k>=4&&k<=7; gF.visible=k>=8;
-      carcs.forEach(G2=>G2.position.copy(G2.userData.v).multiplyScalar(k===0?1-q:k===3?q:0)); tap.position.y=k<=1?up:k===2?up*(1-q):k===3?up*1.2*q:0;
-      silA.visible=k>=1; fA.constant=1e6; if(k===1) fA.constant=yA+S.Yb+(S.Ytp-S.Yb)*0.8*q; if(k===2) fA.constant=yA+S.Yb+(S.Ytp-S.Yb)*(0.8+0.25*q); silA.position.y=k===3?up*0.45*e((pr-0.35)/0.6):0;
+      carcs.forEach(G2=>G2.position.copy(G2.userData.v).multiplyScalar(k===0?1-q:k===3?q:0)); tap.position.y=k===0?up:k===1?up*(1-q):k===3?up*1.2*q:0;
+      tap.traverse(o=>{ if(o.material) o.material.opacity=k===2?0.5:1; });
+      silA.visible=k>=2; fA.constant=1e6; if(k===2) fA.constant=yA+S.Yb+(S.Ytp-S.Yb)*1.02*q; silA.position.y=k===3?up*0.45*e((pr-0.35)/0.6):0;
       silC.position.y=k===4?up*(1-q):0; res.visible=k>=5; fC.constant=1e6; if(k===5) fC.constant=4+(S.Ytp-S.Yb)*q; res.position.y=k===7?up*0.8*q:0;
       silC.traverse(o=>{ if(o.material) o.material.opacity=k===7?0.45*(1-q):0.45; });
       fin.visible=k===9||!S.feetBox; fm.visible=!!S.feetBox&&k===8;
