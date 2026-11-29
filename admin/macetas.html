@@ -6594,7 +6594,7 @@
       silC.traverse(o=>{ if(o.material) o.material.opacity=k===7?0.45*(1-q):0.45; });
       fin.visible=k===9||!S.feetBox; fm.visible=!!S.feetBox&&k===8;
       $('skTxt').textContent=txt[k]; };
-    set(1.9); grp.updateMatrixWorld(true); const box=new THREE.Box3(); [madre,...carcs].forEach(o=>box.expandByObject(o)); box.expandByPoint(new THREE.Vector3(0,yA+S.Ytp+up*0.6,0)); set(0);
+    set(1.9); grp.updateMatrixWorld(true); const box=new THREE.Box3(); [madre,...carcs].forEach(o=>box.expandByObject(o)); box.expandByPoint(new THREE.Vector3(0,yA+S.Ytp+up*0.75,0)); set(0);
     const fb=new THREE.Box3().setFromObject(fin);
     return {grp,set,N,box,focus:{c:fb.getCenter(new THREE.Vector3()).add(new THREE.Vector3(0,gF.position.y,0)),r:fb.getSize(new THREE.Vector3()).length()/2+12},views:{}}; }
   function cupsScene(THREE,s,b,MD){
