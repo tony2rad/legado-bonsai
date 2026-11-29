@@ -2602,7 +2602,11 @@
       const ring2=(A,Lo,Li,y0,y1)=>{ bandA(A,[{loop:Lo,Y:y0},{loop:Lo,Y:y1}]); bandA(A,[{loop:Li,Y:y0},{loop:Li,Y:y1}]); for(let i=0;i<Lo.length;i++){ const k=(i+1)%Lo.length; [y0,y1].forEach(y=>A.quad([Lo[i][0],y,Lo[i][1]],[Lo[k][0],y,Lo[k][1]],[Li[k][0],y,Li[k][1]],[Li[i][0],y,Li[i][1]])); } };
       // --- carcasa: el perfil exterior desplazado T, de la cara inferior (Yb) al canto (Ytp)
       const lvl=[]; offsetProf(halfExt(Object.assign({},s,{printable:true,pLip:'bisel'}),R,H,ft,s.flare),T).map(([x,y])=>({x,Y:H-y})).reverse().forEach(l=>{ if(!lvl.length||l.Y-lvl[lvl.length-1].Y>0.05) lvl.push(l); });
-      lvl[0].Y=Yb; lvl.push({x:lvl[lvl.length-1].x,Y:Ytp}); const J=lvl.length, t40=Math.tan(40*Math.PI/180);
+      lvl[0].Y=Yb; lvl.push({x:lvl[lvl.length-1].x,Y:Ytp});
+      // niveles cada 1,5 mm como máximo (el usuario midió la carcasa impresa: entre niveles muy separados el radio por dirección
+      // se interpolaba en línea recta y en las esquinas curvas la silicona salía de 11–12 mm en vez de 8)
+      { const dn=[lvl[0]]; for(let j=1;j<lvl.length;j++){ const a=lvl[j-1], c=lvl[j], q=Math.max(1,Math.ceil((c.Y-a.Y)/1.5)); for(let i=1;i<=q;i++) dn.push({x:a.x+(c.x-a.x)*i/q,Y:a.Y+(c.Y-a.Y)*i/q}); } lvl.length=0; lvl.push(...dn); }
+      const J=lvl.length, t40=Math.tan(40*Math.PI/180);
       const radDir=D=>{ const Rr=lvl.map(l=>radii(ringC(l.x,SK),D)); for(let i=0;i<D.length;i++){ for(let j=1;j<J;j++) Rr[j][i]=Math.max(Rr[j][i],Rr[j-1][i]-t40*(lvl[j].Y-lvl[j-1].Y)); for(let j=J-1;j>0;j--) Rr[j-1][i]=Math.max(Rr[j-1][i],Rr[j][i]-t40*(lvl[j].Y-lvl[j-1].Y)); } return Rr; };
       const RI=radDir(dirs);
       // CARCASA EN SECTORES (el usuario abrió el 3MF: de una pieza no embonaba; su boca de abajo copia el fondo de la maceta y es
