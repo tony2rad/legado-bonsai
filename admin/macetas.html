@@ -2609,7 +2609,7 @@
     // con marco de 3° de salida).
     if(s.silOne){
       const T=SK||8, Tc=s.silIn||6, CT=3, PT=5, NM=144, Yb=ft, Yf=H-Hc, Ytp=H+T;
-      const dirs=Array.from({length:NM},(_,i)=>{ const a=i/NM*2*Math.PI; return [Math.cos(a),Math.sin(a)]; });
+      let dirs=null;   // direcciones del contorno: se fijan más abajo con angs() (adaptativas)
       const P3=(r,Y,i)=>[dirs[i][0]*r,Y,dirs[i][1]*r], loopR=R2=>R2.map((r,i)=>[dirs[i][0]*r,dirs[i][1]*r]), vol=Tr=>Tr.length?Math.abs(stlOrient(Tr).volume):0;
       const area=L=>Math.abs(L.reduce((a,q,i)=>{ const w=L[(i+1)%L.length]; return a+q[0]*w[1]-w[0]*q[1]; },0)/2);
       const tube=(A,L,y0,y1)=>{ for(let j=0;j<L.length;j++){ const k=(j+1)%L.length; A.quad([L[j][0],y0,L[j][1]],[L[k][0],y0,L[k][1]],[L[k][0],y1,L[k][1]],[L[j][0],y1,L[j][1]]); } };
@@ -2617,11 +2617,21 @@
       const ring2=(A,Lo,Li,y0,y1)=>{ bandA(A,[{loop:Lo,Y:y0},{loop:Lo,Y:y1}]); bandA(A,[{loop:Li,Y:y0},{loop:Li,Y:y1}]); for(let i=0;i<Lo.length;i++){ const k=(i+1)%Lo.length; [y0,y1].forEach(y=>A.quad([Lo[i][0],y,Lo[i][1]],[Lo[k][0],y,Lo[k][1]],[Li[k][0],y,Li[k][1]],[Li[i][0],y,Li[i][1]])); } };
       // --- carcasa: el perfil exterior desplazado T, de la cara inferior (Yb) al canto (Ytp)
       const lvl=[]; offsetProf(halfExt(Object.assign({},s,{printable:true,pLip:'bisel'}),R,H,ft,s.flare),T).map(([x,y])=>({x,Y:H-y})).reverse().forEach(l=>{ if(!lvl.length||l.Y-lvl[lvl.length-1].Y>0.05) lvl.push(l); });
-      lvl[0].Y=Yb; lvl.push({x:lvl[lvl.length-1].x,Y:Ytp});
+      lvl[0].Y=Yb; lvl.push({x:lvl[lvl.length-1].x,Y:Ytp}); const lvl0=lvl.slice();
       // niveles cada 1,5 mm como máximo (el usuario midió la carcasa impresa: entre niveles muy separados el radio por dirección
       // se interpolaba en línea recta y en las esquinas curvas la silicona salía de 11–12 mm en vez de 8)
       { const dn=[lvl[0]]; for(let j=1;j<lvl.length;j++){ const a=lvl[j-1], c=lvl[j], q=Math.max(1,Math.ceil((c.Y-a.Y)/1.5)); for(let i=1;i<=q;i++) dn.push({x:a.x+(c.x-a.x)*i/q,Y:a.Y+(c.Y-a.Y)*i/q}); } lvl.length=0; lvl.push(...dn); }
       const J=lvl.length, t40=Math.tan(40*Math.PI/180);
+      // DIRECCIONES ADAPTATIVAS (el usuario vio escalones en las esquinas mokko de la carcasa impresa): cada 1,25° y, donde
+      // el contorno se aparta más de 0,04 mm de la cuerda entre dos direcciones vecinas (los lados del arco de la esquina van
+      // casi en la dirección del rayo), se parte el intervalo por la mitad hasta 9 veces. Se mide en cada quiebre del perfil.
+      const refL=lvl0.filter((l,i)=>!i||Math.abs(l.x-lvl0[i-1].x)>0.05).map(l=>ringC(l.x,SK)), rr=a=>refL.map(L=>radii(L,[[Math.cos(a),Math.sin(a)]])[0]);
+      const angs=(a0,a1,closed)=>{ const m=Math.max(8,Math.ceil((a1-a0)/(Math.PI/144))), out=[a0];
+        const rec=(x,y,rx,ry,d)=>{ if(d>=9) return; const z=(x+y)/2, rz=rr(z), cx=Math.cos(x), sx=Math.sin(x), cy=Math.cos(y), sy=Math.sin(y), cz=Math.cos(z), sz=Math.sin(z);
+          const err=rz.some((r,i)=>{ const ax=rx[i]*cx, az=rx[i]*sx, bx=ry[i]*cy, bz=ry[i]*sy, ex=bx-ax, ez=bz-az, l=Math.hypot(ex,ez)||1; return Math.abs((r*cz-ax)*ez-(r*sz-az)*ex)/l>0.04; });
+          if(err){ rec(x,z,rx,rz,d+1); out.push(z); rec(z,y,rz,ry,d+1); } };
+        let pa=a0, pr=rr(a0); for(let i=1;i<=m;i++){ const a=a0+(a1-a0)*i/m, r=rr(a); rec(pa,a,pr,r,0); if(i<m||!closed) out.push(a); pa=a; pr=r; } return out; };
+      dirs=angs(0,2*Math.PI,true).map(a=>[Math.cos(a),Math.sin(a)]);
       const radDir=D=>{ const Rr=lvl.map(l=>radii(ringC(l.x,SK),D)); for(let i=0;i<D.length;i++){ for(let j=1;j<J;j++) Rr[j][i]=Math.max(Rr[j][i],Rr[j-1][i]-t40*(lvl[j].Y-lvl[j-1].Y)); for(let j=J-1;j>0;j--) Rr[j-1][i]=Math.max(Rr[j-1][i],Rr[j][i]-t40*(lvl[j].Y-lvl[j-1].Y)); } return Rr; };
       const RI=radDir(dirs);
       // CARCASA EN SECTORES (el usuario abrió el 3MF: de una pieza no embonaba; su boca de abajo copia el fondo de la maceta y es
@@ -2631,7 +2641,7 @@
       // con una rampa a 42° (sin soportes) y termina 6 mm bajo el canto, donde calza el faldón del tapón. Al desmoldar, cada
       // sector sale hacia afuera.
       const FW=12, FT=4, Yfl0=Yb+4.5, Yfl1=Ytp-6;
-      const sector=(a0,a1)=>{ const m=Math.max(8,Math.ceil((a1-a0)/(Math.PI/144))), ang=Array.from({length:m+1},(_,i)=>a0+(a1-a0)*i/m), D=ang.map(a=>[Math.cos(a),Math.sin(a)]), RS=radDir(D), A=adder();
+      const sector=(a0,a1)=>{ const ang=angs(a0,a1,false), m=ang.length-1, D=ang.map(a=>[Math.cos(a),Math.sin(a)]), RS=radDir(D), A=adder();
         const Q=(r,Y,i)=>[D[i][0]*r,Y,D[i][1]*r];
         for(let j=0;j<J-1;j++){ const y0=lvl[j].Y, y1=lvl[j+1].Y; for(let i=0;i<m;i++){ const k=i+1;
             A.quad(Q(RS[j][i],y0,i),Q(RS[j][k],y0,k),Q(RS[j+1][k],y1,k),Q(RS[j+1][i],y1,i)); A.quad(Q(RS[j][i]+CT,y0,i),Q(RS[j+1][i]+CT,y1,i),Q(RS[j+1][k]+CT,y1,k),Q(RS[j][k]+CT,y0,k)); }
@@ -2697,7 +2707,7 @@
       ring2(TP,loopR(RI[J-1].map(r=>r+CT+2.6)),loopR(RI[J-1].map(r=>r+CT+0.4)),Ytp-5,Ytp+0.2);
       ribQ.forEach(Rq=>{ bandA(TP,Rq); fill2D(TP,Rq[0].loop,[],(u,v)=>[u,Rq[0].Y,v]); fill2D(TP,Rq[Rq.length-1].loop,[],(u,v)=>[u,Rq[Rq.length-1].Y,v]); });
       // --- la silicona (no se imprime): para el visor y el volumen
-      const SA=adder(); for(let j=0;j<J-1;j++) for(let i=0;i<NM;i++){ const k=(i+1)%NM; SA.quad(P3(RI[j][i],lvl[j].Y,i),P3(RI[j][k],lvl[j].Y,k),P3(RI[j+1][k],lvl[j+1].Y,k),P3(RI[j+1][i],lvl[j+1].Y,i)); }
+      const SA=adder(), NM2=dirs.length; for(let j=0;j<J-1;j++) for(let i=0;i<NM2;i++){ const k=(i+1)%NM2; SA.quad(P3(RI[j][i],lvl[j].Y,i),P3(RI[j][k],lvl[j].Y,k),P3(RI[j+1][k],lvl[j+1].Y,k),P3(RI[j+1][i],lvl[j+1].Y,i)); }
       fill2D(SA,loopR(RI[0]),[E[E.length-1].loop],(u,v)=>[u,Yb,v]); fill2D(SA,Ltop,[plR[0].loop],(u,v)=>[u,Ytp,v]); bandA(SA,plR); fill2D(SA,plR[plR.length-1].loop,[],(u,v)=>[u,plR[plR.length-1].Y,v]);
       bandA(SA,E); fill2D(SA,E[0].loop,[I[0].loop],(u,v)=>[u,H,v]); bandA(SA,I); fill2D(SA,I[I.length-1].loop,pinL,(u,v)=>[u,Yf,v]); pinL.forEach(L=>{ tube(SA,L,Yb,Yf); fill2D(SA,L,[],(u,v)=>[u,Yb,v]); });
       const Vsil=vol(SA.T)+ribVol;
