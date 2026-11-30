@@ -1431,6 +1431,21 @@
   // el contorno en planta (cornerPath / ovalPath / polyPath) y el perfil de pared (halfExt / halfInt), en mm terminados.
   let V3=null, last3=null;
   const samplePath=(()=>{ let el=null; return (d,n)=>{ if(!el){ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.style.cssText='position:absolute;width:0;height:0;overflow:hidden'; el=document.createElementNS('http://www.w3.org/2000/svg','path'); svg.appendChild(el); document.body.appendChild(svg); } el.setAttribute('d',d); const len=el.getTotalLength(), out=[]; for(let i=0;i<n;i++){ const p=el.getPointAtLength(len*i/n); out.push([p.x,p.y]); } return out; }; })();
+  // Contorno a T mm de una boca con esquina MOKKO de L0 × W0 (desplazamiento verdadero, para la carcasa de la silicona):
+  // cada esquina entrante = arco de radio c − T con el mismo centro, y en los dos vértices donde el arco toca los lados,
+  // un redondeo de radio T. Antes se usaba el mismo radio c en la boca agrandada y en el centro de la esquina la silicona
+  // salía de T·√2 (11,3 mm en vez de 8; el usuario lo midió). Mismo punto de partida y sentido que cornerPath.
+  function mokkoOffPts(L0,W0,c,T,n){
+    c=Math.min(c,L0/3,W0/3); const x0=-L0/2, y0=-W0/2, P=[], ang=v=>Math.atan2(v[1],v[0]);
+    const arc=(o,r,a0,a1,m)=>{ let d=a1-a0; while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI; for(let i=0;i<=m;i++){ const a=a0+d*i/m; P.push([o[0]+r*Math.cos(a),o[1]+r*Math.sin(a)]); } };
+    [[[x0+L0,y0],[0,-1],[1,0]],[[x0+L0,y0+W0],[1,0],[0,1]],[[x0,y0+W0],[0,1],[-1,0]],[[x0,y0],[-1,0],[0,-1]]].forEach(([p,n1,n2])=>{
+      const V1=[p[0]-n2[0]*c,p[1]-n2[1]*c], V2=[p[0]-n1[0]*c,p[1]-n1[1]*c];
+      if(c>T+0.01){ arc(V1,T,ang(n1),ang(n2),8); arc(p,c-T,ang([-n2[0],-n2[1]]),ang([-n1[0],-n1[1]]),24); arc(V2,T,ang(n1),ang(n2),8); }
+      else { const u=-c/Math.SQRT2+Math.sqrt(Math.max(0,T*T-c*c/2)), Q=[p[0]+u*(n1[0]+n2[0])/Math.SQRT2,p[1]+u*(n1[1]+n2[1])/Math.SQRT2];
+        arc(V1,T,ang(n1),ang([Q[0]-V1[0],Q[1]-V1[1]]),10); arc(V2,T,ang([Q[0]-V2[0],Q[1]-V2[1]]),ang(n2),10); } });
+    const Q=[P[P.length-1]]; P.slice(0,-1).forEach(q=>{ const l=Q[Q.length-1]; if(Math.hypot(q[0]-l[0],q[1]-l[1])>1e-4) Q.push(q); });
+    return samplePath('M'+Q.map(q=>r1(q[0])+' '+r1(q[1])).join(' L')+' Z',n);
+  }
   function ringPts(s,L,W,n){ const N=SHP(s); const d=N?polyPath(polyPts(0,0,W/2,N)):s.type==='rect'?cornerPath(-L/2,-W/2,L,W,s.corner,s.c):ovalPath(0,0,L/2,W/2,s.lobes); return samplePath(d,n); }
   // Centros de las patas de bloque (cemento, o arcilla con «bloque»): los usan el visor y el molde de vaciado.
   function blockFeet(s){
@@ -2496,7 +2511,7 @@
     // multiplicar): la carcasa del guante baja hasta un FONDO PLANO SK mm bajo las patas (fG = −SK) y la madre se hunde
     // desde arriba en la silicona ya vertida; la caja interior y el tapón interior hacen la copa interior. Ver el bloque CUP.
     const CUP=!!(SK&&s.skinCups), GL=!!(SK&&(s.skinGlove||CUP)), FTF=4, fG=CUP?-SK:GL?ft-SK:ft, TIc=s.silMode?(s.silIn||6):8; let cupIn=0;
-    const RC=new Map(), ringC=(x,dil)=>{ const k=x.toFixed(3)+(dil?'s':''); if(!RC.has(k)){ const dl=R-x; RC.set(k,ringPts(dil?sS:s,Math.max(4,s.L-2*dl),Math.max(4,s.W-2*dl),n)); } return RC.get(k); };
+    const RC=new Map(), ringC=(x,dil)=>{ const k=x.toFixed(3)+(dil?'s':''); if(!RC.has(k)){ const dl=R-x, Lx=Math.max(4,s.L-2*dl), Wx=Math.max(4,s.W-2*dl); RC.set(k,dil&&SK&&s.type==='rect'&&s.corner==='mokko'&&!SHP(s)?mokkoOffPts(Lx-2*SK,Wx-2*SK,s.c,SK,n):ringPts(dil?sS:s,Lx,Wx,n)); } return RC.get(k); };
     // --- primitivas: triángulos sueltos, polígonos planos con huecos, prismas y círculos
     const adder=()=>{ const T=[]; const tri=(a,b2,c)=>T.push(a[0],a[1],a[2],b2[0],b2[1],b2[2],c[0],c[1],c[2]); return {T,tri,quad:(a,b2,c,d)=>{ tri(a,b2,c); tri(a,c,d); }}; };
     const dedup=L=>L.filter((p,i)=>{ const q=L[(i+L.length-1)%L.length]; return Math.hypot(p[0]-q[0],p[1]-q[1])>0.02; });
