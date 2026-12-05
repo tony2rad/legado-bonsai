@@ -85,7 +85,7 @@
   #v3steps .btn{padding:2px 9px}
   #v3sText{flex:1 1 320px;min-width:0}
   #v3sFile{font:11px var(--mono);color:var(--muted)}
-  #v3msg{padding:7px 14px;font:12px var(--mono);color:var(--muted);border-top:1px solid var(--line)}
+  #v3msg{padding:7px 14px;font:12px var(--mono);color:var(--muted);border-top:1px solid var(--line);max-height:7.5em;overflow-y:auto}
   .btn:focus-visible,input:focus-visible,select:focus-visible,.seg label:focus-within{outline:2px solid var(--glaze);outline-offset:2px}
   .app{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}
   @media (max-width:820px){.app{grid-template-columns:1fr}.panel{position:static}}
@@ -339,7 +339,7 @@
     </details>
     <details class="gloss" id="plasterBox" open hidden style="border:1px solid var(--line);border-radius:8px;padding:8px 10px">
       <summary id="plasterSum">Molde de yeso para barbotina</summary>
-      <p class="mold-lead" id="pskinLead" hidden>Se arma como el contramolde de silicona: la <b>madre</b> (la maceta agrandada, boca abajo, con patas y logotipo) va impresa con su placa y la rodea una <b>carcasa en dos mitades</b> que calza en la placa y se cierra con <b>ganchos de presión</b>. Una sola armada y <b>una sola colada</b>: llenas de yeso hasta el borde, enrasas, abres la carcasa y la madre sale con <b>aire comprimido</b>. Queda el molde entero en un bloque. En macetas grandes la carcasa va en 4, 6 u 8 piezas curvas con prensas. Se imprime una vez y sirve para muchos moldes; la carcasa conviene en PETG.</p>
+      <p class="mold-lead" id="pskinLead" hidden>Se arma como el contramolde de silicona: la <b>madre</b> (la maceta agrandada, boca abajo, con patas y logotipo) va impresa con su placa y la rodea una <b>carcasa en dos mitades</b> que calza en la placa y se cierra con <b>pernos M4 con mariposa</b>. Una sola armada y <b>una sola colada</b>: llenas de yeso hasta el borde, enrasas, abres la carcasa y la madre sale con <b>aire comprimido</b>. Queda el molde entero en un bloque. En macetas grandes la carcasa va en 4, 6 u 8 piezas curvas, y si es más alta que la cama, en dos pisos unidos por una brida. Se imprime una vez y sirve para muchos moldes; la carcasa conviene en PETG.</p>
       <p class="mold-lead" id="v2Lead" hidden><b>Molde de yeso v2</b>: tres piezas de yeso para colar barbotina con la maceta <b>boca arriba</b>. Las <b>dos mitades</b> (iguales, con llaves de bola y junta en V) bajan hasta la mesa y <b>abrazan el tapón</b> del fondo, que tiene el borde inclinado 12°: lo centran y lo traban. La barbotina entra por un <b>cuello de llenado</b> de 2,5 cm que se corta a ras del labio. Se imprimen dos cajas con <b>filos para pinzas de resorte</b>: la de las mitades (un tablero que se cuela dos veces, dos tablas de cabecera y dos de extremo) y la del tapón (tablero del fondo y anillo inclinado).</p>
       <p class="mold-lead" id="plasterLead">El molde de yeso tiene al menos <b>dos piezas</b>, para poder desmontarlo: el <b>cuerpo</b> (un bloque con el hueco de toda la maceta, abierto por la boca y por abajo) y el <b>fondo</b> (patas y logotipo). Se imprime una <b>caja por pieza</b>, con el positivo dentro: en la caja 1 la maceta boca abajo, en la caja 2 la base con las patas. Cuelas yeso en cada caja, fragua, lo sacas y esa es la pieza. Para desmoldar se quita el fondo y la maceta sale hacia arriba (o se empuja desde abajo). Con panza o cinturón el cuerpo va en dos mitades iguales con llaves, hechas en una misma caja que se cuela dos veces (tres piezas de yeso, dos cajas). Colada por drenaje: la pared la da el tiempo (6–8 mm en 15–25 min).</p>
       <div class="grid2">
@@ -4728,18 +4728,27 @@
     // tiempo de taller): la MADRE (la maceta agrandada × k, boca abajo, con patas, logotipo y granitos en su cara de arriba,
     // los mismos de la caja del fondo) va impresa con su PLACA; alrededor, una CARCASA en dos mitades (± x) que sigue el perfil
     // de la maceta a la distancia del yeso (TH; el radio no baja ni sube más de 40° por capa, así se imprime de pie sin
-    // soportes), calza con una ranura en V en el lomo en V de la placa y se cierra con ganchos de presión en dos pestañas por
-    // junta (en macetas grandes, 4, 6 u 8 piezas curvas). Una sola colada hasta el borde de la carcasa.
+    // soportes), calza con una ranura en V en el lomo en V de la placa y se cierra con pernos M4 en dos pestañas por
+    // junta (en macetas grandes, 4, 6 u 8 piezas curvas; si es más alta que la cama, dos pisos con brida). Una sola colada hasta el borde de la carcasa.
     let PS=null;
     // UNA SOLA COLADA (pedido del usuario con un video de Willow Bonsai Ceramics: carcasa de piezas curvas selladas y apretadas
     // con prensas alrededor de la madre, una colada de yeso, se enrasa el fondo, se quita la carcasa y la madre sale con AIRE
     // COMPRIMIDO): el molde de yeso es UN bloque (antes cuerpo + fondo con el aro del zócalo entre dos coladas). ZL1 queda a
     // 0,5 mm de la base de la madre (sin zócalo); la madre lleva un canal de aire de Ø 3,2 mm de la placa a su cara de arriba.
-    if(s.pskinMode){ const PT=5, CT=3, FW=14, FT=4, m=72, Zb=PT+Ytop, ZL1=Zb+0.5, Ztop=ZL1+ftk+TH, mir=L=>L.map(([x,z])=>[x,-z]), keep=parts.filter(p=>p.key==='cajaCol'||p.key==='colNucleo');
+    if(s.pskinMode){ const PT=5, CT=3, FW=14, FT=4, FT2=4, FW2=16, m=72, Zb=PT+Ytop, ZL1=Zb+0.5, BZc=(s.bedZ||325)-1, mir=L=>L.map(([x,z])=>[x,-z]), keep=parts.filter(p=>p.key==='cajaCol'||p.key==='colNucleo');
       notes.splice(nSeal); parts.length=0; boxes.length=0;
       if(!canOne){ notes.push('Contramolde de yeso: con panza o cinturón el cuerpo de yeso no sale hacia arriba de la madre. Para esta maceta usa la sección «Molde de yeso» (cuerpo en dos mitades).'); PS={empty:true}; }
       else { const lev0=[...(COL?[]:[{x:ext[0][0],Y:Ytop}]),...ext.map(([x,y])=>({x,Y:Math.max(0,(Hb-y)*k)}))]; lev0[lev0.length-1].Y=0;
         const lev=[]; lev0.forEach(l=>{ const z=PT+Ytop-l.Y; if(!lev.length||z-lev[lev.length-1].z>0.05) lev.push({x:l.x,z}); });
+        // ALTO DE LA CARCASA (el usuario: una hexagonal de 21 × 25 cm salía en 144 trozos sin unión, porque cada pieza medía 327 mm
+        // de alto y la A2L imprime 325): la carcasa se imprime de pie, así que su alto no puede pasar del de la cama. Si se pasa por
+        // poco (hasta 8 mm), la base del bloque de yeso sobre las patas se hace más delgada (no menos de 22 mm); si se pasa más, la
+        // carcasa va en DOS PISOS unidos por una brida plana con pernos (el corte, lejos de la cara de arriba de la madre).
+        const zc0=lev[0].z; let THs=TH; { const ov=ZL1+ftk+TH-zc0-BZc; if(ov>0&&ov<=8&&TH-ov>=22) THs=TH-Math.ceil(ov*2)/2; }
+        const Ztop=ZL1+ftk+THs, Hc=Ztop-zc0; let zc=null;
+        if(Hc>BZc&&Hc<=2*BZc-60){ const lo=Ztop-BZc+2, hi=zc0+BZc-2, a=Zb-FT2-3, c=ZL1+FT2+3; zc=Math.max(lo,Math.min(hi,zc0+Hc/2));
+          if(zc>a&&zc<c){ const okA=a>=lo, okC=c<=hi; zc=okA&&(!okC||zc-a<=c-zc)?a:okC?c:null; } }
+        const insLev=z=>{ if(lev.some(l=>Math.abs(l.z-z)<0.3)) return; const i=lev.findIndex(l=>l.z>z); if(i<=0) return; const a=lev[i-1], c=lev[i], u=(z-a.z)/(c.z-a.z); lev.splice(i,0,{x:a.x+(c.x-a.x)*u,z}); };
         // PANEL DECORATIVO en la madre (el usuario no podía ponerlo): la madre es rígida y sale del bloque de yeso hacia su
         // fondo, así que el borde del panel que roza al desmoldar va en RAMPA LARGA (largo = hondo / tan(inclinación de la pared)
         // × 1,25): al levantar el yeso, la pared inclinada se separa más rápido de lo que sube la rampa. Rehundido = rampa larga
@@ -4747,7 +4756,9 @@
         // de barbotina sale igual, y además encoge. Los otros bordes, 3 mm. Anillos cada 1 mm en la maceta.
         const PF=s.panel&&PAN.mode!=='inciso'?panelFrames(s):[];
         if(PF.length){ const D=[]; for(let i=0;i<lev.length-1;i++){ const a=lev[i], c=lev[i+1], q=Math.max(1,Math.ceil((c.z-a.z)/1)); for(let j=0;j<q;j++) D.push({x:a.x+(c.x-a.x)*j/q,z:a.z+(c.z-a.z)*j/q}); } D.push(lev[lev.length-1]); lev.length=0; lev.push(...D); }
+        if(zc!=null&&zc<Zb){ const nr=lev.find(l=>Math.abs(l.z-zc)<0.3); if(nr) zc=nr.z; [zc-FT2,zc,zc+FT2].forEach(insLev); }
         const xb=lev[lev.length-1].x, nPot=lev.length; lev.push({x:xb,z:ZL1},{x:xb,z:Ztop});
+        if(zc!=null&&zc>ZL1) [zc-FT2,zc,zc+FT2].forEach(insLev);
         const potL=lev.map(l=>mir(ringAt(l.x))), inL=lev.map(l=>mir(ringAt(l.x+TH/k))), Z=lev.map(l=>l.z), J=lev.length;
         if(PF.length){ const rel=PAN.mode==='relieve', v3=new THREE.Vector3();
           const PI=PF.map(fr=>{ const tn=Math.max(1e-3,Math.tan(Math.abs(fr.tilt))), dep=Math.min(1.9,fr.ph*0.6*tn/1.25), M=panelMatrix(THREE,fr); return {fr,M,I:M.clone().invert(),dep,rL:Math.max(3,dep/tn*1.25)}; }), ok=PI.filter(f=>f.dep>=0.6);
@@ -4765,27 +4776,53 @@
         const P3=(r,z,a)=>[r*Math.cos(a),r*Math.sin(a),z];
         // carcasa: media cáscara barrida por ángulo; sección (r, z) con la ranura en V abajo y un reborde en bisel arriba
         // SECTORES (mitades o, si una mitad no cabe en la cama, cuartos; pedido del usuario: los trozos no tenían por dónde unirse):
-        // cada sector lleva en sus dos juntas la misma pestaña para ganchos de presión que las mitades
-        const sector=(s0,s1)=>{ const A=adder(), ri0=Math.max(...inL.map(L=>Math.max(...L.map(([x,y])=>Math.hypot(x,y))))), dl=1/ri0;
-          const a0=s0+dl, a1=s1-dl, ang=Array.from({length:m+1},(_,i)=>a0+(a1-a0)*i/m), dirs=ang.map(a=>[Math.cos(a),Math.sin(a)]);
-          const RI=radT(dirs), RO=RI.map(r=>r.map(v=>v+CT));
-          const sec=i=>{ const P=[]; for(let j=0;j<J;j++) P.push([RI[j][i],Z[j]]); P.push([RO[J-1][i]+3,Z[J-1]],[RO[J-1][i],Z[J-1]-4.5]); for(let j=J-2;j>=0;j--) P.push([RO[j][i],Z[j]]);
-            const rm=(RI[0][i]+RO[0][i])/2; P.push([rm+0.9,Z[0]],[rm,Z[0]+1.0],[rm-0.9,Z[0]]); return P; };
+        // cada sector lleva en sus dos juntas la misma pestaña con agujeros para pernos que las mitades
+        const jc=zc==null?-1:Z.findIndex(z=>Math.abs(z-zc)<1e-6), TIERS=jc>0?[[0,jc],[jc,J-1]]:[[0,J-1]];
+        const tearV=(cu,cv,r,up)=>{ const b=55*Math.PI/180, P=[[cu,cv+up*r/Math.cos(b)]]; for(let q=0;q<=20;q++){ const f=b+(2*Math.PI-2*b)*q/20; P.push([cu+r*Math.sin(f),cv+up*r*Math.cos(f)]); } return P; };
+        const BOLT=2.25;   // agujeros de Ø 4,5 mm para pernos M4
+        // SECTORES por piso (mitades o, si una mitad no cabe en la cama, 4, 6 u 8 piezas). La cáscara va de junta a junta: antes
+        // terminaba 1 mm antes (dl) y dejaba una rendija en cuña en cada junta, o el lomo en V no calzaba al cerrarla. En cada
+        // junta, una PESTAÑA de FW mm con agujeros en gota para pernos M4 con mariposa (las dos pestañas de una junta los tienen
+        // en el mismo sitio); arranca en el tercio de afuera de la pared, así no comparte vértices con la cáscara (antes quedaban
+        // aristas de cuatro caras). Con dos pisos, cada piso lleva en la junta horizontal una BRIDA plana de FW2 mm con agujeros
+        // verticales: el piso de abajo se imprime boca abajo y el de arriba de pie, así las dos bridas apoyan en la cama.
+        const sector=(s0,s1,jA,jB)=>{ const A=adder(), ang=Array.from({length:m+1},(_,i)=>s0+(s1-s0)*i/m), dirs=ang.map(a=>[Math.cos(a),Math.sin(a)]);
+          const RI=radT(dirs), RO=RI.map(r=>r.map(v=>v+CT)), base=jA===0, top=jB===J-1, up=base&&!top?-1:1, bl=[];
+          const at=(R,i,z)=>{ for(let j=0;j<J-1;j++) if(z<=Z[j+1]+1e-9){ const u=(z-Z[j])/(Z[j+1]-Z[j]); return R[j][i]+(R[j+1][i]-R[j][i])*u; } return R[J-1][i]; };
+          const sec=i=>{ const P=[]; for(let j=jA;j<=jB;j++) P.push([RI[j][i],Z[j]]); let jo=jB;
+            if(top){ P.push([RO[jB][i]+3,Z[jB]],[RO[jB][i],Z[jB]-4.5]); jo=jB-1; }
+            for(let j=jo;j>=jA;j--) P.push([RO[j][i],Z[j]]);
+            if(base){ const rm=(RI[jA][i]+RO[jA][i])/2; P.push([rm+0.9,Z[jA]],[rm,Z[jA]+1.0],[rm-0.9,Z[jA]]); }
+            return P; };
           const S=ang.map((a,i)=>sec(i)), nv=S[0].length;
           for(let i=0;i<m;i++) for(let e=0;e<nv;e++){ const f=(e+1)%nv; A.quad(P3(S[i][e][0],S[i][e][1],ang[i]),P3(S[i][f][0],S[i][f][1],ang[i]),P3(S[i+1][f][0],S[i+1][f][1],ang[i+1]),P3(S[i+1][e][0],S[i+1][e][1],ang[i+1])); }
           [0,m].forEach(i=>fill2D(A,S[i],[],(u,v)=>P3(u,v,ang[i])));
-          // pestañas de unión en las dos juntas (plano x = 0), del lado de esta mitad: un gancho de presión cada 5 cm
-          [0,m].forEach(i=>{ const d=[Math.cos(ang[i]),Math.sin(ang[i])], tn=i===0?[-d[1],d[0]]:[d[1],-d[0]], rm=(RI[0][i]+RO[0][i])/2, P=[];
-            for(let j=0;j<J;j++) P.push([RI[j][i],Z[j]]); for(let j=J-1;j>=0;j--) P.push([RO[j][i]+FW,Z[j]]); P.push([rm+0.9,Z[0]],[rm,Z[0]+1.0],[rm-0.9,Z[0]]);
-            prism(A,P,[],0,FT,(u,v,w)=>[u*d[0]+w*tn[0],u*d[1]+w*tn[1],v]); });
-          return A.T; };
+          // pestañas: agujeros en gota con la punta hacia arriba TAL COMO SE IMPRIME, fuera de las bridas, del lomo y del reborde
+          const zLo=Z[jA]+(base?10:FT2+8), zHi=Z[jB]-(top?12:FT2+8), nH=zHi-zLo<8?1:Math.max(2,Math.ceil((zHi-zLo)/80)+1);
+          [0,m].forEach(i=>{ const d=dirs[i], tn=i===0?[-d[1],d[0]]:[d[1],-d[0]], P=[], H=[];
+            for(let j=jA;j<=jB;j++) P.push([RI[j][i]+2.6,Z[j]]); for(let j=jB;j>=jA;j--) P.push([RO[j][i]+FW,Z[j]]);
+            for(let q=0;q<nH;q++){ const z=nH===1?(zLo+zHi)/2:zLo+(zHi-zLo)*q/(nH-1), u=at(RO,i,z)+FW/2+0.5; H.push(tearV(u,z,BOLT,up)); if(i===0) bl.push({p:[u*d[0],u*d[1],z],ax:[tn[0],tn[1],0]}); }
+            prism(A,P,H,0,FT,(u,v,w)=>[u*d[0]+w*tn[0],u*d[1]+w*tn[1],v]); });
+          // brida de la junta horizontal: del medio de la pared a RO + FW2, con agujeros verticales (los dos pisos, en el mismo sitio)
+          if(jc>0){ const za=top?Z[jc]:Z[jc]-FT2, zb2=top?Z[jc]+FT2:Z[jc], oR=i=>RO[jc][i]+FW2, mid=(i,z)=>(at(RI,i,z)+at(RO,i,z))/2;
+            const ring=z=>[...ang.map((a,i)=>[oR(i)*Math.cos(a),oR(i)*Math.sin(a)]),...ang.map((a,i)=>[mid(i,z)*Math.cos(a),mid(i,z)*Math.sin(a)]).reverse()];
+            const rc=RO[jc].reduce((t,v)=>t+v,0)/RO[jc].length+9, dA=12/rc, nF=Math.max(1,Math.round((s1-s0)*rc/90)), HF=[];
+            for(let q=0;q<nF;q++){ const a=s0+dA+(s1-s0-2*dA)*(nF===1?0.5:q/(nF-1)), r=radT([[Math.cos(a),Math.sin(a)]])[jc][0]+CT+9; HF.push(circle([r*Math.cos(a),r*Math.sin(a)],BOLT,20)); if(top) bl.push({p:[r*Math.cos(a),r*Math.sin(a),Z[jc]],ax:[0,0,1],v:true}); }
+            const Pa=ring(za), Pb=ring(zb2); fill2D(A,Pa,HF,(u,v)=>[u,v,za]); fill2D(A,Pb,HF,(u,v)=>[u,v,zb2]);
+            [Pa.map((p,q)=>[p,Pb[q]]),...HF.map(h=>h.map(p=>[p,p]))].forEach(L=>{ for(let q=0;q<L.length;q++){ const [a1,b1]=L[q], [a2,b2]=L[(q+1)%L.length]; A.quad([a1[0],a1[1],za],[a2[0],a2[1],za],[b2[0],b2[1],zb2],[b1[0],b1[1],zb2]); } }); }
+          return {T:A.T,bl}; };
         const fitXY=T=>{ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; for(let i=0;i<T.length;i+=3){ x0=Math.min(x0,T[i]); x1=Math.max(x1,T[i]); y0=Math.min(y0,T[i+1]); y1=Math.max(y1,T[i+1]); } const dx=x1-x0, dy=y1-y0, bx=(s.bedX||330)-1, by=(s.bedY||320)-1; return (dx<=bx&&dy<=by)||(dx<=by&&dy<=bx); };
-        // piezas curvas de la carcasa: 2, 4, 6 u 8 (las macetas muy grandes), cada junta con sus pestañas para prensas
-        let CS=null; for(const nS of [2,4,6,8]){ const st=2*Math.PI/nS; CS=Array.from({length:nS},(_,q)=>{ const a=-Math.PI/2+q*st; return {T:sector(a,a+st),mid:a+st/2}; }); if(CS.every(c=>fitXY(c.T))) break; }
-        const NPc=CS.length;
+        // piezas curvas de la carcasa: 2, 4, 6 u 8 por piso (las macetas muy grandes), las mismas juntas en los dos pisos
+        let CS=null, NPc=2; for(const nS of [2,4,6,8]){ const st=2*Math.PI/nS; NPc=nS; CS=[];
+          TIERS.forEach(([jA,jB],t)=>{ for(let q=0;q<nS;q++){ const a=-Math.PI/2+q*st, r=sector(a,a+st,jA,jB); CS.push({T:r.T,bl:r.bl,mid:a+st/2,tier:t,q,inv:TIERS.length>1&&t===0}); } });
+          if(CS.every(c=>fitXY(c.T))) break; }
+        const nbV=CS.reduce((t,c)=>t+c.bl.filter(q=>!q.v).length,0), nbF=CS.reduce((t,c)=>t+c.bl.filter(q=>q.v).length,0);
         // placa con el lomo en V (bajo el eje de la pared de la carcasa) y la madre encima
         const MF=144, angF=Array.from({length:MF},(_,i)=>2*Math.PI*i/MF), dirF=angF.map(a=>[Math.cos(a),Math.sin(a)]), RF=radT(dirF), MD=adder();
         const PO=angF.map((a,i)=>[(RF[0][i]+CT+4)*Math.cos(a),(RF[0][i]+CT+4)*Math.sin(a)]);
+        // EMPUJE del yeso sobre la carcasa: ρ·g·(alto del yeso encima)·(área en planta donde la pared se cierra hacia arriba)
+        let lift=0; for(let i=0;i<MF;i++) for(let j=0;j<J-1;j++){ const r1=RF[j][i], r2=RF[j+1][i]; lift+=0.5*(r1*r1-r2*r2)*(2*Math.PI/MF)*(Ztop-(Z[j]+Z[j+1])/2); }
+        const liftKg=Math.max(0,lift*1.6e-6);   // yeso líquido ≈ 1,6 g/cm³; mm³ → kg
         // canal de aire: el punto libre más cercano al centro de la cara de arriba de la madre, a 10 mm del borde y lejos (6 mm) de
         // patas, logotipo y granitos; Ø 3,2 mm de la placa a la cara de arriba (al colar se tapa arriba con cinta)
         let air=null; { const silT=potL[nPot-1], inn=inset(silT,10), pin=(L,q)=>{ let c=false; for(let i=0,j=L.length-1;i<L.length;j=i++){ const a=L[i], b2=L[j]; if((a[1]>q[1])!==(b2[1]>q[1])&&q[0]<(b2[0]-a[0])*(q[1]-a[1])/(b2[1]-a[1])+a[0]) c=!c; } return c; };
@@ -4813,6 +4850,7 @@
         const sil=potL[nPot-1]; prism(YF,sil,[],Zb,ZL1+0.2,id); prism(YF,angF.map((a,i)=>[RIF[J-1][i]*Math.cos(a),RIF[J-1][i]*Math.sin(a)]),[],ZL1,Ztop,id);
         const vB=vol(YB.T)/1e6, vF=vol(YF.T)/1e6;
         const shift=(T,dz)=>{ const o=T.slice(); for(let i=2;i<o.length;i+=3) o[i]-=dz; return o; };
+        const flipT=(T,z0)=>{ const o=T.slice(); for(let i=0;i<o.length;i+=3){ o[i+1]=-o[i+1]; o[i+2]=z0-o[i+2]; } return o; };   // giro de 180° en x (no espejo)
         // MADRE PARTIDA (el usuario: el corte partía el logotipo y los trozos no tenían por dónde unirse): si no cabe, se corta a lo
         // largo con los cortes FUERA del logotipo (2 trozos con el corte corrido o 3 con el logotipo entero en el del centro) y la
         // placa lleva COLAS DE MILANO en el anillo de yeso, a cada lado de la maceta: el trozo de la izquierda tiene la cola, el de
@@ -4824,7 +4862,8 @@
           const sc=seal?seal.c[0]*k:0, hs=seal?seal.w*k/2+8:0, ok=cs=>{ const B2=[x0,...cs,x1]; return cs.every(c=>c>x0+40&&c<x1-40)&&B2.every((v,i)=>i===0||(v>B2[i-1]&&fitE(v-B2[i-1]))); };
           const cand=[]; if(seal){ cand.push([sc+hs],[sc-hs]); for(let a=hs;a<=(x1-x0)/2;a+=4) cand.push([sc-a,sc+a]); }
           for(let nn=2;nn<=6;nn++) cand.push(Array.from({length:nn-1},(_,i)=>x0+(x1-x0)*(i+1)/nn));
-          let cuts=cand.find(ok); if(!cuts) return {list:[whole]};
+          const airOk=cs=>!air||cs.every(c=>air[0]<c-4||air[0]>c+20);
+          let cuts=cand.find(cs=>ok(cs)&&airOk(cs))||cand.find(ok); if(!cuts) return {list:[whole]};
           const logoOk=!seal||cuts.every(c=>Math.abs(c-sc)>=hs-0.1);
           cuts=cuts.map(c=>{ for(let q=0;q<20;q++){ let hit=false; for(let i=0;i<MD.T.length;i+=3) if(Math.abs(MD.T[i]-c)<0.06){ hit=true; break; } if(!hit) return c; c+=0.37; } return c; });
           const crossY=(Pq,c)=>{ const ys=[]; for(let i=0;i<Pq.length;i++){ const a=Pq[i], b2=Pq[(i+1)%Pq.length]; if((a[0]-c)*(b2[0]-c)<0) ys.push(a[1]+(b2[1]-a[1])*(c-a[0])/(b2[0]-a[0])); } return ys.sort((p,q)=>p-q); };
@@ -4832,25 +4871,32 @@
           const clipH=(Pq,nx,ny,cc)=>{ const o=[], nq=Pq.length, f=p=>nx*p[0]+ny*p[1]-cc; for(let i=0;i<nq;i++){ const a=Pq[i], b2=Pq[(i+1)%nq], fa=f(a), fb=f(b2); if(fa>=0) o.push(a); if((fa>=0)!==(fb>=0)){ const u=fa/(fa-fb); o.push([a[0]+(b2[0]-a[0])*u,a[1]+(b2[1]-a[1])*u]); } } return o; };
           const side=(Pq,p1,p2,ref)=>{ let nx=-(p2[1]-p1[1]), ny=p2[0]-p1[0]; if(nx*ref[0]+ny*ref[1]<nx*p1[0]+ny*p1[1]){ nx=-nx; ny=-ny; } return clipH(Pq,nx,ny,nx*p1[0]+ny*p1[1]); };
           const ds=DT.d+DT.cl, sock=(c,v)=>({l:[[c,v-DT.wb/2-DT.cl],[c+ds,v-DT.wt/2-DT.cl]],r:[[c,v+DT.wb/2+DT.cl],[c+ds,v+DT.wt/2+DT.cl]]});
+          const inAir=Pq=>airP&&airP.every(q=>{ let c=false; for(let i=0,j=Pq.length-1;i<Pq.length;j=i++){ const a=Pq[i], b2=Pq[j]; if((a[1]>q[1])!==(b2[1]>q[1])&&q[0]<(b2[0]-a[0])*(q[1]-a[1])/(b2[1]-a[1])+a[0]) c=!c; } return c; })?[airP]:[];
           const rest=solidsOf(MD.T.slice(iPl)), nP=cuts.length+1, B2=[-1e9,...cuts,1e9], list=[]; let nd=0;
           for(let q=0;q<nP;q++){ const A=adder(); let base=PO; if(q>0) base=clipH(base,1,0,B2[q]); if(q<nP-1) base=clipH(base,-1,0,-B2[q+1]);
-            if(q>0&&dovs[q-1].length){ const c=B2[q]; prism(A,clipH(base,1,0,c+ds-0.2),[],0,PT,id); const strip=clipH(base,-1,0,-(c+ds)); let prev=null;
-              dovs[q-1].slice().sort((a,b2)=>a-b2).forEach(v=>{ const S2=sock(c,v); let g=strip; if(prev) g=side(g,prev.r[0],prev.r[1],[c+ds/2,1e5]); g=side(g,S2.l[0],S2.l[1],[c+ds/2,-1e5]); if(g.length>=3) prism(A,g,[],0,PT,id); prev=S2; });
-              let g=side(strip,prev.r[0],prev.r[1],[c+ds/2,1e5]); if(g.length>=3) prism(A,g,[],0,PT,id); }
-            else prism(A,base,[],0,PT,id);
+            if(q>0&&dovs[q-1].length){ const c=B2[q]; { const pb=clipH(base,1,0,c+ds-0.2); prism(A,pb,inAir(pb),0,PT,id); } const strip=clipH(base,-1,0,-(c+ds)); let prev=null;
+              dovs[q-1].slice().sort((a,b2)=>a-b2).forEach(v=>{ const S2=sock(c,v); let g=strip; if(prev) g=side(g,prev.r[0],prev.r[1],[c+ds/2,1e5]); g=side(g,S2.l[0],S2.l[1],[c+ds/2,-1e5]); if(g.length>=3) prism(A,g,inAir(g),0,PT,id); prev=S2; });
+              let g=side(strip,prev.r[0],prev.r[1],[c+ds/2,1e5]); if(g.length>=3) prism(A,g,inAir(g),0,PT,id); }
+            else prism(A,base,inAir(base),0,PT,id);
             if(q<nP-1) dovs[q].forEach(v=>{ const c=B2[q+1]; prism(A,[[c-0.2,v-DT.wb/2],[c+DT.d,v-DT.wt/2],[c+DT.d,v+DT.wt/2],[c-0.2,v+DT.wb/2]],[],0,PT-0.4,id); nd++; });
             rest.forEach(S0=>{ let S1=S0; if(q>0) S1=Float64Array.from(clipSolid(THREE,S1,0,B2[q],1,[],1)); if(S1.length&&q<nP-1) S1=Float64Array.from(clipSolid(THREE,S1,0,B2[q+1],-1,[],1)); for(let i=0;i<S1.length;i++) A.T.push(S1[i]); });
             const hasLogo=seal&&logoOk&&sc>B2[q]&&sc<B2[q+1];
             list.push({key:'madreY',name:`Madre con su placa · trozo ${q+1} de ${nP}${hasLogo?' (con el logotipo)':''}`,file:`yeso-contramolde-madre-trozo-${q+1}de${nP}`,T:A.T,map:id,color:0xb98c5a,piece:q}); }
           return {list,n:nP,nd,logoOk}; })();
         if(madreParts.n) notes.push(`Madre en ${madreParts.n} trozos${seal&&madreParts.logoOk?` con los cortes fuera del logotipo${madreParts.n===3?' (va entero en el trozo del centro)':''}`:''}, unidos por ${madreParts.nd} cola${madreParts.nd>1?'s':''} de milano en la placa (a cada lado de la maceta, con 0,15 mm de holgura): encaja cada cola bajando un trozo sobre el otro en una mesa plana y pega las caras del cuerpo con cianoacrilato o epoxi. Lija y sella la junta antes de colar.`);
-        if(NPc>2) notes.push(`La carcasa va en ${NPc} piezas curvas para caber en la cama: cada junta lleva sus dos pestañas para prensas o ganchos de presión, como en el video de referencia.`);
+        if(NPc>2) notes.push(`La carcasa va en ${NPc} piezas curvas${TIERS.length>1?' por piso':''} para caber en la cama: cada junta lleva sus dos pestañas con agujeros para pernos M4.`);
+        if(THs<TH) notes.push(`La base del bloque de yeso (sobre las patas) queda de ${String(THs).replace('.',',')} mm en vez de ${TH} mm, para que la carcasa quepa de pie en la cama de la ${s.bedName} (${BZc+1} mm de alto).`);
+        if(TIERS.length>1) notes.push(`La carcasa mide ${(Math.round(Hc)/10).toFixed(1).replace('.',',')} cm de alto y la ${s.bedName} imprime hasta ${(Math.round(BZc+1)/10).toFixed(1).replace('.',',')} cm: va en DOS PISOS de ${NPc} piezas, unidos por una brida plana con ${nbF} pernos M4. El piso de abajo se imprime boca abajo (la brida en la cama) y el de arriba de pie. Arma el piso de abajo sobre la placa, pon encima el de arriba con los agujeros de las bridas alineados y atornilla; sella la junta por dentro con un cordón fino de plastilina.`);
+        else if(Hc>BZc) notes.push(`La carcasa mide ${(Math.round(Hc)/10).toFixed(1).replace('.',',')} cm de alto y no cabe de pie en la cama de la ${s.bedName} ni en dos pisos: usa una impresora más alta o una pared de yeso más delgada.`);
+        { let mz=0; for(let i=2;i<MD.T.length;i+=3) mz=Math.max(mz,MD.T[i]); if(mz>BZc) notes.push(`La madre mide ${(Math.round(mz)/10).toFixed(1).replace('.',',')} cm de alto y no cabe en la cama de la ${s.bedName}: córtala a media altura en Bambu Studio (herramienta «Cortar», con conectores) y pega los dos trozos.`); }
+        if(liftKg>=1) notes.push(`Empuje del yeso: la carcasa se cierra hacia arriba sobre el yeso (como un embudo boca abajo) y el yeso líquido la empuja hacia arriba con ≈ ${Math.round(liftKg)} kg. Antes de colar pon ≈ ${Math.ceil(liftKg*1.5)} kg de peso repartido sobre el borde de la carcasa (bolsitas de arena) o átala a la mesa con una cincha; retíralo cuando el yeso espese, justo antes de enrasar.`);
         parts.push(...madreParts.list,
-          ...CS.map((c,i)=>({key:'carcasaY',name:`Carcasa, ${NPc===2?'mitad':'cuarto'} ${i+1} de ${NPc} (de pie)`,file:`yeso-contramolde-carcasa-${i+1}`,T:shift(c.T,PT),map:id,color:0x7fa6c8})),
+          ...CS.map(c=>{ const nm=NPc===2?'mitad':NPc===4?'cuarto':'pieza', two=TIERS.length>1;
+            return {key:'carcasaY',name:`Carcasa${two?(c.tier===0?', piso de abajo':', piso de arriba'):''}, ${nm} ${c.q+1} de ${NPc} (${c.inv?'boca abajo: la brida en la cama':'de pie'})`,file:`yeso-contramolde-carcasa-${two?(c.tier===0?'abajo-':'arriba-'):''}${c.q+1}`,T:c.inv?flipT(c.T,Z[jc]):shift(c.T,c.tier?Z[jc]:Z[0]),map:id,color:0x7fa6c8,noSplit:true}; }),
           ...keep);
-        const nc=Math.max(2,Math.ceil((Ztop-PT)/50)), c1=x=>(Math.round(x)/10).toFixed(1).replace('.',','), f1=x=>x.toFixed(1).replace('.',',');
-        PS={madre:MD.T,cs:CS,aro:null,yBody:YB.T,yBase:YF.T,PT,Zb,ZL1,Ztop,vB,vF,clips:NPc*2*nc,ncl:nc,H:Ztop,air:!!air,airAt:air,single:true,ncs:NPc};
-        notes.push(`Contramolde de yeso de UNA SOLA COLADA: la madre (la maceta agrandada, boca abajo, con patas y logotipo arriba) va impresa con su placa; la carcasa en ${NPc} piezas curvas la rodea a ${String(TH).replace('.',',')} mm (el grosor del yeso), calza en el lomo en V de la placa y se cierra con ${PS.clips} prensas o ganchos (${nc} por pestaña). Una colada de ≈ ${f1(vB+vF)} L de yeso hasta el borde de la carcasa, enrasada: sale el molde entero en un bloque, con la boca abajo. Alto total ${c1(Ztop)} cm.${air?' La madre lleva un canal de aire: al desmoldar, sopla aire comprimido por debajo de la placa y la madre se despega del yeso.':''}`);
+        const c1=x=>(Math.round(x)/10).toFixed(1).replace('.',','), f1=x=>x.toFixed(1).replace('.',',');
+        PS={madre:MD.T,cs:CS,aro:null,yBody:YB.T,yBase:YF.T,PT,Zb,ZL1,Ztop,vB,vF,bolts:nbV+nbF,nbV,nbF,tiers:TIERS.length,zc,liftKg,H:Ztop,air:!!air,airAt:air,single:true,ncs:NPc};
+        notes.push(`Contramolde de yeso de UNA SOLA COLADA: la madre (la maceta agrandada, boca abajo, con patas y logotipo arriba) va impresa con su placa; la carcasa en ${NPc} piezas curvas la rodea a ${String(TH).replace('.',',')} mm (el grosor del yeso), calza en el lomo en V de la placa y se cierra con ${PS.bolts} pernos M4 con tuerca mariposa${TIERS.length>1?' (dos pisos unidos por una brida)':''}. Una colada de ≈ ${f1(vB+vF)} L de yeso hasta el borde de la carcasa, enrasada: sale el molde entero en un bloque, con la boca abajo. Alto total ${c1(Ztop)} cm.${air?' La madre lleva un canal de aire: al desmoldar, sopla aire comprimido por debajo de la placa y la madre se despega del yeso.':''}`);
         notes.push('Imprime la carcasa en PETG: el yeso se calienta a 40–50 °C al fraguar y la pared de 3 mm de PLA se puede deformar. La madre puede ir en PLA.');
         notes.push(`La reserva de ${PL.spare} mm va en la madre, sobre el borde: el cuerpo de yeso la incluye y el borde de la maceta se recorta en cuero por la marca.`);
         if(s.pNumDWas&&s.pNumDWas!=='none') notes.push('Número del molde: en el contramolde no hay fichas; si quieres numerarlo, márcalo a lápiz en el yeso.'); } }
@@ -5011,7 +5057,7 @@
     // --- cajas que no caben en la cama de la impresora: trozos iguales con espigas de unión (como en el molde rígido).
     //     splitToFit trabaja en coordenadas de maceta (Y arriba, corta por x o z): se le pasa (x, z_impresión, y) con 'ground'
     //     y con el lado largo en x (si el largo va en y, la pieza se gira 90° antes): el corte por x es el camino probado
-    const dowR=[]; for(let round=0;round<2;round++) for(let i=0;i<parts.length;i++){ const pt=parts[i], Tp=plasterPrintTris(pt), Tq=new Array(Tp.length), bb=bbox(Tp), rot=(bb.mx[1]-bb.mn[1])>(bb.mx[0]-bb.mn[0]);
+    const dowR=[]; for(let round=0;round<2;round++) for(let i=0;i<parts.length;i++){ if(parts[i].noSplit) continue; const pt=parts[i], Tp=plasterPrintTris(pt), Tq=new Array(Tp.length), bb=bbox(Tp), rot=(bb.mx[1]-bb.mn[1])>(bb.mx[0]-bb.mn[0]);
       if(pt.knock&&!rot&&round===0&&pt.piece==null&&pt.cutAt==null&&!cascoFits(Tp,s)) pt.cutAt=freeCut(Tp);   // piso de caja: corte sin vértices cerca
       for(let q=0;q<Tp.length;q+=3){ if(rot){ Tq[q]=Tp[q+1]; Tq[q+1]=Tp[q+2]; Tq[q+2]=-Tp[q]; } else { Tq[q]=Tp[q]; Tq[q+1]=Tp[q+2]; Tq[q+2]=Tp[q+1]; } }
       const sc=seal?[seal.c[0]*k,-seal.c[1]*k]:null, sw=seal?seal.w*k:0, sh=seal?(seal.h||seal.w)*k:0, sl=(pt.key==='cajaC'||pt.key==='madreY')&&seal?(rot?{c:[sc[1],-sc[0]],w:sh,h:sw}:{c:sc,w:sw,h:sh}):null;   // la madre del contramolde tampoco se corta por el logotipo
@@ -5190,11 +5236,14 @@
     yb.material.side=yf.material.side=THREE.DoubleSide;
     const bb=new THREE.Box3().setFromObject(yb).union(new THREE.Box3().setFromObject(yf)), bc=bb.getCenter(new THREE.Vector3()), blk=new THREE.Group(), yIn=new THREE.Group();
     blk.position.copy(bc); yIn.position.copy(bc).negate(); yIn.add(yb,yf); blk.add(yIn); G.add(madre,...cs,blk);
-    const H=P.H, lh=Math.max(13,Math.max(s.L,s.W,s.H)*PM.k*0.085), n=P.cs.length, st=2*Math.PI/n;
+    const H=P.H, lh=Math.max(13,Math.max(s.L,s.W,s.H)*PM.k*0.085);
     // radio exterior de la carcasa por dirección (coordenadas del yeso: ángulo en el plano x-y)
     const rAt=(a0,tol=0.05)=>{ let r=0, z0=1e9, z1=-1e9; P.cs.forEach(c=>{ const T=c.T; for(let i=0;i<T.length;i+=3){ let d=Math.atan2(T[i+1],T[i])-a0; d=Math.atan2(Math.sin(d),Math.cos(d)); if(Math.abs(d)<tol){ r=Math.max(r,Math.hypot(T[i],T[i+1])); z0=Math.min(z0,T[i+2]); z1=Math.max(z1,T[i+2]); } } }); return {r,z0,z1}; };
-    const dark=new THREE.MeshStandardMaterial({color:0x2e2e2e,roughness:0.5,metalness:0.4}), clamps=[];
-    for(let k=0;k<n;k++){ const a=-Math.PI/2+k*st, q=rAt(a,0.06); if(!q.r) continue; [0.3,0.72].forEach(f=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(16,Math.max(6,(q.z1-q.z0)*0.18),26),dark); m.position.set(Math.cos(a)*(q.r+5),q.z0+(q.z1-q.z0)*f,-Math.sin(a)*(q.r+5)); m.rotation.y=a; clamps.push(m); G.add(m); }); }
+    // pernos M4 con mariposa en los agujeros de las pestañas y de la brida (P.cs[].bl: punto y eje en coordenadas del yeso)
+    const dark=new THREE.MeshStandardMaterial({color:0x2e2e2e,roughness:0.5,metalness:0.4}), clamps=[], yA=new THREE.Vector3(0,1,0);
+    const gShank=new THREE.CylinderGeometry(1.9,1.9,22,10), gHead=new THREE.CylinderGeometry(3.6,3.6,2.8,6), gWing=new THREE.BoxGeometry(18,2.4,4);
+    P.cs.forEach(c=>(c.bl||[]).forEach(q=>{ const g=new THREE.Group(), sh=new THREE.Mesh(gShank,dark), hd=new THREE.Mesh(gHead,dark), wg=new THREE.Mesh(gWing,dark);
+      hd.position.y=12.4; wg.position.y=-9; g.add(sh,hd,wg); g.position.set(q.p[0],q.p[2],-q.p[1]); g.quaternion.setFromUnitVectors(yA,new THREE.Vector3(q.ax[0],q.ax[2],-q.ax[1]).normalize()); clamps.push(g); G.add(g); }));
     const R0=rAt(0,0.08).r||bb.max.x, Rmax=Math.max(bb.max.x,-bb.min.x,bb.max.z,-bb.min.z);
     const pourM=new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:0.6,transparent:true,opacity:0.95}), stream=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.8,1,12),pourM);
     stream.position.x=R0-(PM.TH||30)/2-4; G.add(stream);
@@ -5202,11 +5251,11 @@
     const airM=new THREE.MeshStandardMaterial({color:0x39c6ff,emissive:0x0a4a66,transparent:true,opacity:0.85,depthWrite:false}), air=new THREE.Group();
     if(P.airAt){ const ax=P.airAt[0], az=-P.airAt[1], cone=new THREE.Mesh(new THREE.ConeGeometry(6,12,16),airM), stem=new THREE.Mesh(new THREE.CylinderGeometry(2,2,22,10),airM), ch=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,P.Zb,10),airM);
       cone.position.set(ax,-8,az); stem.position.set(ax,-25,az); ch.position.set(ax,P.Zb/2,az); air.add(cone,stem,ch); G.add(air); }
-    const CAP=['1. Las piezas curvas de la carcasa rodean la madre y se aprietan con prensas','2. UNA sola colada de yeso, despacio, entre la carcasa y la madre','3. Se enrasa el fondo con una regla apoyada en el borde','4. Se quitan las prensas y se abre la carcasa',P.airAt?'5. Aire comprimido por el canal de la madre: se despega del yeso':'5. La madre se despega del yeso','6. El molde de yeso sale entero, en un bloque'];
+    const CAP=[P.tiers>1?'1. Las piezas curvas de la carcasa rodean la madre, en dos pisos, y se atornillan con pernos M4':'1. Las piezas curvas de la carcasa rodean la madre y se atornillan con pernos M4','2. UNA sola colada de yeso, despacio, entre la carcasa y la madre','3. Se enrasa el fondo con una regla apoyada en el borde','4. Se quitan los pernos y se abre la carcasa',P.airAt?'5. Aire comprimido por el canal de la madre: se despega del yeso':'5. La madre se despega del yeso','6. El molde de yeso sale entero, en un bloque'];
     let cap=null, capI=-1, capY=H+lh*4.2; const setCap=i=>{ if(i===capI) return; capI=i; if(cap){ G.remove(cap); cap=null; } if(i<0) return; cap=label3(THREE,CAP[i],lh,true); cap.position.set(0,capY,0); G.add(cap); };
     const e=x=>x<=0?0:x>=1?1:x*x*(3-2*x), ph=(a,b2)=>e((U-a)/(b2-a)), v=new THREE.Vector3(); let T0=opt.explode??0, U=1, anim=false;
     const place=()=>{ const inC=anim?1-ph(0,0.1):0, open=Math.max(T0,ph(0.62,0.72)), far=Math.max(inC,open);
-      cs.forEach((m,i)=>{ const a=P.cs[i].mid, d=far*((PM.TH||30)+70); m.position.set(Math.cos(a)*d,0,-Math.sin(a)*d); });
+      cs.forEach((m,i)=>{ const a=P.cs[i].mid, d=far*((PM.TH||30)+70); m.position.set(Math.cos(a)*d,P.cs[i].tier?far*40:0,-Math.sin(a)*d); });
       const cl=anim?ph(0.1,0.15)*(1-ph(0.58,0.62)):(T0<0.5&&U<0.6?1:0); clamps.forEach(m=>{ m.visible=cl>0.02; m.scale.setScalar(Math.max(0.02,cl)); });
       // yeso: sube con el plano de recorte durante la colada
       const lv=bb.min.y+(bb.max.y-bb.min.y+0.5)*ph(0.17,0.52), pouring=U>0.17&&U<0.55; yb.visible=yf.visible=U>0.17;
@@ -5218,7 +5267,7 @@
       blk.position.set(bc.x,bc.y+lift*(H*0.9+30)+flip*(bb.max.y-bb.min.y)*0.2,bc.z); blk.rotation.x=flip*Math.PI;
       setCap(anim?(U<0.16?0:U<0.52?1:U<0.62?2:U<0.72?3:U<0.86?4:5):-1); };
     G.userData={setExplode:t=>{ T0=t; place(); },setProc:u=>{ anim=u>0&&u<1||anim&&u>=1; U=u; place(); },playSelf:true,dur:16000,box:null,
-      plasterMsg:PM.notes.join(' ')+' «▶ Ver proceso»: la carcasa de piezas curvas se cierra con prensas, una sola colada de yeso, se enrasa, se abre la carcasa, la madre se suelta con aire comprimido y el molde sale entero.'};
+      plasterMsg:PM.notes.join(' ')+' «▶ Ver proceso»: la carcasa de piezas curvas se cierra con pernos, una sola colada de yeso, se enrasa, se abre la carcasa, la madre se suelta con aire comprimido y el molde sale entero.'};
     U=1; T0=1; anim=true; place(); anim=false; setCap(-1);   // la caja del visor con el bloque volteado (el final de «Ver proceso»)
     // la maceta terminada (cocida, a tamaño real) a la derecha del molde, con árbol si está marcado (pedido del usuario)
     { const mb=new THREE.Box3().setFromObject(G), big=Math.max(s.L,s.W,s.H), lh=Math.max(13,big*PM.k*0.085), fin=potGroup(THREE,s,b,{tree:!!opt.tree,cut:false}), fb=new THREE.Box3().setFromObject(fin);
@@ -5643,22 +5692,24 @@
   function pskinLeeme(PM,s,nm,dims){ const P=PM.ps||{}, f1=x=>x.toFixed(1).replace('.',','), V=(P.vB||0)+(P.vF||0);
     if(PM.empty) return [`CONTRAMOLDE DE YESO — ${nm} ${dims}`,'',...PM.notes];
     return [`CONTRAMOLDE DE YESO PARA BARBOTINA — ${nm} ${dims}`,`Legado Bonsai · generado el ${new Date().toLocaleDateString('es-EC')}`,'',
-      `Una sola armada y UNA SOLA COLADA. La carcasa (${P.ncs||2} piezas curvas) rodea la madre: la maceta agrandada, boca abajo, impresa con su placa. Se llena de yeso hasta el borde, se enrasa, se abre la carcasa y la madre sale con aire comprimido: queda el molde entero en un bloque, con el hueco de la maceta y el logotipo al fondo.`,
+      `Una sola armada y UNA SOLA COLADA. La carcasa (${P.ncs||2} piezas curvas${P.tiers>1?' por piso, en dos pisos unidos por una brida':''}) rodea la madre: la maceta agrandada, boca abajo, impresa con su placa. Se llena de yeso hasta el borde, se enrasa, se abre la carcasa y la madre sale con aire comprimido: queda el molde entero en un bloque, con el hueco de la maceta y el logotipo al fondo.`,
       `La maceta va agrandada un ${(Math.round((PM.k-1)*1000)/10).toString().replace('.',',')} % (la barbotina encoge ${Math.round((1-1/PM.k)*100)} % al secar y cocer). Pared de yeso de ${PM.TH} mm.`,'',
       'PIEZAS QUE SE IMPRIMEN (una vez; sirven para muchos moldes de yeso)',...PM.parts.map(p=>'  - '+p.name),
       '  La carcasa en PETG (el yeso se calienta a 40–50 °C al fraguar); la madre puede ir en PLA. Relleno: madre con 3 perímetros y CÚBICO ADAPTATIVO al 10 % (no lightning: en una pieza alta sus ramitas sueltas se despegan); carcasa con 2 perímetros y 15 %. El 3MF ya trae esos ajustes.','  En PETG: elige PETG en «Filamento del 3MF» (240 °C y cama a 70 °C); seca el filamento 6–8 h a 65 °C si lleva días abierto; en placa lisa usa pegamento en barra como separador. Si una pieza vino en trozos, júntalos con las colas de milano y pégalos una sola vez.',
       '  Lija suave la madre (sus líneas de capa se copian en el yeso) y séllala con goma laca o barniz: así suelta mejor.','',
       'MATERIALES',`  - Yeso cerámico: ≈ ${f1(V)} L de yeso líquido en una sola colada (≈ ${f1(V*0.9)} kg de yeso con ${f1(V*0.63)} L de agua; 100 de yeso por 63–70 de agua).`,
-      `  - ${P.clips} prensas pequeñas o ganchos de presión (pinzas tipo binder de 25 mm): ${P.ncl} en cada pestaña.`,
+      `  - ${P.bolts} pernos M4 × 20 mm con tuerca mariposa y dos arandelas cada uno: ${P.nbV} en las juntas de la carcasa${P.nbF?` y ${P.nbF} en la brida entre los dos pisos`:''}.`,
+      ...(P.liftKg>=1?[`  - Peso para la carcasa: ≈ ${Math.ceil(P.liftKg*1.5)} kg (bolsitas de arena) o una cincha: el yeso líquido la empuja hacia arriba con ≈ ${Math.round(P.liftKg)} kg.`]:[]),
       '  - Sellador: silicona o plastilina para las juntas de la carcasa y el pie; jabón de moldes; una regla dentada para enrasar; cinta adhesiva.'+(P.air?' Una pistola de aire comprimido (compresor) para sacar la madre.':''),'',
       'ARMAR (unos 5 minutos)','  1. Pasa jabón de moldes (o desmoldante) por la madre, por la placa y por dentro de la carcasa.',
       ...(P.air?['  2. Tapa con un trocito de cinta el agujero del canal de aire en la cara de arriba de la madre (para que no entre yeso).']:[]),
-      `  3. Cierra las piezas de la carcasa sobre la placa: la ranura de abajo de cada una calza en el lomo en V. Junta las pestañas y apriétalas con las prensas (${P.ncl} por pestaña).`,
-      '  4. Sella bien: un cordón de silicona o plastilina por fuera en cada junta y en el pie de la carcasa. Tiene que quedar estanca: el yeso líquido se escapa por cualquier rendija.','',
+      `  3. Cierra las piezas de la carcasa sobre la placa: la ranura de abajo de cada una calza en el lomo en V. Junta las pestañas y atorníllalas con los pernos y las mariposas.${P.tiers>1?' Pon encima el piso de arriba, con los agujeros de las bridas alineados, y atornilla la brida.':''}`,
+      '  4. Sella bien: un cordón de silicona o plastilina por fuera en cada junta y en el pie de la carcasa. Tiene que quedar estanca: el yeso líquido se escapa por cualquier rendija.',
+      ...(P.liftKg>=1?[`  4b. Pon ≈ ${Math.ceil(P.liftKg*1.5)} kg de peso repartido sobre el borde de la carcasa (o átala a la mesa con una cincha): la carcasa se cierra hacia arriba y el yeso líquido la empuja hacia arriba. Retira el peso cuando el yeso espese, antes de enrasar.`]:[]),'',
       'COLADA (una sola)',`  5. Mezcla ≈ ${f1(V)} L de yeso (espolvorea el yeso sobre el agua, espera un minuto y mezcla despacio sin batir aire).`,
       '  6. Vierte DESPACIO por un costado, en un hilo continuo, entre la carcasa y la madre, hasta el borde de la carcasa. Golpea suave la mesa para que suban las burbujas.',
       '  7. Cuando empiece a espesar, enrasa con la regla dentada apoyada en el borde de la carcasa y alisa: esa cara es la base de apoyo del molde.','  8. Espera a que fragüe (40–60 min: se calienta y se pone mate).','',
-      'DESMOLDE','  9. Quita las prensas y abre las piezas de la carcasa hacia los lados: queda el bloque de yeso sobre la madre.',
+      'DESMOLDE',`  9. Quita los pernos y abre las piezas de la carcasa hacia los lados${P.tiers>1?' (primero el piso de arriba)':''}: queda el bloque de yeso sobre la madre.`,
       P.air?'  10. Voltea el conjunto con cuidado (el yeso abajo) o déjalo como está y sopla aire comprimido por el agujero de la placa de la madre: el aire entra entre la madre y el yeso y la madre se despega. Levántala.':'  10. Levanta el bloque de yeso: sale hacia arriba porque la maceta se abre hacia la boca.',
       '  11. Limpia la madre y la carcasa: sirven para el siguiente molde. Deja secar el molde de yeso 7–10 días antes de colar barbotina.','',
       'COLAR LA MACETA',`  Pon el molde con la boca arriba, llena de barbotina, espera unos ${castMin(s)} min para una pared de ${String(s.pCast||6).replace('.',',')} mm, vacía el sobrante y saca la maceta cuando se despegue sola del yeso (al encoger suelta de las paredes).`,'',
