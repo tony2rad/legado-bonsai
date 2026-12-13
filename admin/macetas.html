@@ -267,7 +267,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="btnPlant3mf" type="button">Plantillas para calcar (3MF)</button></div>
           <div class="hint" id="plantOut" style="margin-top:6px"></div>
         </div>
-        <label class="check" style="margin-top:8px"><input type="checkbox" id="panel"><span>Panel decorativo en las paredes</span></label>
+        <label class="check" style="margin-top:8px"><input type="checkbox" id="panel"><span id="panelLbl">Panel decorativo en las paredes</span></label>
         <div class="grid2" id="panelOpts" style="margin-top:8px">
           <label class="f"><span>Forma del panel</span><select id="panelStyle"><option value="ventana">Ventana · esquinas entrantes</option><option value="recto">Rectángulo</option><option value="redondo">Esquinas redondeadas</option><option value="corte">Esquinas cortadas</option><option value="mokko">Mokko · esquinas en arco</option><option value="ovalo">Óvalo · medallón</option><option value="doble">Doble marco</option><option value="marco">Marco en relieve · rectángulo</option><option value="marcoredondo">Marco en relieve · esquinas redondeadas</option><option value="ojiva">Arco ojival · pétalo</option></select></label>
           <label class="f"><span>Técnica</span><select id="panelMode"><option value="relieve">En relieve · placa aplicada</option><option value="rehundido">Rehundido · vaciado</option><option value="inciso">Inciso · solo línea</option></select></label>
@@ -589,7 +589,7 @@
     // Nueve modelos de una lámina de referencia del usuario (Kaze Hex, Rokaku, Enshu, Seiho, Mizuki, Takigawa y tres sin nombre)
     {id:'kazehex',    name:'Hexagonal Kaze',               style:'Kengai · Han-kengai (hexagonal honda con paneles)', note:'Hexagonal de caras rectas, borde en banda, un panel con marco en relieve en cada cara y un faldón recortado con escalón en el centro de cada cara (las patas quedan en las esquinas). Gres claro sin esmalte (réplica de «Kaze Hex» de una lámina de referencia).', type:'hex', L:16, W:16, H:10, t:0.8, flare:0, flareC:0, feet:1.4, lip:0.2, paper:'A3', rim:'banda', body:'liso', corner:'recta', panel:true, panelStyle:'marco', panelMode:'relieve', allFeet:true, finish:'gres'},
     {id:'rokaku',     name:'Octogonal geométrica',         style:'Moyogi · Han-kengai (octogonal ancha con paneles)', note:'Octogonal ancha y baja de borde en banda (en la referencia la parte baja es más ancha que la boca), con un panel rehundido en cada cara y un faldón de recorte recto en cada cara. Terracota (réplica de «Rokaku» de una lámina de referencia).', type:'oct', L:22, W:22, H:7, t:0.8, flare:0.6, flareC:0.6, feet:1.0, lip:0.3, paper:'A3', rim:'banda', body:'liso', corner:'recta', panel:true, panelStyle:'recto', panelMode:'rehundido', allFeet:true, finish:'shudei'},
-    {id:'enshu',      name:'Redonda baja con panza',       style:'Moyogi · Bunjin (redonda baja, enshu)',        note:'Cuenco redondo y bajo de pared abombada, labio redondeado hacia afuera y patas de nube pequeñas. En la referencia lleva una banda de medallones: en macetas redondas el panel no se dibuja (réplica de «Enshu» de una lámina de referencia).', type:'round', L:22, W:22, H:7, t:0.7, flare:2.0, flareC:1.8, feet:0.9, lip:0.6, paper:'A3', rim:'sotoen', body:'panza', corner:'recta', finish:'shudei'},
+    {id:'enshu',      name:'Redonda baja con panza',       style:'Moyogi · Bunjin (redonda baja, enshu)',        note:'Cuenco redondo y bajo de pared abombada, labio redondeado hacia afuera, patas de nube pequeñas y una banda de 8 medallones con marco en relieve alrededor de la panza (réplica de «Enshu» de una lámina de referencia).', type:'round', L:22, W:22, H:7, t:0.7, flare:2.0, flareC:1.8, feet:0.9, lip:0.6, paper:'A3', rim:'sotoen', body:'panza', corner:'recta', finish:'shudei', panel:true, panelStyle:'marcoredondo', panelMode:'relieve', panelW:55, panelH:60},
     {id:'seiho',      name:'Bandeja rectangular con panel', style:'Yose-ue · Moyogi (bandeja rectangular)',      note:'Rectangular de paredes rectas, borde en banda, un panel largo con marco en relieve de esquinas redondeadas en cada pared y patas de greca. Barro oscuro sin esmalte (réplica de «Seiho» de una lámina de referencia).', type:'rect', L:28, W:19, H:10, t:0.8, flare:0.3, flareC:0.3, feet:1.9, lip:0.2, paper:'A3', rim:'banda', body:'liso', corner:'recta', panel:true, panelStyle:'marcoredondo', panelMode:'relieve', panelW:82, panelH:45, finish:'zisha'},
     {id:'mizuki',     name:'Hexagonal orgánica',           style:'Moyogi · árboles de flor (hexagonal con panza)', note:'Hexagonal de caras abombadas, labio vuelto, un arco ojival en relieve en cada cara y un faldón recortado en arco en cada cara. Gres claro (réplica de «Mizuki» de una lámina de referencia).', type:'hex', L:18, W:18, H:11, t:0.7, flare:1.0, flareC:1.0, feet:0.9, lip:0.6, paper:'A3', rim:'sotoen', body:'panza', corner:'recta', panel:true, panelStyle:'ojiva', panelMode:'relieve', panelW:55, panelH:50, allFeet:true, finish:'gres'},
     {id:'takigawa',   name:'Hexagonal alta con paneles',   style:'Kengai (cascada, hexagonal alta)',             note:'Hexagonal alta que se abre hacia la boca, labio vuelto, un panel con marco en relieve en cada cara y un faldón recortado con escalón en el centro de cada cara. Terracota (réplica de «Takigawa» de una lámina de referencia).', type:'hex', L:13, W:13, H:17, t:0.8, flare:1.6, flareC:1.6, feet:1.4, lip:0.6, paper:'A3', rim:'sotoen', body:'liso', corner:'recta', panel:true, panelStyle:'marco', panelMode:'relieve', panelH:62, allFeet:true, finish:'shudei'},
@@ -714,13 +714,14 @@
   const autoTxt=s=>[s.moldParts===4?'4 cuartos':'2 mitades',s.splitN&&s.splitN.base>1?'base en 2 trozos':'',s.splitN&&s.splitN.feet>1?'placa en 2 trozos':''].filter(Boolean).join(', ');
   function readState(){
     const mat=$('matCement').checked?'cement':'clay';
-    const s={mat,type:$('type').value,L:+$('L').value*10,W:+$('W').value*10,H:+$('H').value*10,t:+$('t').value*10,shrink:mat==='clay'?+$('shrink').value:0,flare:+$('flare').value*10,feet:+$('feet').value*10,base:+$('base').value*10,m:+$('board').value*10,paper:$('paper').value,finish:$('finish').value,rim:$('rim').value==='banda'?'sotoen':$('rim').value, rimBand:$('rim').value==='banda',body:$('body').value,corner:$('type').value==='rect'?$('corner').value:'recta',lip:+$('lip').value*10,joint:$('joint').value,rimMode:$('rimMode').value,nest:$('nest').checked,foot:$('foot').value,panel:$('panel').checked&&$('type').value!=='oval'&&$('type').value!=='round'};
+    const s={mat,type:$('type').value,L:+$('L').value*10,W:+$('W').value*10,H:+$('H').value*10,t:+$('t').value*10,shrink:mat==='clay'?+$('shrink').value:0,flare:+$('flare').value*10,feet:+$('feet').value*10,base:+$('base').value*10,m:+$('board').value*10,paper:$('paper').value,finish:$('finish').value,rim:$('rim').value==='banda'?'sotoen':$('rim').value, rimBand:$('rim').value==='banda',body:$('body').value,corner:$('type').value==='rect'?$('corner').value:'recta',lip:+$('lip').value*10,joint:$('joint').value,rimMode:$('rimMode').value,nest:$('nest').checked,foot:$('foot').value,panel:$('panel').checked};
     if(s.type==='round'||s.type==='hex'||s.type==='oct') s.W=s.L;
     if(s.type==='oval') s.flare=0;
     s.moldSys=$('moldSys').value; s.moldAuto=$('moldParts').value==='auto'&&s.moldSys!=='cascara'; s.moldParts=+$('moldParts').value||2; s.moldCore=$('moldCore').value; s.moldJoin=$('moldJoin').value; s.moldBolt=s.moldJoin==='pin'?0:+s.moldJoin; s.moldPlate=$('moldPlate').value; s.moldBase=$('moldBase').value; s.moldClick=$('moldClick').checked; s.sealPart=$('sealPart')?$('sealPart').checked:true; s.moldClip=$('moldClip')?$('moldClip').checked:true; s.sealCenter=s.moldPlate==='calada'; s.obj=$('pObj').value; s.tN=+$('tSides').value||6; s.tW=Math.max(80,(+$('tW').value||22)*10); s.tH=Math.max(30,(+$('tH').value||7)*10); s.tTop=Math.max(6,(+$('tTop').value||1.2)*10); s.tApron=Math.max(10,(+$('tApron').value||2.4)*10); s.tApT=Math.max(3,(+$('tApT').value||0.6)*10); s.tLeg=Math.max(8,(+$('tLeg').value||1.6)*10); s.tFret=$('tFret').value; s.tFoot=$('tFoot').value; s.seal=$('sealKind').value; s.sealMode=$('sealMode').value; s.moldWall=Math.min(10,Math.max(3,(+$('moldWall').value||0.4)*10)); s.printer=$('printer').value; { const PR={a2l:[330,320,325,'Bambu Lab A2L'],a1:[256,256,256,'Bambu Lab A1 / P1S / X1C'],mini:[180,180,180,'Bambu Lab A1 mini']}, m=Math.max(100,(+$('bedXY').value||22)*10), p=PR[s.printer]||[m,m,m,'tu impresora']; s.bedX=p[0]; s.bedY=p[1]; s.bedZ=p[2]; s.bedName=p[3]; s.bed=Math.min(p[0],p[1]); }
-    s.lobes=(s.type==='oval'||s.type==='round')?parseInt($('lobes').value)||0:0; s.lobeTip=s.lobes>0&&/p$/.test($('lobes').value); LOBE_TIP=s.lobeTip; LOBE_D=s.lobeTip?0.085:0.055;
+    s.lobes=(s.type==='oval'||s.type==='round')?parseInt($('lobes').value)||0:0; s.lobeTip=s.lobes>0&&/p$/.test($('lobes').value); LOBE_TIP=s.lobeTip; LOBE_D=s.lobeTip?0.085:0.055; if(s.panel&&(s.type==='oval'||s.type==='round')&&s.lobes) s.panel=false;   // medallones: solo en paredes lisas, sin lóbulos
     const clamp01=(v,lo,hi,d)=>{ v=+v; return (v>=lo&&v<=hi?v:d)/100; };
     PAN={st:$('panelStyle').value,mode:$('panelMode').value,pw:clamp01($('panelW').value,30,90,60),ph:clamp01($('panelH').value,30,85,58),where:$('panelWhere').value};
+    if((s.type==='round'||s.type==='oval')&&MEDAL_NO.includes(PAN.st)) PAN.st='marcoredondo';
     if(mat==='clay'&&s.type==='round') s.flare=0;
     s.c=Math.min(25,Math.max(8,Math.min(s.L,s.W)*0.12)); // corner size
     if(s.corner==='mokko') s.c=Math.min(40,Math.max(12,Math.min(s.L,s.W)*0.18));
@@ -751,7 +752,7 @@
       if(s.rim==='uchien'){ s.plasterNotes.push('Sin labio interno: por drenaje el interior lo forma la barbotina, no el molde.'); s.rim='kittate'; }
       s.pCast=Math.max(3,Math.min(12,+$('pCast').value||6));
       s.studs=$('pDeco').value; if(s.studs==='panel'){ s.panel=true; s.studs='none'; }
-      if(s.panel&&!(s.type==='rect'||SHP(s))){ s.plasterNotes.push('Panel decorativo: en yeso solo en macetas rectangulares o poligonales (paredes planas).'); s.panel=false; }
+      if(s.panel&&!(s.type==='rect'||SHP(s))){ s.plasterNotes.push(medalOK(s)?'Medallones: en yeso no salen del molde (quedarían trabados al abrirlo); la maceta sale lisa y se pegan en cuero, cortados de una placa fina de 0,3 cm.':'Panel decorativo: en yeso solo en macetas rectangulares o poligonales (paredes planas).'); s.panel=false; }
       if(s.panel&&s.pskinMode){ if(PAN.mode==='inciso') s.plasterNotes.push('Panel inciso: la madre no lo lleva (es solo una línea); márcalo a mano en la maceta en cuero.'); }
       else if(s.panel){ if(PAN.where==='todas') s.plasterNotes.push('Panel solo en las paredes largas: en las cortas quedaría enganchado al abrir las mitades.'); if(PAN.mode!=='relieve') s.plasterNotes.push('Panel en relieve: rehundido o inciso no salen del molde; si los quieres, tállalos en la maceta en cuero.'); PAN.where='largas'; PAN.mode='relieve'; }
       if(s.studs==='rivets'&&s.body!=='cinturon'&&!s.pskinMode) s.plasterNotes.push('Remaches: sin cinturón van como una fila de tachones a media altura.');   // el contramolde los quita (abajo)
@@ -800,6 +801,55 @@
   const PANEL_NAME={ventana:'ventana de esquinas entrantes',recto:'rectángulo',redondo:'esquinas redondeadas',corte:'esquinas cortadas',mokko:'mokko (esquinas en arco)',ovalo:'óvalo o medallón',doble:'doble marco',marco:'marco rectangular',marcoredondo:'marco de esquinas redondeadas',ojiva:'arco ojival (pétalo)'};
   // paneles de dos contornos (el de adentro es un hueco): el centro queda al ras de la pared y solo el aro sale o se hunde
   const panelFramed=()=>['doble','marco','marcoredondo'].includes(PAN.st);
+  // MEDALLONES (macetas redondas y ovaladas sin lóbulos; réplica de la banda de «Enshu»): cada medallón se arma plano, igual que
+  // el panel de una cara, y después se ENVUELVE sobre la pared: el punto que está a u mm a lo largo y r mm del centro va al
+  // contorno de la boca en la longitud de arco s0 − u, desplazado r − half por su normal (en una redonda, a la misma distancia del
+  // eje que en la cara plana). Así sigue la curva de la pared (plano, un medallón de 4,7 cm sobre Ø 22 quedaría 2,5 mm despegado
+  // en sus extremos) y conserva su relieve, sus biseles y el mismo alto que el panel de una cara. Uno cada ~17 cm de contorno,
+  // siempre en número par (8 en la Enshu de Ø 22), el primero de frente (+z).
+  // tamaño mínimo: con marco, 21 mm de alto y de ancho (más chico, el bisel del marco se monta sobre sí mismo); si no, 10 mm
+  const medalOK=s=>!!s.panel&&(s.type==='round'||s.type==='oval')&&!s.lobes&&!s.luna&&medalFits(s);
+  function medalFits(s){ const hb=s.H-s.feet, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ph=(hb-lh0)*PAN.ph, E=medalEll(s.L/2,s.W/2), n=Math.max(4,Math.min(12,2*Math.round(E.per/172))), w=E.per/n*PAN.pw; return Math.min(w,ph)>=(panelFramed()?21:10); }
+  const MEDAL_NO=['marco','doble','ojiva'];   // en paredes curvas: esquinas vivas, doble marco y punta dejan el bisel cruzado al curvarlos
+  const MEDAL_ELL=new Map();
+  function medalEll(A,B){ const key=A.toFixed(3)+','+B.toFixed(3); if(MEDAL_ELL.has(key)) return MEDAL_ELL.get(key);
+    const K=2048, cum=new Float64Array(K+1); let px=A, pz=0; for(let i=1;i<=K;i++){ const a=2*Math.PI*i/K, x=A*Math.cos(a), z=B*Math.sin(a); cum[i]=cum[i-1]+Math.hypot(x-px,z-pz); px=x; pz=z; }
+    const per=cum[K];
+    const at=sa=>{ const q=((sa%per)+per)%per; let lo=0, hi=K; while(hi-lo>1){ const m=(lo+hi)>>1; if(cum[m]<=q) lo=m; else hi=m; } return 2*Math.PI*(lo+(q-cum[lo])/((cum[hi]-cum[lo])||1))/K; };
+    const pt=a=>{ const x=A*Math.cos(a), z=B*Math.sin(a), nx=Math.cos(a)/A, nz=Math.sin(a)/B, l=Math.hypot(nx,nz); return [x,z,nx/l,nz/l]; };
+    const sOf=a=>{ a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI); const f=a/(2*Math.PI)*K, i=Math.min(K-1,Math.floor(f)); return cum[i]+(cum[i+1]-cum[i])*(f-i); };
+    const foot=(x,z)=>{ let a=Math.atan2(z*A,x*B); for(let k=0;k<5;k++){ const c=Math.cos(a), sn=Math.sin(a), ex=A*c, ez=B*sn, dx=-A*sn, dz=B*c, f=(x-ex)*dx+(z-ez)*dz, df=-(dx*dx+dz*dz)-(x-ex)*ex-(z-ez)*ez; if(Math.abs(df)<1e-9) break; a-=f/df; } return a; };
+    const E={A,B,per,at,pt,sOf,foot}; MEDAL_ELL.set(key,E); return E; }
+  // caras de los medallones, con el mismo formato que las de las paredes planas: [paso, nx, nz, half, W]
+  function medalFaces(s){ const E=medalEll(s.L/2,s.W/2), n=Math.max(4,Math.min(12,2*Math.round(E.per/172))), pitch=E.per/n, s0=E.sOf(Math.PI/2), out=[];
+    for(let k=0;k<n;k++){ const sc=s0+k*pitch, [x,z,nx,nz]=E.pt(E.at(sc)), half=x*nx+z*nz; out.push([pitch,nx,nz,half,{E,sc,half,nx,nz}]); }
+    return out; }
+  // triángulos de más de Lm mm partidos por el punto medio de su lado mayor (sin uniones en T: un lado solo se parte por su
+  // punto medio y todo lado mayor que Lm termina partido, igual desde los dos triángulos que lo comparten). Sin esto, la cara del
+  // medallón (triángulos largos y finos del triangulador) quedaba casi horizontal al curvarla: 14 mm² de voladizo por medallón.
+  // contorno sin los puntos intermedios de los tramos rectos: con puntos alineados el triangulador deja triángulos de área cero en
+  // abanico y, al partirlos, la malla del medallón quedaba con lados usados 4 veces
+  function medalLine(P){ const Q=P.slice(); for(let g=0;g<4;g++){ let ch=false; for(let i=0;i<Q.length&&Q.length>3;i++){ const a=Q[(i-1+Q.length)%Q.length], b=Q[i], c=Q[(i+1)%Q.length], ux=b[0]-a[0], uy=b[1]-a[1], vx=c[0]-b[0], vy=c[1]-b[1], l=Math.hypot(ux,uy)*Math.hypot(vx,vy);
+      if(l<1e-12||(Math.abs(ux*vy-uy*vx)<1e-6*l&&ux*vx+uy*vy>0)){ Q.splice(i,1); i--; ch=true; } } if(!ch) break; } return Q; }
+  // Triángulos del medallón partidos por su lado mayor hasta Lm mm (con el punto medio compartido: sin uniones en T). El triangulador
+  // deja triángulos largos y finos que, al curvar el medallón, quedaban casi horizontales (14 mm² de voladizo por medallón) y lados
+  // rectos largos que, curvados, quedaban como cuerdas hundidas en la pared. Devuelve null si el resultado no queda cerrado (con
+  // los vértices soldados a 0,02 mm, como stlOrient): bisel que se monta sobre sí mismo en marcos chicos o esquinas entrantes.
+  function medalRefine(P,Lm){ const id=new Map(), V=[], mid=new Map(), L2=Lm*Lm;
+    const vid=(o)=>{ const k=Math.round(P[o]*1e3)+','+Math.round(P[o+1]*1e3)+','+Math.round(P[o+2]*1e3); let n=id.get(k); if(n===undefined){ n=V.length; id.set(k,n); V.push([P[o],P[o+1],P[o+2]]); } return n; };
+    const md=(a,b)=>{ const k=a<b?a+'_'+b:b+'_'+a; let n=mid.get(k); if(n===undefined){ const A=V[a], B=V[b]; n=V.length; V.push([(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2]); mid.set(k,n); } return n; };
+    const d2=(a,b)=>{ const A=V[a], B=V[b]; return (A[0]-B[0])**2+(A[1]-B[1])**2+(A[2]-B[2])**2; };
+    const st=[], out=[]; for(let o=0;o<P.length;o+=9) st.push([vid(o),vid(o+3),vid(o+6)]);
+    let it=0; while(st.length){ if(++it>500000) return null; const t=st.pop(), e=[d2(t[0],t[1]),d2(t[1],t[2]),d2(t[2],t[0])], k=e[0]>=e[1]&&e[0]>=e[2]?0:e[1]>=e[2]?1:2;
+      if(e[k]<=L2){ t.forEach(n=>out.push(V[n][0],V[n][1],V[n][2])); continue; }
+      const a=t[k], b=t[(k+1)%3], c=t[(k+2)%3], m=md(a,b); st.push([a,m,c],[m,b,c]); }
+    const wid=new Map(), E=new Map(), wv=o=>{ const k=Math.round(out[o]*50)+','+Math.round(out[o+1]*50)+','+Math.round(out[o+2]*50); let n=wid.get(k); if(n===undefined){ n=wid.size; wid.set(k,n); } return n; };
+    for(let o=0;o<out.length;o+=9){ const f=[wv(o),wv(o+3),wv(o+6)]; if(f[0]===f[1]||f[1]===f[2]||f[0]===f[2]) continue; for(let q=0;q<3;q++){ const a=f[q], b=f[(q+1)%3], k=a<b?a+'_'+b:b+'_'+a; E.set(k,(E.get(k)||0)+1); } }
+    for(const v of E.values()) if(v!==2) return null;
+    return out; }
+  // del plano de la cara a la pared curva (planta x, z) y de vuelta
+  function medalWrap(W,x,z){ const u=x*W.nz-z*W.nx, r=x*W.nx+z*W.nz, [ex,ez,nx,nz]=W.E.pt(W.E.at(W.sc-u)), d=r-W.half; return [ex+nx*d,ez+nz*d]; }
+  function medalUnwrap(W,x,z){ const a=W.E.foot(x,z), [ex,ez,nx,nz]=W.E.pt(a), d=(x-ex)*nx+(z-ez)*nz, P=W.E.per; let u=W.sc-W.E.sOf(a); u=((u%P)+P*1.5)%P-P/2; const r=W.half+d; return [W.nx*r+W.nz*u,W.nz*r-W.nx*u]; }
   const PANEL_MODE={relieve:'en relieve (placa fina aplicada)',rehundido:'rehundido (vaciado 2 mm)',inciso:'inciso (solo línea)'};
   function panelSubpaths(cx,cy,w,h){
     const x=cx-w/2, y=cy-h/2, m=Math.min(w,h), st=PAN.st;
@@ -1120,6 +1170,7 @@
     else g+=`<rect x="${len-30}" y="0" width="30" height="${h}" fill="url(#hl)"/>`;
     for(let x=0;x<=len;x+=10){ const big=x%50===0; g+=`<line x1="${x}" y1="0" x2="${x}" y2="${big?3:1.6}" stroke="#000" stroke-width=".25"/>`; if(big&&x>0) g+=txt(x,5.6,cm(x),{a:'middle',s:2.2,c:'#333'}); }
     (o.creases||[]).forEach(x=>{ if(x>1) g+=`<line x1="${r1(x)}" y1="0" x2="${r1(x)}" y2="${h}" ${SEAM}/>`; });
+    if(o.medals){ const M=o.medals; for(let k=0;k<M.n;k++) g+=`<path d="${winPath(M.per*(k+0.5)/M.n,(h-t)/2,M.w,M.h)}" ${REF}/>`; if(h>30) g+=txt(M.per*0.5/M.n,(h-t)/2+M.h/2+3,`${M.n} medallones: ${panelNote()}`,{a:'start',s:2,c:'#333'}); }
     g+=`<rect x="0" y="0" width="${len}" height="${h}" ${CUT}/>`;
     g+=label(o.name||'Pared ×1 (tira continua)',o.dims||`${cm(len)} × ${cm(h)} cm · perímetro ${cm(perim)} cm + 1,5 cm de empalme en bisel`,Math.max(t,4)+3,10.5);
     if(h>22) g+=txt(len/2,h-3,o.note||'marcas superiores cada 1 cm · el extremo gris se bisela y monta sobre el otro',{a:'middle',s:2.2,c:'#333'});
@@ -1177,7 +1228,9 @@
       const a=(b.L-b.t)/2, cc=(b.W-b.t)/2;
       const per=s.type==='round'?Math.PI*(b.L-b.t):ellipsePerim(a,cc);
       const lp=s.lobes?lobePerim(a,cc,s.lobes):null;
-      p.push(strip((lp?lp.per:per)+15,b.wall,b.t,lp?lp.per:per,lp?{creases:lp.cre,note:`líneas de trazos = ${s.lobes} pliegues entrantes: marcar por dentro con una regla y hundir 2 a 3 mm`}:{}));
+      const md=medalOK(s)?(()=>{ const n=medalFaces(s).length, wh=(b.wall-b.t)*PAN.ph; return {n,per,w:per/n*PAN.pw,h:wh}; })():null;
+      p.push(strip((lp?lp.per:per)+15,b.wall,b.t,lp?lp.per:per,lp?{creases:lp.cre,note:`líneas de trazos = ${s.lobes} pliegues entrantes: marcar por dentro con una regla y hundir 2 a 3 mm`}:md?{medals:md}:{}));
+      if(md&&PAN.mode==='relieve') p.push(windowPiece('Medallón',md.n,md.w,md.h));
       if(s.rim!=='kittate'&&s.rimMode!=='marco') p.push(coilPiece(s,b,per+20));
       if(b.feet>0){ const pb=ellipsePerim(b.L/2,b.W/2), na=arcN(pb); p.push(isFaldon(s)?faldonPiece(s,b):s.foot==='arcos'?cloudFoot(s,b,na,0,{arc:pb/na-5,bend:'siguiendo el borde del fondo: juntas forman el aro, con un arco entre cada dos'}):s.foot!=='bloque'?cloudFoot(s,b,s.type==='round'?3:4,0):feetPiece(b,footSize(b.L,b.W),s.type==='round'?3:4)); }
     }
@@ -1516,6 +1569,8 @@
       g+=`<path d="M${cx-rx} 0 L${cx-rx+fl} ${bodyH} A${rx-fl} ${ry} 0 0 0 ${cx+rx-fl} ${bodyH} L${cx+rx} 0 Z" fill="url(#${id}a)"/>`;
       if(s.rim==='sotoen'){ const lh=lipH(s); g+=`<path d="M${cx-rx} 0 L${cx-rx} ${lh} A${rx} ${ry*0.9} 0 0 0 ${cx+rx} ${lh} L${cx+rx} 0 Z" fill="${F.dark}"/>`; }
       if(s.body==='cinturon'){ const yc=bodyH*(s.belt||0.5); g+=`<path d="M${cx-rx+fl*0.5} ${yc-2} A${rx-fl*0.5} ${ry*0.9} 0 0 0 ${cx+rx-fl*0.5} ${yc-2} L${cx+rx-fl*0.5} ${yc+2} A${rx-fl*0.5} ${ry*0.9} 0 0 1 ${cx-rx+fl*0.5} ${yc+2} Z" fill="${F.dark}" opacity=".7"/>`; }
+      if(medalOK(s)){ const n=medalFaces(s).length, pw=Math.PI*(2*rx-fl)/n*PAN.pw, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ym=lh0+(bodyH-lh0)/2, mh=(bodyH-lh0)*PAN.ph, rr=rx-fl*0.5;
+        for(let k3=0;k3<n;k3++){ const th=2*Math.PI*k3/n, c=Math.cos(th); if(c<0.2) continue; g+=`<path transform="translate(${r1(cx+rr*Math.sin(th))} ${r1(ym+ry*0.9*c)}) scale(${c.toFixed(3)} 1)" d="${winPath(0,0,pw,mh)}" fill-rule="evenodd" fill="${F.dark}" fill-opacity="${PAN.mode==='inciso'?0:PAN.mode==='rehundido'?.4:.25}" stroke="${F.rim}" stroke-width=".5"/>`; } }
       if(s.lobes){ for(let k3=0;k3<s.lobes;k3++){ const th=2*Math.PI*k3/s.lobes; if(Math.sin(th)>0.05) g+=`<line x1="${r1(cx+rx*Math.cos(th))}" y1="${r1(ry*Math.sin(th))}" x2="${r1(cx+(rx-fl)*Math.cos(th))}" y2="${r1(bodyH+ry*Math.sin(th)*0.9)}" stroke="${F.rim}" stroke-width=".7" opacity=".8"/>`; } }
       g+=`<ellipse cx="${cx}" cy="0" rx="${rx}" ry="${ry}" fill="${F.rim}"/>`;
       g+=`<ellipse cx="${cx}" cy="${-ry*0.08}" rx="${rx-s.t-(xm-L/2)}" ry="${ry*0.85}" fill="#6B5541"/>`;
@@ -1944,21 +1999,31 @@
         PP.pins.forEach((p,j)=>{ const T=pinTris(p.c,ft-p.hf+PIN.gap,ft+PIN.hp-PIN.gap,rib*p.d/4,p.d), gg=new THREE.BufferGeometry(); gg.setAttribute('position',new THREE.Float32BufferAttribute(T,3)); gg.computeVertexNormals(); const m=new THREE.Mesh(gg,pm); m.userData.foot=true; m.userData.pin=true; m.userData.fid='e'+j; G.add(m); }); }
     }
     // paneles decorativos: el mismo contorno de la plantilla (panelSubpaths), extruido sobre cada pared o lado
-    if(s.panel&&(s.type==='rect'||SHP(s))&&!(opt.stl&&PAN.mode!=='relieve')){
+    if(s.panel&&(s.type==='rect'||SHP(s)||medalOK(s))&&!(opt.stl&&PAN.mode!=='relieve')){
       const hb=H-ft, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ph=(hb-lh0)*PAN.ph, yc=ft+(hb-lh0)/2, tilt=Math.atan2(s.flare,hb), N2=SHP(s);
       // con panza, el relieve impreso se apoya donde la pared está más adentro (sus bordes de arriba y abajo): a 0,8 de la panza el
       // canto de abajo quedaba 0,3 mm por fuera de la pared y dejaba un alero (80 mm² en el arco ojival de «Mizuki»)
       const bulge=s.body==='panza'?Math.min(6,Math.max(2,s.t*0.5))*(s.printable&&PAN.mode==='relieve'?Math.min(0.8,Math.cos(Math.PI*PAN.ph/2)-0.03):0.8):0, faces=[];
-      if(N2){ const a0=Math.PI/2+Math.PI/N2, side=2*(s.L/2-s.flare*0.5)*Math.tan(Math.PI/N2); for(let k=0;k<N2;k++){ const am=a0+(k+0.5)*2*Math.PI/N2; faces.push([side,Math.cos(am),Math.sin(am),s.L/2]); } }
+      if(medalOK(s)) faces.push(...medalFaces(s));
+      else if(N2){ const a0=Math.PI/2+Math.PI/N2, side=2*(s.L/2-s.flare*0.5)*Math.tan(Math.PI/N2); for(let k=0;k<N2;k++){ const am=a0+(k+0.5)*2*Math.PI/N2; faces.push([side,Math.cos(am),Math.sin(am),s.L/2]); } }
       else { faces.push([s.L,0,1,s.W/2],[s.L,0,-1,s.W/2]); if(PAN.where==='todas') faces.push([s.W,1,0,s.L/2],[s.W,-1,0,s.L/2]); }
       const relief=PAN.mode==='relieve', pmat=relief?mat:new THREE.MeshStandardMaterial({color:F.rim,roughness:0.95,side:THREE.DoubleSide}), lmat=new THREE.LineBasicMaterial({color:F.rim});
-      faces.forEach(([fw,nx,nz,half])=>{
-        const w=fw*PAN.pw, subs=panelSubpaths(0,0,w,ph).map(d=>samplePath(d,72).map(([x,y])=>[x,-y])), off=half-s.flare*(hb+lh0)/(2*hb)+bulge;
+      faces.forEach(([fw,nx,nz,half,W])=>{
+        const w=fw*PAN.pw, subs0=panelSubpaths(0,0,w,ph).map(d=>samplePath(d,W?96:72).map(([x,y])=>[x,-y])), subs=W&&PAN.mode!=='inciso'?subs0.map(medalLine):subs0, off=half-s.flare*(hb+lh0)/(2*hb)+bulge;
         const grp=new THREE.Group();
         if(PAN.mode==='inciso'){ subs.forEach(P=>{ const gl=new THREE.BufferGeometry().setFromPoints(P.concat([P[0]]).map(([x,y])=>new THREE.Vector3(x,y,0.5))); grp.add(new THREE.Line(gl,lmat)); }); }
-        else { const sh=new THREE.Shape(); subs[0].forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y)); if(subs[1]){ const ho=new THREE.Path(); subs[1].forEach(([x,y],i)=>i?ho.lineTo(x,y):ho.moveTo(x,y)); sh.holes.push(ho); }
-          const bev=relief&&s.printable, bs0=Math.max(3,1.9/Math.tan(Math.max(0.2,40*Math.PI/180-Math.abs(tilt)))), bs=PAN.st==='marco'||PAN.st==='marcoredondo'?Math.min(bs0,Math.max(1.95,Math.max(6.4,Math.min(w,ph)*0.1)/2-0.3)):bs0, m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,bev?{depth:0.5,bevelEnabled:true,bevelThickness:1.9,bevelSize:bs,bevelOffset:-bs,bevelSegments:1}:{depth:relief?2.4:0.7,bevelEnabled:false}),pmat); m.position.z=relief?-0.5:-0.2; grp.add(m); }   // en bisel (versión para imprimir): cantos a 55°, sin voladizo
-        grp.position.set(nx*off,yc,nz*off); grp.rotation.y=Math.atan2(nx,nz); grp.rotateX(tilt); G.add(grp);
+        else { const shOf=S=>{ const sh=new THREE.Shape(); S[0].forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y)); if(S[1]){ const ho=new THREE.Path(); S[1].forEach(([x,y],i)=>i?ho.lineTo(x,y):ho.moveTo(x,y)); sh.holes.push(ho); } return sh; }, sh=shOf(subs);
+          const bev=relief&&s.printable, bs0=Math.max(3,1.9/Math.tan(Math.max(0.2,40*Math.PI/180-Math.abs(tilt)))), bs=PAN.st==='marco'||PAN.st==='marcoredondo'?Math.min(bs0,Math.max(1.95,Math.max(6.4,Math.min(w,ph)*0.1)/2-0.3)):bs0, m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,bev?{depth:0.5,bevelEnabled:true,bevelThickness:1.9,bevelSize:bs,bevelOffset:-bs,bevelSegments:1}:{depth:relief?2.4:0.7,bevelEnabled:false}),pmat); m.position.z=relief?-0.5:-0.2; grp.add(m);
+          if(W) m.userData.alt=()=>new THREE.ExtrudeGeometry(shOf(subs0),m.geometry.parameters.options); }   // medallón: respaldo con el contorno denso   // en bisel (versión para imprimir): cantos a 55°, sin voladizo
+        grp.position.set(nx*off,yc,nz*off); grp.rotation.y=Math.atan2(nx,nz); grp.rotateX(tilt);
+        if(!W){ G.add(grp); return; }
+        // medallón: se envuelve sobre la pared (cada vértice en su sitio de la curva; la malla sigue cerrada)
+        grp.updateMatrixWorld(true); grp.children.slice().forEach(ch=>{ let g2=ch.geometry.index?ch.geometry.toNonIndexed():ch.geometry.clone();
+          if(!ch.isLine){ let A=medalRefine(g2.attributes.position.array,3); if(!A){ const ga=ch.userData.alt(), gn=ga.toNonIndexed(); A=gn.attributes.position.array; ga.dispose(); }   // si no queda cerrado: contorno denso, sin partir
+            g2.dispose(); g2=new THREE.BufferGeometry(); g2.setAttribute('position',new THREE.Float32BufferAttribute(A,3)); }
+          g2.applyMatrix4(ch.matrixWorld); const P=g2.attributes.position;
+          for(let i=0;i<P.count;i++){ const q=medalWrap(W,P.getX(i),P.getZ(i)); P.setX(i,q[0]); P.setZ(i,q[1]); }
+          g2.computeVertexNormals(); G.add(ch.isLine?new THREE.Line(g2,ch.material):new THREE.Mesh(g2,ch.material)); ch.geometry.dispose(); });
       });
     }
     // tachones y remaches (molde de yeso de dos mitades): medias esferas sobre las paredes largas
@@ -3350,7 +3415,7 @@
           let am=Math.atan2(nz,nx); const pn=pans.find(q=>{ let a=am; while(a<q.a0) a+=2*Math.PI; return a<=q.a1; }); if(!pn){ g.dispose(); return; }
           const Pp=g.attributes.position.array; for(let i=0;i<Pp.length;i++) pn.A.T.push(Pp[i]); g.dispose(); nP++; });
         if(nP) notes.push(`Paneles rehundidos: ${nP} pared${nP>1?'es':''} lleva${nP>1?'n':''} el panel en relieve por dentro (cantos en bisel); el cemento sale con el panel hundido unos 2 mm y la pared se separa hacia afuera sin trabarse.`); }
-      else if(s.panel) notes.push('El panel decorativo no se moldea en relieve ni inciso: pégalo o tállalo después (rehundido sí se moldea).');
+      else if(s.panel) notes.push(medalOK(s)?'Los medallones no se moldean en la cáscara (quedarían trabados contra la pared curva): pégalos después, o usa el contramolde de silicona, que sí los copia.':'El panel decorativo no se moldea en relieve ni inciso: pégalo o tállalo después (rehundido sí se moldea).');
       const dowR=[]; for(let i=0;i<parts.length;i++){ const pt=parts[i]; if(!/^(cBase|cCore|cBridge)$/.test(pt.key)) continue; const sp=splitToFit(THREE,pt,s,seal); if(!sp) continue; parts.splice(i,1,...sp.parts); i+=sp.parts.length-1; dowR.push(...sp.dowels); notes.push(sp.note); }
       const dowK=[...dowR,...new Set(dowR)].sort((a,c)=>c-a);
       if(dowK.length){ const A=adder(), flat=(u,v,w)=>[u,v,w]; dowK.forEach((r,i)=>prism(A,circle([3+(i%8)*(DOWEL.dia+5),3+Math.floor(i/8)*(DOWEL.dia+5)],r-0.2,24),[],0,DOWEL.len,flat)); parts.push({key:'kit',name:'Espigas de unión de los trozos',file:'cascara-espigas',T:A.T,print:'flat',color:0x888888,explode:[0,0,0]}); }
@@ -3413,7 +3478,7 @@
       if(PF.length&&DSG){ const dense=[]; for(let i=0;i<ext.length-1;i++){ const [x1,y1]=ext[i],[x2,y2]=ext[i+1], k=Math.max(1,Math.ceil(Math.abs(y2-y1)/1)); for(let j=0;j<k;j++){ const u=j/k; dense.push([x1+(x2-x1)*u,y1+(y2-y1)*u]); } } dense.push(ext[ext.length-1]);
         const inv=PF.map(fr=>{ const M=panelMatrix(THREE,fr); return {fr,M,I:M.clone().invert()}; }), v3=new THREE.Vector3();
         const sdist=(P,q)=>{ let ins=false, md=1e9; for(let a=0,b2=P.length-1;a<P.length;b2=a++){ const A1=P[a], B1=P[b2]; if((A1[1]>q[1])!==(B1[1]>q[1])&&q[0]<(B1[0]-A1[0])*(q[1]-A1[1])/(B1[1]-A1[1])+A1[0]) ins=!ins; const ex=B1[0]-A1[0], ey=B1[1]-A1[1], l2=ex*ex+ey*ey||1, u=Math.max(0,Math.min(1,((q[0]-A1[0])*ex+(q[1]-A1[1])*ey)/l2)); md=Math.min(md,Math.hypot(q[0]-A1[0]-u*ex,q[1]-A1[1]-u*ey)); } return ins?md:-md; };
-        const dent=(x,Y,z)=>{ for(const f of inv){ v3.set(x,Y,z).applyMatrix4(f.I); if(Math.abs(v3.z)>8) continue; const d=sdist(f.fr.subs[0],[v3.x,v3.y]); if(d<=0) continue; v3.z-=DSG*1.9*Math.min(1,d/3); v3.applyMatrix4(f.M); return [v3.x,v3.z]; } return null; };
+        const dent=(x,Y,z)=>{ for(const f of inv){ const W=f.fr.W; if(W){ if(x*W.nx+z*W.nz<0.5*Math.hypot(x,z)) continue; const q=medalUnwrap(W,x,z); v3.set(q[0],Y,q[1]); } else v3.set(x,Y,z); v3.applyMatrix4(f.I); if(Math.abs(v3.z)>8) continue; const q=[v3.x,v3.y], d=f.fr.subs[1]?Math.min(sdist(f.fr.subs[0],q),-sdist(f.fr.subs[1],q)):sdist(f.fr.subs[0],q); if(d<=0) continue; v3.z-=DSG*1.9*Math.min(1,d/3);   /* con marco, solo el aro (el centro queda al ras) */ v3.applyMatrix4(f.M); return W?medalWrap(W,v3.x,v3.z):[v3.x,v3.z]; } return null; };
         body=[...dense.map(([x,y])=>{ const Y=H-y; return {loop:ringC(x).map(([px,pz])=>dent(px,Y,pz)||[px,pz]),Y}; }),...(GL?[]:[{loop:ringC(ext[ext.length-1][0]),Y:ft-6}])];
         body[0]={loop:ringC(ext[0][0]),Y:H-ext[0][1]}; }
       // copas: 4 respiraderos por la placa, sobre la franja de silicona, para lo que sobra al hundir la madre
@@ -3423,7 +3488,7 @@
       MV.forEach(L=>{ for(let j=0,m=L.length;j<m;j++){ const k=(j+1)%m; A.quad([L[j][0],H,L[j][1]],[L[k][0],H,L[k][1]],[L[k][0],YB,L[k][1]],[L[j][0],YB,L[j][1]]); } });
       bandA(A,body); fill2D(A,body[body.length-1].loop,[],(u,v)=>[u,body[body.length-1].Y,v]);
       studPoints(s).forEach(p=>{ const Tt=studTris(THREE,p,1,8); for(let q=0;q<Tt.length;q++) A.T.push(Tt[q]); });   // tachones (la madre se imprime colgando de su placa)
-      if(PF.length) notes.push(PAN.mode==='inciso'?'Panel inciso: la madre no lo lleva (es solo una línea); márcalo a mano en el cemento fresco.':`Panel decorativo ${PAN.mode==='relieve'?'en relieve':'rehundido'} en ${PF.length} pared${PF.length>1?'es':''} de la madre: la silicona lo copia y la maceta sale con el panel.`);
+      if(PF.length) notes.push(PAN.mode==='inciso'?'Panel inciso: la madre no lo lleva (es solo una línea); márcalo a mano en el cemento fresco.':(PF[0].W?`${PF.length} medallones ${PAN.mode==='relieve'?'en relieve':'rehundidos'} en la madre: la silicona los copia y la maceta sale con ellos.`:`Panel decorativo ${PAN.mode==='relieve'?'en relieve':'rehundido'} en ${PF.length} pared${PF.length>1?'es':''} de la madre: la silicona lo copia y la maceta sale con el panel.`));
       parts.push({key:'madre',name:CUP?'Madre: la maceta completa con su placa (se hunde en la silicona)':GL?'Madre: la maceta completa sobre su placa':'Madre con placa de vertido',file:'contramolde-madre',T:A.T,print:'base',color:0xb98c5a,explode:[0,0,0],noMold:true});
       // --- piel de silicona (no se imprime: se cuela): entre la maceta y la carcasa, del borde a la cara inferior
       if(!GL){ const A2=adder(), inS=ext.map(([x,y])=>({loop:ringC(x),Y:H-y})), outS=extS.map(([x,y])=>({loop:ringC(x,SK),Y:H-y}));
@@ -4265,12 +4330,14 @@
   // El plano del panel pasa por la pared en su centro (yc): la pared va de half − flare (en las patas) a half (en la boca), así que
   // ahí mide half − flare·(hb + lh0)/(2·hb). Antes se usaba half − flare/2 y, con labio vuelto, el panel quedaba hasta 1,4 mm
   // por fuera de la pared (en el casco del yeso su canto de abajo colgaba: 1,8 cm² de voladizo en la «Octogonal geométrica»).
-  function panelFrames(s){ if(!s.panel||!(s.type==='rect'||SHP(s))) return [];
+  function panelFrames(s){ if(!s.panel||!(s.type==='rect'||SHP(s)||medalOK(s))) return [];
     const H=s.H, ft=s.feet, hb=H-ft, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ph=(hb-lh0)*PAN.ph, yc=ft+(hb-lh0)/2, tilt=Math.atan2(s.flare,hb), N2=SHP(s), bulge=s.body==='panza'?Math.min(6,Math.max(2,s.t*0.5))*0.8:0, faces=[];
-    if(N2){ const a0=Math.PI/2+Math.PI/N2, side=2*(s.L/2-s.flare*0.5)*Math.tan(Math.PI/N2); for(let k=0;k<N2;k++){ const am=a0+(k+0.5)*2*Math.PI/N2; faces.push([side,Math.cos(am),Math.sin(am),s.L/2]); } }
+    if(medalOK(s)) faces.push(...medalFaces(s));
+    else if(N2){ const a0=Math.PI/2+Math.PI/N2, side=2*(s.L/2-s.flare*0.5)*Math.tan(Math.PI/N2); for(let k=0;k<N2;k++){ const am=a0+(k+0.5)*2*Math.PI/N2; faces.push([side,Math.cos(am),Math.sin(am),s.L/2]); } }
     else { faces.push([s.L,0,1,s.W/2],[s.L,0,-1,s.W/2]); if(PAN.where==='todas') faces.push([s.W,1,0,s.L/2],[s.W,-1,0,s.L/2]); }
-    return faces.map(([fw,nx,nz,half])=>{ const w=fw*PAN.pw; return {nx,nz,off:half-s.flare*(hb+lh0)/(2*hb)+bulge,yc,tilt,w,ph,subs:panelSubpaths(0,0,w,ph).map(d=>samplePath(d,72).map(([x,y])=>[x,-y]))}; }); }
-  // matriz de la cara (local: x a lo largo, y hacia arriba, z hacia afuera)
+    return faces.map(([fw,nx,nz,half,W])=>{ const w=fw*PAN.pw; return {nx,nz,off:half-s.flare*(hb+lh0)/(2*hb)+bulge,yc,tilt,w,ph,W,subs:panelSubpaths(0,0,w,ph).map(d=>samplePath(d,72).map(([x,y])=>[x,-y]))}; }); }
+  // matriz de la cara (local: x a lo largo, y hacia arriba, z hacia afuera); en los medallones (fr.W) la matriz va a la cara
+  // plana y medalWrap/medalUnwrap pasan de ella a la pared curva
   function panelMatrix(THREE,fr){ const o=new THREE.Object3D(); o.position.set(fr.nx*fr.off,fr.yc,fr.nz*fr.off); o.rotation.y=Math.atan2(fr.nx,fr.nz); o.rotateX(fr.tilt); o.updateMatrix(); return o.matrix.clone(); }
   function panelTris(THREE,s){
     if(!s.panel||!(s.type==='rect'||SHP(s))) return []; const H=s.H, ft=s.feet, hb=H-ft, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ph=(hb-lh0)*PAN.ph, yc=ft+(hb-lh0)/2, tilt=Math.atan2(s.flare,hb), N2=SHP(s), bulge=s.body==='panza'?Math.min(6,Math.max(2,s.t*0.5))*0.8:0, faces=[];
@@ -6202,7 +6269,7 @@
     mirrorW();
     const s=readState(), b=build(s), clay=s.mat==='clay', single=s.paper==='single'; let paper=PAPER[s.paper]||PAPER.A3;
     { const ty=$('type').value, lu=ty==='luna'; $('beltF').hidden=$('body').value!=='cinturon'||lu; $('rivetsF').hidden=lu||!!s.plasterMode; { const o=$('rivets').querySelector('option[value=rivets]'); o.disabled=$('body').value!=='cinturon'||s.mat!=='clay'||s.printable; if(o.disabled&&$('rivets').value==='rivets') $('rivets').value='none'; } $('lunaCF').hidden=$('lunaRF').hidden=!lu; ['rim','lip','body','corner','foot','feet','flare'].forEach(id=>{ const l=$(id).closest('label'); if(l) l.classList.toggle('dim',lu&&s.printable); }); }
-    $('W').disabled=s.type==='round'||!!SHP(s); $('foot').disabled=s.type==='rect'&&s.corner==='sumiiri'; $('bedXY').disabled=s.printer!=='otra'; $('clayOpts').hidden=!clay&&!s.plasterMode; $('joint').disabled=s.type==='oval'||s.type==='round'||!!SHP(s); $('panel').disabled=s.type==='oval'||s.type==='round'; ['panelStyle','panelMode','panelW','panelH'].forEach(id=>$(id).disabled=!s.panel); $('panelWhere').disabled=!s.panel||s.type!=='rect'; $('flare').disabled=s.type==='oval'||(clay&&s.type==='round'); $('corner').disabled=s.type!=='rect'; $('lobes').disabled=!(s.type==='oval'||s.type==='round'); $('lip').disabled=s.rim==='kittate';
+    $('W').disabled=s.type==='round'||!!SHP(s); $('foot').disabled=s.type==='rect'&&s.corner==='sumiiri'; $('bedXY').disabled=s.printer!=='otra'; $('clayOpts').hidden=!clay&&!s.plasterMode; $('joint').disabled=s.type==='oval'||s.type==='round'||!!SHP(s); $('panel').disabled=(s.type==='oval'||s.type==='round')&&!!s.lobes; [...$('panelStyle').options].forEach(o=>{ o.disabled=(s.type==='round'||s.type==='oval')&&MEDAL_NO.includes(o.value); }); if($('panelStyle').selectedOptions[0]&&$('panelStyle').selectedOptions[0].disabled) $('panelStyle').value='marcoredondo'; $('panelLbl').textContent=s.type==='oval'||s.type==='round'?(s.lobes?'Medallones (solo sin lóbulos)':`Medallones alrededor de la pared${medalOK(s)?` (${medalFaces(s).length})`:s.panel?' (no caben: maceta muy baja)':''}`):'Panel decorativo en las paredes'; ['panelStyle','panelMode','panelW','panelH'].forEach(id=>$(id).disabled=!s.panel); $('panelWhere').disabled=!s.panel||s.type!=='rect'; $('flare').disabled=s.type==='oval'||(clay&&s.type==='round'); $('corner').disabled=s.type!=='rect'; $('lobes').disabled=!(s.type==='oval'||s.type==='round'); $('lip').disabled=s.rim==='kittate';
     $('shrinkF').hidden=!clay; $('cemPrintBox').hidden=s.mode!=='cement'; if(s.mode==='cement'){ const mano=$('cemSys').value==='mano'; $('cemLeadMano').hidden=!mano; $('cemLeadMaq').hidden=mano; $('cemManoOpts').hidden=!mano; $('cemPrev').innerHTML=mano?cemHandPreview(s,b):'';
       if(document.activeElement!==$('cemT')) $('cemT').value=$('t').value; if(document.activeElement!==$('cemB')) $('cemB').value=$('base').value;
       $('cemTNote').innerHTML=`El grosor de la maceta lo da la <b>distancia entre los dos perfiles</b> (el de cemento menos el de arena), no el grosor del plástico. Ahora: pared de ${cm(s.t)} cm y fondo de ${cm(s.base)} cm; cámbialos aquí y los dos perfiles se recalculan. Con mortero con fibra, 0,8–1 cm sirve hasta unos 25 cm de largo.`;
