@@ -247,10 +247,10 @@
         <label class="f" id="rivetsF"><span>Botones en relieve (tachones)</span><select id="rivets"><option value="none">Sin botones</option><option value="studs2r">Dos filas alternadas alrededor</option><option value="studs1r">Una fila alrededor</option><option value="rivets">Remaches sobre el cinturón (arcilla)</option></select></label>
         <label class="f"><span>Esquinas</span>
           <select id="corner"><option value="recta">Rectas</option><option value="sumikiri">Sumikiri · corte</option><option value="nadekaku">Nadekaku · redondeada</option><option value="sumiiri">Sumiiri · entrante</option><option value="mokko">Mokko · entrante en arco</option></select></label>
-        <label class="f"><span>Lóbulos (ovalada / redonda)</span><select id="lobes"><option value="0">Sin lóbulos</option><option value="6">6 · rinka</option><option value="8">8 · rinka</option><option value="10">10 · rinka</option><option value="12">12 · rinka</option><option value="16">16 · acanalada</option><option value="20">20 · acanalada</option><option value="24">24 · acanalada (estrías)</option></select></label>
+        <label class="f"><span>Lóbulos (ovalada / redonda)</span><select id="lobes"><option value="0">Sin lóbulos</option><option value="6">6 · rinka</option><option value="8">8 · rinka</option><option value="10">10 · rinka</option><option value="12">12 · rinka</option><option value="6p">6 · pétalos en punta</option><option value="8p">8 · pétalos en punta (loto)</option><option value="10p">10 · pétalos en punta</option><option value="16">16 · acanalada</option><option value="20">20 · acanalada</option><option value="24">24 · acanalada (estrías)</option></select></label>
         <label class="f" id="lunaCF"><span>Borde al centro <b>% del alto</b></span><input id="lunaC" type="number" min="25" max="80" step="1" value="42"></label>
         <label class="f" id="lunaRF"><span>Cuerno bajo <b>% del alto</b></span><input id="lunaR" type="number" min="0" max="100" step="5" value="50"></label>
-        <label class="f"><span>Patas</span><select id="foot"><option value="nube">Nube (kumo-ashi) · curva clásica</option><option value="voluta">Voluta · curva doble</option><option value="escalon">Escalonada (dan-ashi) · formal</option><option value="cuna">Cuña (kiri-ashi) · corte recto</option><option value="puente">Puente bajo · arco largo</option><option value="arcos">Aro calado con arcos (redondas y ovaladas)</option><option value="faldon">Faldón · recorte recto</option><option value="faldonesc">Faldón · recorte con escalón</option><option value="faldonarco">Faldón · recorte en arco</option><option value="bloque">Bloques cuadrados</option></select></label>
+        <label class="f"><span>Patas</span><select id="foot"><option value="nube">Nube (kumo-ashi) · curva clásica</option><option value="voluta">Voluta · curva doble</option><option value="escalon">Escalonada (dan-ashi) · formal</option><option value="cuna">Cuña (kiri-ashi) · corte recto</option><option value="puente">Puente bajo · arco largo</option><option value="arcos">Aro calado con arcos (redondas y ovaladas)</option><option value="greca">Greca · corte en llave (formal)</option><option value="faldon">Faldón · recorte recto</option><option value="faldonesc">Faldón · recorte con escalón</option><option value="faldonarco">Faldón · recorte en arco</option><option value="bloque">Bloques cuadrados</option></select></label>
       </div>
       <div id="clayOpts" style="margin-top:12px">
         <h2>Construcción en placas</h2>
@@ -269,7 +269,7 @@
         </div>
         <label class="check" style="margin-top:8px"><input type="checkbox" id="panel"><span>Panel decorativo en las paredes</span></label>
         <div class="grid2" id="panelOpts" style="margin-top:8px">
-          <label class="f"><span>Forma del panel</span><select id="panelStyle"><option value="ventana">Ventana · esquinas entrantes</option><option value="recto">Rectángulo</option><option value="redondo">Esquinas redondeadas</option><option value="corte">Esquinas cortadas</option><option value="mokko">Mokko · esquinas en arco</option><option value="ovalo">Óvalo · medallón</option><option value="doble">Doble marco</option></select></label>
+          <label class="f"><span>Forma del panel</span><select id="panelStyle"><option value="ventana">Ventana · esquinas entrantes</option><option value="recto">Rectángulo</option><option value="redondo">Esquinas redondeadas</option><option value="corte">Esquinas cortadas</option><option value="mokko">Mokko · esquinas en arco</option><option value="ovalo">Óvalo · medallón</option><option value="doble">Doble marco</option><option value="marco">Marco en relieve · rectángulo</option><option value="marcoredondo">Marco en relieve · esquinas redondeadas</option><option value="ojiva">Arco ojival · pétalo</option></select></label>
           <label class="f"><span>Técnica</span><select id="panelMode"><option value="relieve">En relieve · placa aplicada</option><option value="rehundido">Rehundido · vaciado</option><option value="inciso">Inciso · solo línea</option></select></label>
           <label class="f"><span>Ancho del panel <b>%</b></span><input id="panelW" type="number" step="5" min="30" max="90" value="60"></label>
           <label class="f"><span>Alto del panel <b>%</b></span><input id="panelH" type="number" step="5" min="30" max="85" value="58"></label>
@@ -587,13 +587,13 @@
     {id:'tamborliso', name:'Tambor sin botones',           style:'Moyogi · Bunjin (tambor liso, estilo chino)', note:'Redonda ancha y baja de paredes rectas, sin labio, con un cinturón bajo y un aro de patas calado con arcos. Es el «Tambor con tachones» sin los botones; se ponen o se quitan en «Botones en relieve».', type:'round', L:24, W:24, H:7.5, t:0.7, flare:0, flareC:0, feet:1.2, paper:'A3', rim:'kittate', body:'cinturon', corner:'recta', finish:'arena', belt:0.75},
     {id:'hexalta',    name:'Hexagonal alta lisa',          style:'Han-kengai · Kengai (hexagonal alta)',          note:'Hexagonal honda, más alta que ancha, de caras lisas que se abren hacia la boca, labio vuelto y una pata de bloque en cada esquina. Barro púrpura sin esmalte (réplica de una maceta de referencia).', type:'hex', L:10.5, W:10.5, H:14, t:0.7, flare:1.6, flareC:1.6, feet:1.3, lip:0.6, paper:'A4', rim:'sotoen', body:'liso', corner:'recta', allFeet:true, finish:'zisha'},
     // Nueve modelos de una lámina de referencia del usuario (Kaze Hex, Rokaku, Enshu, Seiho, Mizuki, Takigawa y tres sin nombre)
-    {id:'kazehex',    name:'Hexagonal Kaze',               style:'Kengai · Han-kengai (hexagonal honda con paneles)', note:'Hexagonal de caras rectas, borde en banda, un panel rehundido en cada cara y un faldón recortado con escalón en el centro de cada cara (las patas quedan en las esquinas). Gres claro sin esmalte (réplica de «Kaze Hex» de una lámina de referencia).', type:'hex', L:16, W:16, H:10, t:0.8, flare:0, flareC:0, feet:1.4, lip:0.2, paper:'A3', rim:'banda', body:'liso', corner:'recta', panel:true, panelStyle:'recto', panelMode:'rehundido', allFeet:true, finish:'gres'},
+    {id:'kazehex',    name:'Hexagonal Kaze',               style:'Kengai · Han-kengai (hexagonal honda con paneles)', note:'Hexagonal de caras rectas, borde en banda, un panel con marco en relieve en cada cara y un faldón recortado con escalón en el centro de cada cara (las patas quedan en las esquinas). Gres claro sin esmalte (réplica de «Kaze Hex» de una lámina de referencia).', type:'hex', L:16, W:16, H:10, t:0.8, flare:0, flareC:0, feet:1.4, lip:0.2, paper:'A3', rim:'banda', body:'liso', corner:'recta', panel:true, panelStyle:'marco', panelMode:'relieve', allFeet:true, finish:'gres'},
     {id:'rokaku',     name:'Octogonal geométrica',         style:'Moyogi · Han-kengai (octogonal ancha con paneles)', note:'Octogonal ancha y baja de borde en banda (en la referencia la parte baja es más ancha que la boca), con un panel rehundido en cada cara y un faldón de recorte recto en cada cara. Terracota (réplica de «Rokaku» de una lámina de referencia).', type:'oct', L:22, W:22, H:7, t:0.8, flare:0.6, flareC:0.6, feet:1.0, lip:0.3, paper:'A3', rim:'banda', body:'liso', corner:'recta', panel:true, panelStyle:'recto', panelMode:'rehundido', allFeet:true, finish:'shudei'},
     {id:'enshu',      name:'Redonda baja con panza',       style:'Moyogi · Bunjin (redonda baja, enshu)',        note:'Cuenco redondo y bajo de pared abombada, labio redondeado hacia afuera y patas de nube pequeñas. En la referencia lleva una banda de medallones: en macetas redondas el panel no se dibuja (réplica de «Enshu» de una lámina de referencia).', type:'round', L:22, W:22, H:7, t:0.7, flare:2.0, flareC:1.8, feet:0.9, lip:0.6, paper:'A3', rim:'sotoen', body:'panza', corner:'recta', finish:'shudei'},
-    {id:'seiho',      name:'Bandeja rectangular con panel', style:'Yose-ue · Moyogi (bandeja rectangular)',      note:'Rectangular de paredes rectas, borde en banda, un panel largo rehundido de esquinas redondeadas en cada pared y patas escalonadas (en la referencia, de greca). Barro oscuro sin esmalte (réplica de «Seiho» de una lámina de referencia).', type:'rect', L:28, W:19, H:10, t:0.8, flare:0.3, flareC:0.3, feet:1.9, lip:0.2, paper:'A3', rim:'banda', body:'liso', corner:'recta', panel:true, panelStyle:'redondo', panelMode:'rehundido', panelW:82, panelH:45, finish:'zisha'},
-    {id:'mizuki',     name:'Hexagonal orgánica',           style:'Moyogi · árboles de flor (hexagonal con panza)', note:'Hexagonal de caras abombadas, labio vuelto, un medallón en relieve en cada cara y un faldón recortado en arco en cada cara. Gres claro (réplica de «Mizuki» de una lámina de referencia; el medallón de la referencia es en arco de pétalo, aquí ovalado).', type:'hex', L:18, W:18, H:11, t:0.7, flare:1.0, flareC:1.0, feet:0.9, lip:0.6, paper:'A3', rim:'sotoen', body:'panza', corner:'recta', panel:true, panelStyle:'ovalo', panelMode:'relieve', panelW:55, panelH:50, allFeet:true, finish:'gres'},
-    {id:'takigawa',   name:'Hexagonal alta con paneles',   style:'Kengai (cascada, hexagonal alta)',             note:'Hexagonal alta que se abre hacia la boca, labio vuelto, un panel rehundido en cada cara y un faldón recortado con escalón en el centro de cada cara. Terracota (réplica de «Takigawa» de una lámina de referencia).', type:'hex', L:13, W:13, H:17, t:0.8, flare:1.6, flareC:1.6, feet:1.4, lip:0.6, paper:'A3', rim:'sotoen', body:'liso', corner:'recta', panel:true, panelStyle:'recto', panelMode:'rehundido', panelH:62, allFeet:true, finish:'shudei'},
-    {id:'cuencoloto', name:'Cuenco loto',                  style:'Kusamono · árboles de flor (cuenco de pétalos)', note:'Cuenco redondo con la boca en ocho pétalos, pared abierta y aro de base calado. Terracota (réplica de una lámina de referencia).', type:'round', L:18, W:18, H:9.5, t:0.7, flare:1.8, flareC:1.8, feet:0.8, paper:'A3', rim:'kittate', body:'panza', corner:'recta', lobes:8, finish:'shudei'},
+    {id:'seiho',      name:'Bandeja rectangular con panel', style:'Yose-ue · Moyogi (bandeja rectangular)',      note:'Rectangular de paredes rectas, borde en banda, un panel largo con marco en relieve de esquinas redondeadas en cada pared y patas de greca. Barro oscuro sin esmalte (réplica de «Seiho» de una lámina de referencia).', type:'rect', L:28, W:19, H:10, t:0.8, flare:0.3, flareC:0.3, feet:1.9, lip:0.2, paper:'A3', rim:'banda', body:'liso', corner:'recta', panel:true, panelStyle:'marcoredondo', panelMode:'relieve', panelW:82, panelH:45, finish:'zisha'},
+    {id:'mizuki',     name:'Hexagonal orgánica',           style:'Moyogi · árboles de flor (hexagonal con panza)', note:'Hexagonal de caras abombadas, labio vuelto, un arco ojival en relieve en cada cara y un faldón recortado en arco en cada cara. Gres claro (réplica de «Mizuki» de una lámina de referencia).', type:'hex', L:18, W:18, H:11, t:0.7, flare:1.0, flareC:1.0, feet:0.9, lip:0.6, paper:'A3', rim:'sotoen', body:'panza', corner:'recta', panel:true, panelStyle:'ojiva', panelMode:'relieve', panelW:55, panelH:50, allFeet:true, finish:'gres'},
+    {id:'takigawa',   name:'Hexagonal alta con paneles',   style:'Kengai (cascada, hexagonal alta)',             note:'Hexagonal alta que se abre hacia la boca, labio vuelto, un panel con marco en relieve en cada cara y un faldón recortado con escalón en el centro de cada cara. Terracota (réplica de «Takigawa» de una lámina de referencia).', type:'hex', L:13, W:13, H:17, t:0.8, flare:1.6, flareC:1.6, feet:1.4, lip:0.6, paper:'A3', rim:'sotoen', body:'liso', corner:'recta', panel:true, panelStyle:'marco', panelMode:'relieve', panelH:62, allFeet:true, finish:'shudei'},
+    {id:'cuencoloto', name:'Cuenco loto',                  style:'Kusamono · árboles de flor (cuenco de pétalos)', note:'Cuenco redondo con la boca en ocho pétalos en punta, pared abierta y aro de base calado. Terracota (réplica de una lámina de referencia).', type:'round', L:18, W:18, H:9.5, t:0.7, flare:1.8, flareC:1.8, feet:0.8, paper:'A3', rim:'kittate', body:'panza', corner:'recta', lobes:'8p', finish:'shudei'},
     {id:'estriada',   name:'Redonda estriada',             style:'Bunjin · Moyogi (redonda acanalada)',          note:'Redonda de pared recta acanalada en 24 estrías, borde en banda y faldón recortado en arco. Barro oscuro sin esmalte (réplica de una lámina de referencia).', type:'round', L:16, W:16, H:9.5, t:0.8, flare:0, flareC:0, feet:1.0, lip:0.2, paper:'A3', rim:'banda', body:'liso', corner:'recta', lobes:24, finish:'zisha'},
     {id:'octalargada',name:'Octogonal alargada',           style:'Shakan · Moyogi (rectangular de esquinas muy cortadas)', note:'Rectangular de esquinas muy cortadas (se ve como un octógono alargado), paredes algo abiertas, borde en banda y faldón de recorte recto en cada lado largo y corto. Gres claro (réplica de una lámina de referencia).', type:'rect', L:24, W:16, H:6, t:0.8, flare:0.8, flareC:0.8, feet:1.0, lip:0.2, paper:'A3', rim:'banda', body:'liso', corner:'sumikiri', cf:0.28, finish:'gres'},
     {id:'lunaroca',   name:'Media luna de roca',           style:'Bunjin · Shakan (media luna, cuerno alto)',     note:'Losa de roca curvada como una luna creciente: cuerno alto a la izquierda, borde irregular y textura de piedra. Se hace en Impresión 3D.', type:'luna', L:30, W:17, H:17, t:0.7, flare:0, feet:0, paper:'A3', rim:'kittate', body:'liso', corner:'recta', finish:'roca', lunaC:0.38, lunaR:0.5},
@@ -671,13 +671,17 @@
   }
 
   // Boca lobulada (rinka): óvalo con N lóbulos convexos y N entrantes en pico. f(θ)=1−d·(1−|sin(Nθ/2)|).
-  const LOBE_D=0.055;
-  function lobePts(cx,cy,rx,ry,N,n=360){ return Array.from({length:n},(_,i)=>{ const th=2*Math.PI*i/n, f=1-LOBE_D*(1-Math.abs(Math.sin(N*th/2))); return [cx+rx*f*Math.cos(th),cy+ry*f*Math.sin(th)]; }); }
+  // Pétalos EN PUNTA (s.lobeTip, «Cuenco loto»): con u ∈ [−1, 1] a lo ancho del pétalo (0 en la punta, ±1 en el entrante),
+  // f = 1 − d·(0,35·|u| + 0,65·|u|^2,2): costados abombados que se juntan en punta y entrante en V, más hondos (d = 0,085).
+  // LOBE_TIP y LOBE_D los fija readState (antes de cualquier armado).
+  let LOBE_D=0.055, LOBE_TIP=false;
+  function lobePts(cx,cy,rx,ry,N,n=360){ return Array.from({length:n},(_,i)=>{ const th=2*Math.PI*i/n, f=LOBE_TIP?(u=>1-LOBE_D*(0.35*u+0.65*Math.pow(u,2.2)))(Math.abs(((N*th/2)%Math.PI+Math.PI)%Math.PI-Math.PI/2)/(Math.PI/2)):1-LOBE_D*(1-Math.abs(Math.sin(N*th/2))); return [cx+rx*f*Math.cos(th),cy+ry*f*Math.sin(th)]; }); }
   function ovalPath(cx,cy,rx,ry,N){ if(!N) return `M${r1(cx-rx)} ${r1(cy)} A${r1(rx)} ${r1(ry)} 0 1 0 ${r1(cx+rx)} ${r1(cy)} A${r1(rx)} ${r1(ry)} 0 1 0 ${r1(cx-rx)} ${r1(cy)} Z`; return 'M'+lobePts(cx,cy,rx,ry,N).map(p=>r1(p[0])+' '+r1(p[1])).join(' L')+' Z'; }
   // Maceta ACANALADA (más de 12 lóbulos: «Redonda estriada»): las patas no siguen las estrías sino el óvalo inscrito (el radio de
   // los entrantes), liso y siempre dentro del fondo; siguiendo las estrías la copa de pata del molde de cáscara se cruzaba.
-  const fluted=s=>(s.type==='oval'||s.type==='round')&&s.lobes>12;
-  function lobePerim(rx,ry,N){ const P=lobePts(0,0,rx,ry,N,720); let per=0; const cre=[]; P.forEach((p,i)=>{ const q=P[(i+1)%P.length]; if(i%(720/N)===0) cre.push(per); per+=Math.hypot(q[0]-p[0],q[1]-p[1]); }); return {per,cre}; }
+  // (también con pétalos EN PUNTA: una pata centrada sobre una punta dejaba la cinta con la malla abierta)
+  const fluted=s=>(s.type==='oval'||s.type==='round')&&(s.lobes>12||(s.lobes>0&&!!s.lobeTip));
+  function lobePerim(rx,ry,N){ const P=lobePts(0,0,rx,ry,N,720); let per=0; const cre=[]; P.forEach((p,i)=>{ const q=P[(i+1)%P.length]; if((i+(LOBE_TIP?360/N:0))%(720/N)===0) cre.push(per); per+=Math.hypot(q[0]-p[0],q[1]-p[1]); }); return {per,cre}; }
 
   // ---------- WALL PROFILES (the "perfil": half section, x outward from the axis, y down from the rim) ----------
   // borde en banda (s.rimBand): la franja plana y gruesa de la boca, como un marco; es un labio sotoen alto y poco saliente
@@ -706,7 +710,7 @@
   // Molde exterior «Automático»: se arma el molde en 2 mitades y en 4 cuartos, se reparten las piezas en camas de la
   // impresora (planBeds) y queda el que ocupa menos camas; si empatan, 2 mitades (menos uniones). Una vez por diseño.
   const AUTO_PARTS=new Map();
-  const autoKey=s=>JSON.stringify([s.type,s.L,s.W,s.H,s.t,s.flare,s.feet,s.foot,s.base,s.rim,s.lip,s.body,s.corner,s.c,s.lobes,s.panel,s.seal,s.sealMode,s.moldWall,s.moldCore,s.moldBolt,s.moldPlate,s.moldBase,s.moldClick,s.bedX,s.bedY,s.bedZ]);
+  const autoKey=s=>JSON.stringify([s.type,s.L,s.W,s.H,s.t,s.flare,s.feet,s.foot,s.base,s.rim,s.lip,s.body,s.corner,s.c,s.lobes,!!s.lobeTip,s.panel,s.seal,s.sealMode,s.moldWall,s.moldCore,s.moldBolt,s.moldPlate,s.moldBase,s.moldClick,s.bedX,s.bedY,s.bedZ]);
   const autoTxt=s=>[s.moldParts===4?'4 cuartos':'2 mitades',s.splitN&&s.splitN.base>1?'base en 2 trozos':'',s.splitN&&s.splitN.feet>1?'placa en 2 trozos':''].filter(Boolean).join(', ');
   function readState(){
     const mat=$('matCement').checked?'cement':'clay';
@@ -714,7 +718,7 @@
     if(s.type==='round'||s.type==='hex'||s.type==='oct') s.W=s.L;
     if(s.type==='oval') s.flare=0;
     s.moldSys=$('moldSys').value; s.moldAuto=$('moldParts').value==='auto'&&s.moldSys!=='cascara'; s.moldParts=+$('moldParts').value||2; s.moldCore=$('moldCore').value; s.moldJoin=$('moldJoin').value; s.moldBolt=s.moldJoin==='pin'?0:+s.moldJoin; s.moldPlate=$('moldPlate').value; s.moldBase=$('moldBase').value; s.moldClick=$('moldClick').checked; s.sealPart=$('sealPart')?$('sealPart').checked:true; s.moldClip=$('moldClip')?$('moldClip').checked:true; s.sealCenter=s.moldPlate==='calada'; s.obj=$('pObj').value; s.tN=+$('tSides').value||6; s.tW=Math.max(80,(+$('tW').value||22)*10); s.tH=Math.max(30,(+$('tH').value||7)*10); s.tTop=Math.max(6,(+$('tTop').value||1.2)*10); s.tApron=Math.max(10,(+$('tApron').value||2.4)*10); s.tApT=Math.max(3,(+$('tApT').value||0.6)*10); s.tLeg=Math.max(8,(+$('tLeg').value||1.6)*10); s.tFret=$('tFret').value; s.tFoot=$('tFoot').value; s.seal=$('sealKind').value; s.sealMode=$('sealMode').value; s.moldWall=Math.min(10,Math.max(3,(+$('moldWall').value||0.4)*10)); s.printer=$('printer').value; { const PR={a2l:[330,320,325,'Bambu Lab A2L'],a1:[256,256,256,'Bambu Lab A1 / P1S / X1C'],mini:[180,180,180,'Bambu Lab A1 mini']}, m=Math.max(100,(+$('bedXY').value||22)*10), p=PR[s.printer]||[m,m,m,'tu impresora']; s.bedX=p[0]; s.bedY=p[1]; s.bedZ=p[2]; s.bedName=p[3]; s.bed=Math.min(p[0],p[1]); }
-    s.lobes=(s.type==='oval'||s.type==='round')?+$('lobes').value:0;
+    s.lobes=(s.type==='oval'||s.type==='round')?parseInt($('lobes').value)||0:0; s.lobeTip=s.lobes>0&&/p$/.test($('lobes').value); LOBE_TIP=s.lobeTip; LOBE_D=s.lobeTip?0.085:0.055;
     const clamp01=(v,lo,hi,d)=>{ v=+v; return (v>=lo&&v<=hi?v:d)/100; };
     PAN={st:$('panelStyle').value,mode:$('panelMode').value,pw:clamp01($('panelW').value,30,90,60),ph:clamp01($('panelH').value,30,85,58),where:$('panelWhere').value};
     if(mat==='clay'&&s.type==='round') s.flare=0;
@@ -793,7 +797,9 @@
   }
   // Panel decorativo. PAN se fija en readState(): forma, técnica, tamaño relativo y en qué paredes va.
   let PAN={st:'ventana',mode:'relieve',pw:0.6,ph:0.58,where:'todas'};
-  const PANEL_NAME={ventana:'ventana de esquinas entrantes',recto:'rectángulo',redondo:'esquinas redondeadas',corte:'esquinas cortadas',mokko:'mokko (esquinas en arco)',ovalo:'óvalo o medallón',doble:'doble marco'};
+  const PANEL_NAME={ventana:'ventana de esquinas entrantes',recto:'rectángulo',redondo:'esquinas redondeadas',corte:'esquinas cortadas',mokko:'mokko (esquinas en arco)',ovalo:'óvalo o medallón',doble:'doble marco',marco:'marco rectangular',marcoredondo:'marco de esquinas redondeadas',ojiva:'arco ojival (pétalo)'};
+  // paneles de dos contornos (el de adentro es un hueco): el centro queda al ras de la pared y solo el aro sale o se hunde
+  const panelFramed=()=>['doble','marco','marcoredondo'].includes(PAN.st);
   const PANEL_MODE={relieve:'en relieve (placa fina aplicada)',rehundido:'rehundido (vaciado 2 mm)',inciso:'inciso (solo línea)'};
   function panelSubpaths(cx,cy,w,h){
     const x=cx-w/2, y=cy-h/2, m=Math.min(w,h), st=PAN.st;
@@ -802,6 +808,13 @@
     if(st==='corte') return [cornerPath(x,y,w,h,'sumikiri',m*0.2)];
     if(st==='mokko') return [cornerPath(x,y,w,h,'mokko',m*0.2)];
     if(st==='ovalo') return [ovalPath(cx,cy,w/2,h/2,0)];
+    // MARCO (réplicas de la lámina: Kaze, Takigawa, Seiho): un aro fino en relieve alrededor del panel, que queda al ras. Ancho
+    // mín. 6,4 mm: el relieve impreso lleva bisel de 2,3–2,9 mm a cada lado del aro (sin voladizo) y la madre de silicona una
+    // rampa de 3 mm en cada borde
+    if(st==='marco'||st==='marcoredondo'){ const d=Math.max(6.4,m*0.1), r=st==='marco'?0:m*0.2, k=r?'nadekaku':'recta'; return [cornerPath(x,y,w,h,k,r),cornerPath(x+d,y+d,w-2*d,h-2*d,k,r?Math.max(1.5,r-d):0)]; }
+    // ARCO OJIVAL (Mizuki): costados rectos hasta la mitad y arriba dos curvas en S que se juntan en punta
+    if(st==='ojiva'){ const f=v=>r1(v), L2=[[x,y+h*0.25,cx-w*0.3,y+h*0.3,cx-w*0.12,y+h*0.14],[cx-w*0.04,y+h*0.07,cx-w*0.01,y+h*0.03,cx,y]];
+      return [`M${f(x)} ${f(y+h)} L${f(x)} ${f(y+h*0.5)} C${L2[0].map(f).join(' ')} C${L2[1].map(f).join(' ')} C${f(cx+w*0.01)} ${f(y+h*0.03)} ${f(cx+w*0.04)} ${f(y+h*0.07)} ${f(cx+w*0.12)} ${f(y+h*0.14)} C${f(cx+w*0.3)} ${f(y+h*0.3)} ${f(x+w)} ${f(y+h*0.25)} ${f(x+w)} ${f(y+h*0.5)} L${f(x+w)} ${f(y+h)} Z`]; }
     if(st==='doble'){ const d=Math.max(2.5,m*0.12); return [cornerPath(x,y,w,h,'sumiiri',m*0.1),cornerPath(x+d,y+d,w-2*d,h-2*d,'sumiiri',Math.max(1,m*0.1-d*0.4))]; }
     return [cornerPath(x,y,w,h,'sumiiri',m*0.1)];
   }
@@ -924,8 +937,8 @@
     return {name:'Lado',qty:N,w:wmax,h,inner:g,ww,wh};
   }
   function windowPiece(name,qty,w,h){
-    let g=`<path d="${winPath(w/2,h/2,w,h)}" fill="${FILL}" fill-rule="evenodd"/><path d="${winPath(w/2,h/2,w,h)}" ${CUT}/>`+bigLabel(w/2,PAN.st==='doble'?Math.max(4,h*0.1):h/2,`${name} ×${qty}`,'',w*0.7);
-    if(h>24) g+=txt(w/2,h-3,PAN.st==='doble'?'marco: el centro se retira · placa fina de 0,3 cm':`${PANEL_NAME[PAN.st]} · placa fina de 0,3 cm`,{a:'middle',s:2.1,c:'#333'});
+    let g=`<path d="${winPath(w/2,h/2,w,h)}" fill="${FILL}" fill-rule="evenodd"/><path d="${winPath(w/2,h/2,w,h)}" ${CUT}/>`+bigLabel(w/2,panelFramed()?Math.max(4,h*0.1):h/2,`${name} ×${qty}`,'',w*0.7);
+    if(h>24) g+=txt(w/2,h-3,panelFramed()?'marco: el centro se retira · placa fina de 0,3 cm':`${PANEL_NAME[PAN.st]} · placa fina de 0,3 cm`,{a:'middle',s:2.1,c:'#333'});
     return {name,qty,w,h,inner:g};
   }
   // ---------- PATAS: pieza 1:1 + croquis de colocación ----------
@@ -964,7 +977,7 @@
   // Estilos de pata. Cada estilo define UN contorno plano en mm: «ala» (pieza de esquina; u=0 es el extremo que va en
   // la esquina, v=0 el canto que se pega al fondo) y «arco» (pieza suelta para ovaladas y redondas). La plantilla los
   // dibuja 1:1 y el visor 3D extruye estos mismos puntos, así que siempre coinciden.
-  const FOOT_NAME={nube:'nube (kumo-ashi)',voluta:'voluta',escalon:'escalonada (dan-ashi)',cuna:'cuña (kiri-ashi)',puente:'puente bajo',arcos:'aro calado con arcos',faldon:'faldón de recorte recto',faldonesc:'faldón con escalón',faldonarco:'faldón en arco',bloque:'bloques'};
+  const FOOT_NAME={nube:'nube (kumo-ashi)',voluta:'voluta',escalon:'escalonada (dan-ashi)',cuna:'cuña (kiri-ashi)',puente:'puente bajo',arcos:'aro calado con arcos',greca:'greca (corte en llave)',faldon:'faldón de recorte recto',faldonesc:'faldón con escalón',faldonarco:'faldón en arco',bloque:'bloques'};
   // FALDÓN (réplicas de la lámina de referencia): la pared sigue bajo el fondo como una banda, al ras del borde, y las patas
   // son lo que queda al recortarla en el centro de cada cara. Va en TODAS las esquinas: cada pieza llega desde la esquina
   // hasta 2,5 mm antes del centro de la cara (como el aro calado: dos piezas no comparten cara y caben las copas del molde
@@ -991,6 +1004,9 @@
   function alaPts(leg,h,st){
     const L=leg; if(st==='arcos') st='puente';   // en esquinas el aro calado no aplica: puente bajo
     if(isFaldon({foot:st})) return faldonPts(L,h,st);
+    // GRECA (Seiho): la silueta escalonada de una llave griega, sin entrantes por debajo (cada tramo es una altura), así sale
+    // de un molde: pata alta en la esquina, diente que baja, muesca y punta corta
+    if(st==='greca') return [[0,0],[L,0],[L,h*0.3],[L*0.8,h*0.3],[L*0.8,h*0.72],[L*0.66,h*0.72],[L*0.66,h*0.5],[L*0.52,h*0.5],[L*0.52,h],[0,h]];
     if(st==='escalon') return [[0,0],[L,0],[L,h*0.4],[L*0.62,h*0.4],[L*0.62,h*0.7],[L*0.42,h*0.7],[L*0.42,h],[0,h]];
     if(st==='cuna')    return [[0,0],[L,0],[L,h*0.28],[L*0.38,h],[0,h]];
     if(st==='puente')  return [[0,0],[L,0],[L,h],[L*0.84,h]].concat(qbez([L*0.84,h],[L*0.58,h*0.12],[L*0.34,h]),[[0,h]]);
@@ -1003,6 +1019,7 @@
   function wingPts(len,h,st){ const L=len/2, A=alaPts(L,h,st), body=A.slice(2,A.length-1); return [[0,0],[len,0]].concat(body.map(([u,v])=>[L+u,v]),body.slice().reverse().map(([u,v])=>[L-u,v])); }
   function archPts(len,h,st){
     const L=len; if(isFaldon({foot:st})) return faldonPts2(L/2,L/2,h,st);
+    if(st==='greca') return wingPts(L,h,'greca');
     if(st==='arcos'){ const g=2.5, a=Math.min(h*0.85,(L+2*g)*0.3), v=u=>{ const d=Math.min(a,u+g); return h-h*Math.sqrt(Math.max(0,1-(d/a)**2)); }, R2=[], L2=[];
       for(let j=0;j<=10;j++){ const u=(a-g)*j/10; R2.push([L-u,v(u)]); L2.push([u,v(u)]); } return [[0,0],[L,0],...R2,...L2.reverse()]; }
     if(st==='escalon') return [[0,0],[L,0],[L,h],[L*0.8,h],[L*0.8,h*0.68],[L*0.68,h*0.68],[L*0.68,h*0.4],[L*0.32,h*0.4],[L*0.32,h*0.68],[L*0.2,h*0.68],[L*0.2,h],[0,h]];
@@ -1929,7 +1946,9 @@
     // paneles decorativos: el mismo contorno de la plantilla (panelSubpaths), extruido sobre cada pared o lado
     if(s.panel&&(s.type==='rect'||SHP(s))&&!(opt.stl&&PAN.mode!=='relieve')){
       const hb=H-ft, lh0=s.rim==='sotoen'?lipH(s)+s.lip*0.6:0, ph=(hb-lh0)*PAN.ph, yc=ft+(hb-lh0)/2, tilt=Math.atan2(s.flare,hb), N2=SHP(s);
-      const bulge=s.body==='panza'?Math.min(6,Math.max(2,s.t*0.5))*0.8:0, faces=[];
+      // con panza, el relieve impreso se apoya donde la pared está más adentro (sus bordes de arriba y abajo): a 0,8 de la panza el
+      // canto de abajo quedaba 0,3 mm por fuera de la pared y dejaba un alero (80 mm² en el arco ojival de «Mizuki»)
+      const bulge=s.body==='panza'?Math.min(6,Math.max(2,s.t*0.5))*(s.printable&&PAN.mode==='relieve'?Math.min(0.8,Math.cos(Math.PI*PAN.ph/2)-0.03):0.8):0, faces=[];
       if(N2){ const a0=Math.PI/2+Math.PI/N2, side=2*(s.L/2-s.flare*0.5)*Math.tan(Math.PI/N2); for(let k=0;k<N2;k++){ const am=a0+(k+0.5)*2*Math.PI/N2; faces.push([side,Math.cos(am),Math.sin(am),s.L/2]); } }
       else { faces.push([s.L,0,1,s.W/2],[s.L,0,-1,s.W/2]); if(PAN.where==='todas') faces.push([s.W,1,0,s.L/2],[s.W,-1,0,s.L/2]); }
       const relief=PAN.mode==='relieve', pmat=relief?mat:new THREE.MeshStandardMaterial({color:F.rim,roughness:0.95,side:THREE.DoubleSide}), lmat=new THREE.LineBasicMaterial({color:F.rim});
@@ -1938,7 +1957,7 @@
         const grp=new THREE.Group();
         if(PAN.mode==='inciso'){ subs.forEach(P=>{ const gl=new THREE.BufferGeometry().setFromPoints(P.concat([P[0]]).map(([x,y])=>new THREE.Vector3(x,y,0.5))); grp.add(new THREE.Line(gl,lmat)); }); }
         else { const sh=new THREE.Shape(); subs[0].forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y)); if(subs[1]){ const ho=new THREE.Path(); subs[1].forEach(([x,y],i)=>i?ho.lineTo(x,y):ho.moveTo(x,y)); sh.holes.push(ho); }
-          const bev=relief&&s.printable, bs=Math.max(3,1.9/Math.tan(Math.max(0.2,40*Math.PI/180-Math.abs(tilt)))), m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,bev?{depth:0.5,bevelEnabled:true,bevelThickness:1.9,bevelSize:bs,bevelOffset:-bs,bevelSegments:1}:{depth:relief?2.4:0.7,bevelEnabled:false}),pmat); m.position.z=relief?-0.5:-0.2; grp.add(m); }   // en bisel (versión para imprimir): cantos a 55°, sin voladizo
+          const bev=relief&&s.printable, bs0=Math.max(3,1.9/Math.tan(Math.max(0.2,40*Math.PI/180-Math.abs(tilt)))), bs=PAN.st==='marco'||PAN.st==='marcoredondo'?Math.min(bs0,Math.max(1.95,Math.max(6.4,Math.min(w,ph)*0.1)/2-0.3)):bs0, m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,bev?{depth:0.5,bevelEnabled:true,bevelThickness:1.9,bevelSize:bs,bevelOffset:-bs,bevelSegments:1}:{depth:relief?2.4:0.7,bevelEnabled:false}),pmat); m.position.z=relief?-0.5:-0.2; grp.add(m); }   // en bisel (versión para imprimir): cantos a 55°, sin voladizo
         grp.position.set(nx*off,yc,nz*off); grp.rotation.y=Math.atan2(nx,nz); grp.rotateX(tilt); G.add(grp);
       });
     }
@@ -2341,7 +2360,7 @@
     x0-=MEDAL.m+ex; x1+=MEDAL.m+ex; z0-=MEDAL.m+ex; z1+=MEDAL.m+ex; const r=MEDAL.r+ex, P=[]; [[x1-r,z1-r,0],[x0+r,z1-r,Math.PI/2],[x0+r,z0+r,Math.PI],[x1-r,z0+r,3*Math.PI/2]].forEach(([cx,cz,a0])=>{ for(let i=0;i<=6;i++){ const a=a0+Math.PI/2*i/6; P.push([cx+r*Math.cos(a),cz+r*Math.sin(a)]); } }); return P; }
   function computeSeal(s,notes,inner){
     if((s.mat!=='cement'&&!s.printable&&!s.plasterMode)||!s.seal||s.seal==='none') return null;
-    const key=JSON.stringify([!!s.plasterMode,s.plasterMode?s.pCast:0,SEAL_MIN,!!inner,inner?s.pBase:0,!!s.printable,s.type,s.L,s.W,s.H,s.t,s.flare,s.feet,s.foot,s.base,s.rim,s.lip,s.body,s.corner,s.c,s.lobes,s.seal,!!s.sealCenter,!!s.allFeet]);
+    const key=JSON.stringify([!!s.plasterMode,s.plasterMode?s.pCast:0,SEAL_MIN,!!inner,inner?s.pBase:0,!!s.printable,s.type,s.L,s.W,s.H,s.t,s.flare,s.feet,s.foot,s.base,s.rim,s.lip,s.body,s.corner,s.c,s.lobes,!!s.lobeTip,s.seal,!!s.sealCenter,!!s.allFeet]);
     let hit=SEAL_CACHE.get(key);
     if(!hit){ hit=computeSealRaw(s,inner); if(hit.ok) SEAL_CACHE.set(key,hit); }
     if(notes) notes.push(...hit.notes);
@@ -6492,7 +6511,7 @@
   function baseHint(){ const h=$('baseHint'); if(!h) return; const v=cementBase(+$('H').value,+$('feet').value,+$('L').value,+$('W').value,+$('t').value); h.textContent=`calculado por resistencia: ${String(v).replace('.',',')} cm (losa apoyada en las paredes, carga ×2 al apoyar, mortero fino con fibra a 2,5 MPa; nunca más delgado que la pared)`; }
   // estilo de pata que acompaña a cada modelo: formales → escalonada; informales → nube; inclinados y pequeños → cuña;
   // cascadas y raíces expuestas → voluta; bandejas, literati y ovaladas bajas → puente
-  const FOOT_BY={loto:'bloque',chokkan:'escalon',moyogi:'nube',shakan:'cuna',kengai:'voluta',hankengai:'voluta',bunjin:'puente',mame:'cuna',shohin:'cuna',fukinagashi:'cuna',yose:'puente',ishitsuki:'puente',sokan:'nube',neagari:'voluta',kusamono:'puente',rokkaku:'nube',hakkaku:'voluta',rinka:'nube',panelbaja:'nube',panelcamp:'escalon',ovallabio:'puente',cuadpanel:'escalon',chinaremaches:'voluta',tambortachones:'arcos',tamborliso:'arcos',hexalta:'bloque',kazehex:'faldonesc',rokaku:'faldon',enshu:'nube',seiho:'escalon',mizuki:'faldonarco',takigawa:'faldonesc',cuencoloto:'arcos',estriada:'faldonarco',octalargada:'faldon'};
+  const FOOT_BY={loto:'bloque',chokkan:'escalon',moyogi:'nube',shakan:'cuna',kengai:'voluta',hankengai:'voluta',bunjin:'puente',mame:'cuna',shohin:'cuna',fukinagashi:'cuna',yose:'puente',ishitsuki:'puente',sokan:'nube',neagari:'voluta',kusamono:'puente',rokkaku:'nube',hakkaku:'voluta',rinka:'nube',panelbaja:'nube',panelcamp:'escalon',ovallabio:'puente',cuadpanel:'escalon',chinaremaches:'voluta',tambortachones:'arcos',tamborliso:'arcos',hexalta:'bloque',kazehex:'faldonesc',rokaku:'faldon',enshu:'nube',seiho:'greca',mizuki:'faldonarco',takigawa:'faldonesc',cuencoloto:'arcos',estriada:'faldonarco',octalargada:'faldon'};
   function applyPreset(id){
     const p=PRESETS.find(x=>x.id===id); if(!p){ current=null; render(); return; }
     current=p; const clay=$('matClay').checked;
